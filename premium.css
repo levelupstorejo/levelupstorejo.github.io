@@ -5274,3 +5274,22 @@ body {
   object-fit: contain !important;
   transform: none !important;
 }
+
+/* LEVEL UP — CROP BUILT-IN BLACK IMAGE BARS */
+.command-shortcuts .category-card {
+  aspect-ratio: 2.15 / 1 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.command-shortcuts .category-card img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  transform: none !important;
+}
+
