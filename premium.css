@@ -5651,3 +5651,36 @@ body {
   white-space: nowrap;
   box-shadow: 0 0 12px rgba(19,217,255,.2);
 }
+
+/* LEVEL UP — RED LATEST OFFERS RIBBON */
+#latestOffers .latest-offer-stage {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+#latestOffers .latest-offer-stage::before {
+  content: "أحدث العروض" !important;
+  position: absolute !important;
+  top: 27px !important;
+  left: -43px !important;
+  right: auto !important;
+  width: 165px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transform: rotate(-45deg) !important;
+  transform-origin: center !important;
+  z-index: 20 !important;
+  background: linear-gradient(180deg,#ff5268,#d9002d 55%,#a90024) !important;
+  border: 1px solid rgba(255,255,255,.35) !important;
+  border-radius: 3px !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 1000 !important;
+  letter-spacing: .2px !important;
+  white-space: nowrap !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,.5) !important;
+  box-shadow: 0 5px 16px rgba(255,0,45,.4) !important;
+}
