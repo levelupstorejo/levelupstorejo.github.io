@@ -8437,3 +8437,22 @@ header .platinum-brand-ar {
   opacity: 1 !important;
   visibility: visible !important;
 }
+
+
+/* Game logo replaces title — offers slider only */
+#latestOffers .offer-game-title {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:58px;
+  margin:15px 0;
+}
+#latestOffers .offer-game-title img {
+  display:block !important;
+  width:auto !important;
+  height:auto !important;
+  max-width:min(100%, 320px) !important;
+  max-height:72px !important;
+  object-fit:contain !important;
+  margin:0 auto !important;
+}
