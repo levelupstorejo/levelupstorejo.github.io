@@ -5866,3 +5866,46 @@ body {
   }
 }
 
+
+/* LEVEL UP — MOBILE GAME IMAGES 16:9 */
+@media (max-width: 700px) {
+  #productGrid.products {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  #productGrid .product {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    height: 100% !important;
+  }
+
+  #productGrid .cover {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 9 !important;
+    overflow: hidden !important;
+    flex: 0 0 auto !important;
+  }
+
+  #productGrid .cover img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+
+  #productGrid .prod-body {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}
+
