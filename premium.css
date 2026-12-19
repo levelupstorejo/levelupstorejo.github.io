@@ -8456,3 +8456,27 @@ header .platinum-brand-ar {
   object-fit:contain !important;
   margin:0 auto !important;
 }
+
+/* FINAL GAME LOGO DIMENSIONS */
+#latestOffers .offer-info .offer-game-title {
+  width: 100% !important;
+  min-height: 90px !important;
+  height: 90px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  overflow: hidden !important;
+  margin: 8px auto 14px !important;
+}
+
+#latestOffers .offer-info .offer-game-title img {
+  display: block !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: min(100%, 300px) !important;
+  max-height: 76px !important;
+  object-fit: contain !important;
+  transform: none !important;
+  margin: 0 auto !important;
+}
