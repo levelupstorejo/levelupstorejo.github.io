@@ -807,13 +807,13 @@ function renderProducts(){
 
      ${discounted ? `
       <div>
-       <span class="old-price">${price.toFixed(2)} د.أ</span>
-       <span class="new-price">${finalPrice.toFixed(2)} د.أ</span>
+       <span class="old-price">${price.toFixed(2)} JOD</span>
+       <span class="new-price">${finalPrice.toFixed(2)} JOD</span>
       </div>
      ` : ""}
 
      <div class="price-row">
-      <span class="price">${finalPrice.toFixed(2)} د.أ</span>
+      <span class="price">${finalPrice.toFixed(2)} JOD</span>
       <button class="detail-btn" data-open-product="${escapeHTML(String(p.id))}">
        عرض التفاصيل
       </button>
@@ -849,7 +849,7 @@ function openProductDetails(id, updateUrl=true){
   <div class="prod-category">${escapeHTML(categoryName(getCategory(product)))}</div>
   <h2>${escapeHTML(product.name)}</h2>
   <p class="details-description">${escapeHTML(product.description || "متوفر الآن من LEVEL UP")}</p>
-  <div class="details-price">${price.toFixed(2)} د.أ</div>
+  <div class="details-price">${price.toFixed(2)} JOD</div>
   <button class="btn btn-dark" style="width:100%;margin-top:12px" onclick="shareProductLink()">
    مشاركة رابط المنتج ↗
   </button>
@@ -974,7 +974,7 @@ function updateCart(){
  box.innerHTML = cart.map((p,i)=>`
   <div class="cart-item">
    <strong>${escapeHTML(p.name)}</strong>
-   <div>${p.price.toFixed(2)} د.أ</div>
+   <div>${p.price.toFixed(2)} JOD</div>
    <div class="qty-controls">
     <button onclick="changeQty(${i},1)">+</button>
     <span>${p.qty}</span>
@@ -986,7 +986,7 @@ function updateCart(){
 
  const total = cart.reduce((sum,p)=>sum+p.price*p.qty,0);
  document.getElementById("cartTotal").textContent =
-  "المجموع: "+total.toFixed(2)+" د.أ";
+  "المجموع: "+total.toFixed(2)+" JOD";
 }
 
 function changeQty(index,amount){
@@ -1029,15 +1029,15 @@ function checkout(){
   message +=
    (i+1)+". *"+p.name+"*\n"+
    "   الكمية: "+p.qty+"\n"+
-   "   السعر: "+p.price.toFixed(2)+" د.أ\n"+
-   "   الإجمالي: "+(p.price*p.qty).toFixed(2)+" د.أ\n\n";
+   "   السعر: "+p.price.toFixed(2)+" JOD\n"+
+   "   الإجمالي: "+(p.price*p.qty).toFixed(2)+" JOD\n\n";
  });
 
  const total = cart.reduce((sum,p)=>sum+p.price*p.qty,0);
 
  message +=
   "━━━━━━━━━━━━━━\n"+
-  "💰 *المجموع النهائي: "+total.toFixed(2)+" د.أ*\n\n"+
+  "💰 *المجموع النهائي: "+total.toFixed(2)+" JOD*\n\n"+
   "يرجى تأكيد توفر المنتجات وطريقة التفعيل.\n"+
   "شكراً لاختياركم LEVEL UP STORE 💜";
 
