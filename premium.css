@@ -5909,3 +5909,23 @@ body {
   }
 }
 
+
+/* LEVEL UP — EXACT APPROVED PRODUCT CARD LOOK */
+@media (max-width: 700px) {
+  #productGrid .cover {
+    aspect-ratio: 2.5 / 1 !important;
+  }
+
+  #productGrid .add-btn {
+    background: linear-gradient(110deg,#13d9ff,#8b5cf6) !important;
+    color: #090713 !important;
+    border: 0 !important;
+    box-shadow: 0 4px 14px rgba(139,92,246,.25) !important;
+  }
+
+  #productGrid .detail-btn {
+    background: rgba(139,92,246,.16) !important;
+    border: 1px solid rgba(170,140,255,.55) !important;
+    color: #d6c3ff !important;
+  }
+}
