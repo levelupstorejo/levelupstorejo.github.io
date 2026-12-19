@@ -8418,3 +8418,22 @@ header .platinum-brand-ar {
  object-fit:contain;z-index:2;pointer-events:none;
  filter:drop-shadow(0 3px 8px rgba(0,0,0,.8));
 }
+
+/* PLATINUM ELITE — GAME LOGO VISIBILITY FIX */
+#latestOffers .offer-image img.offer-game-logo {
+  position: absolute !important;
+  top: 14px !important;
+  left: 50% !important;
+  right: auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 78% !important;
+  max-height: 34% !important;
+  object-fit: contain !important;
+  display: block !important;
+  transform: translateX(-50%) !important;
+  z-index: 10 !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
