@@ -5223,3 +5223,19 @@ body {
     filter: brightness(1.08) saturate(1.12);
   }
 }
+
+/* LEVEL UP — REMOVE PORTAL BLACK GAPS */
+@media (max-width: 700px) {
+  .command-shortcuts .category-card {
+    overflow: hidden !important;
+    background: #000 !important;
+  }
+
+  .command-shortcuts .category-card img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    transform: scale(1.13) !important;
+  }
+}
