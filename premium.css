@@ -5256,3 +5256,21 @@ body {
     transform: scale(1.25) !important;
   }
 }
+
+/* LEVEL UP — FRAME FITS IMAGE */
+.command-shortcuts .category-card {
+  aspect-ratio: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.command-shortcuts .category-card img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  transform: none !important;
+}
