@@ -108,6 +108,8 @@ small{color:#bbb}
 </select>
 <label>صورة المنتج</label>
 <input id="photo" type="file" accept="image/*">
+<label>شعار اللعبة الأصلي (PNG شفاف) — اختياري</label>
+<input id="gameLogo" type="file" accept="image/png,image/webp,image/*">
 <button onclick="addProduct()">إضافة المنتج</button>
 </section>
 
@@ -172,7 +174,18 @@ async function addProduct(){
   return;
  }
  const file=document.getElementById("photo").files[0];
+ const logoFile=document.getElementById("gameLogo").files[0];
  let image_url=null;
+ let game_logo_url=null;
+
+ if(logoFile){
+  const ext=(logoFile.name.split(".").pop()||"png").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const path="game-logos/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+  const {error:logoError}=await db.storage.from("product-images").upload(path,logoFile,{upsert:false});
+  if(logoError){message("خطأ رفع شعار اللعبة: "+logoError.message);return}
+  game_logo_url=db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+ }
+
  if(file){
   const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
   const path=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
@@ -188,11 +201,12 @@ async function addProduct(){
   category:document.getElementById("category").value||"Xbox Games",
   product_type:document.getElementById("type").value,
   image_url,
+  game_logo_url,
   is_active:true
  });
  if(error){message("خطأ إضافة المنتج: "+error.message);return}
  message("تمت إضافة المنتج بنجاح");
- ["name","description","price","category","photo"].forEach(id=>{
+ ["name","description","price","category","photo","gameLogo"].forEach(id=>{
   document.getElementById(id).value="";
  });
  await loadProducts();
@@ -364,6 +378,13 @@ async function editProduct(p){
   }
 
   let image_url=p.image_url;
+  let game_logo_url=p.game_logo_url||"";
+
+  if(confirm("هل تريد تغيير شعار اللعبة؟\nموافق: إدخال رابط شعار جديد\nإلغاء: إبقاء الشعار الحالي")){
+    const logoUrl=prompt("ضع رابط شعار اللعبة PNG الشفاف:",game_logo_url);
+    if(logoUrl===null)return;
+    game_logo_url=logoUrl.trim();
+  }
 
   if(confirm("هل تريد تغيير صورة المنتج؟")){
     
@@ -419,7 +440,8 @@ const file=await new Promise(resolve=>{
     price:Number(price),
     category:category.trim(),
     product_type:productType,
-    image_url:image_url
+    image_url:image_url,
+    game_logo_url:game_logo_url||null
   }).eq("id",p.id);
 
   if(error){
