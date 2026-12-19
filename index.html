@@ -725,7 +725,9 @@ function renderLatestOffers(){
 
   return `
    <article class="latest-offer-card" data-offer-slide="${i}" style="display:none">
-    <div class="offer-image">${image}</div>
+    <div class="offer-image">${image}
+     ${p.game_logo_url ? `<img class="offer-game-logo" src="${escapeHTML(p.game_logo_url)}" alt="${escapeHTML(p.name || "")} logo" loading="lazy">` : ""}
+    </div>
     <div class="offer-info">
      <span class="offer-tag">${discounted ? "عرض لفترة محدودة" : "اختيار LEVEL UP"}</span>
      <h3>${escapeHTML(p.name || "منتج LEVEL UP")}</h3>

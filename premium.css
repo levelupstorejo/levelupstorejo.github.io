@@ -8409,3 +8409,12 @@ header .platinum-brand-ar {
   50% { text-shadow: 0 0 12px #A98AFF, 0 0 18px rgba(122,63,255,.5); }
 }
 
+
+/* Game logo overlay — offers slider only */
+.offer-image{position:relative}
+.offer-image .offer-game-logo{
+ position:absolute;top:12px;left:50%;transform:translateX(-50%);
+ width:auto;height:auto;max-width:78%;max-height:42%;
+ object-fit:contain;z-index:2;pointer-events:none;
+ filter:drop-shadow(0 3px 8px rgba(0,0,0,.8));
+}
