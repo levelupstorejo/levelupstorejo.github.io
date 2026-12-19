@@ -5116,3 +5116,65 @@ body {
     animation: none !important;
   }
 }
+
+/* LEVEL UP — MULTIVERSE DASHBOARD PORTALS */
+.command-shortcuts .categories {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  margin-top: 16px;
+}
+
+.command-shortcuts .category-card {
+  width: 100% !important;
+  aspect-ratio: 16 / 10 !important;
+  min-height: 0 !important;
+  border-radius: 18px !important;
+}
+
+.command-shortcuts .category-card:hover {
+  transform: translateY(-5px) scale(1.015);
+  border-color: #13d9ff !important;
+}
+
+.command-shortcuts .category-card:active {
+  transform: scale(.97);
+}
+
+.command-shortcuts .command-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.command-shortcuts .command-heading > span {
+  color: #13d9ff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.command-shortcuts .command-heading small {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+@media (max-width: 700px) {
+  .command-shortcuts .categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .command-shortcuts .category-card {
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 14px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .command-shortcuts .category-card {
+    transition: none !important;
+  }
+}
