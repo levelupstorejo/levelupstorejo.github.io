@@ -305,6 +305,7 @@ footer{
  .section-title{font-size:21px}
 }
 </style>
+<link rel="stylesheet" href="premium.css?v=3">
 </head>
 
 <body>
@@ -316,11 +317,7 @@ footer{
 <header>
  <div class="wrap nav">
   <a class="brand" href="#home">
-   <span class="brand-mark">LU</span>
-   <span>
-    <span class="brand-name">LEVEL <span>UP</span></span>
-    <small class="brand-sub">GAMING STORE</small>
-   </span>
+   <img src="level-up-header.png" alt="LEVEL UP STORE - ليفل أب ستور" class="animated-store-logo">
   </a>
   <nav>
    <a href="#home">الرئيسية</a>
@@ -336,31 +333,83 @@ footer{
  </div>
 </header>
 
+<div class="store-nav-wrap">
+ <nav class="store-nav" aria-label="أقسام المتجر">
+  <a href="#home">الرئيسية</a>
+  <details class="store-dropdown">
+   <summary>ألعاب Xbox</summary>
+   <div class="store-submenu">
+    <button data-store-category="games">إضافة على حسابك</button>
+    <button data-store-category="shared">حساب مشترك</button>
+   </div>
+  </details>
+  <details class="store-dropdown">
+   <summary>الاشتراكات</summary>
+   <div class="store-submenu">
+    <button data-store-category="pass">Game Pass Ultimate</button>
+    <button data-store-category="psplus">PlayStation Plus — حسابات جاهزة</button>
+   </div>
+  </details>
+  <button data-store-category="cards">البطاقات الرقمية</button>
+  <button data-store-category="all">كل المنتجات</button>
+  <a href="#payments">طرق الدفع</a>
+ </nav>
+</div>
+
+
 <main>
-<section class="wrap hero" id="home">
- <div class="hero-grid">
-  <div>
-   <div class="eyebrow">THE NEXT LEVEL OF GAMING</div>
-   <h1>اللعب إله مستوى…<br><em>ارفع مستواك!</em></h1>
-   <p class="hero-copy">
-    كل اللي بتدور عليه لعالم Xbox بمكان واحد.
-    ألعاب، اشتراكات Game Pass وبطاقات رقمية.
-    اختار منتجك واطلبه بسهولة من LEVEL UP.
-   </p>
-   <div class="hero-buttons">
-    <a class="btn btn-gold" href="#products">تسوّق المنتجات ←</a>
-    <a class="btn btn-dark" href="https://wa.me/962790984231" target="_blank">تواصل معنا</a>
-   </div>
+<section class="command-center" id="commandCenter">
+  <div class="command-hero">
+    <div class="command-kicker">LEVEL UP / GAMING COMMAND CENTER</div>
+    <h1>ارتقِ بمستوى لعبك</h1>
+    <p>كل ألعابك واشتراكاتك الرقمية في مكان واحد.</p>
+    <button type="button" class="command-explore" onclick="document.getElementById('commandShortcuts').scrollIntoView({behavior:'smooth'})">
+      استكشف المتجر <span>←</span>
+    </button>
+    <div class="command-status">YOUR NEXT LEVEL STARTS HERE</div>
   </div>
-  <div class="hero-stage">
-   <div class="controller">🎮</div>
-   <div class="stage-caption">
-    <strong>LEVEL UP</strong>
-    <small>PLAY • WIN • REPEAT</small>
-   </div>
+
+  <div class="command-shortcuts" id="commandShortcuts">
+    <div class="command-heading">
+      <span>QUICK ACCESS</span>
+      <small>اختر وجهتك</small>
+    </div>
+    <div class="command-grid">
+      <button type="button" class="command-tile" data-store-category="games">
+        <span>🎮</span><strong>ألعاب Xbox</strong><small>GAMES</small>
+      </button>
+      <button type="button" class="command-tile" data-store-category="shared">
+        <span>👥</span><strong>حسابات مشتركة</strong><small>SHARED</small>
+      </button>
+      <button type="button" class="command-tile" data-store-category="pass">
+        <span>👑</span><strong>Game Pass</strong><small>SUBSCRIPTIONS</small>
+      </button>
+      <button type="button" class="command-tile" data-store-category="all">
+        <span>✦</span><strong>كل المنتجات</strong><small>EXPLORE ALL</small>
+      </button>
+    </div>
   </div>
- </div>
 </section>
+
+<section class="wrap section latest-offers" id="latestOffers" style="display:none">
+  <div class="section-head">
+    <h2 class="section-title">🔥 عروض LEVEL UP</h2>
+    <p class="section-sub">LEVEL UP EXCLUSIVE OFFERS</p>
+    <div class="gold-line"></div>
+  </div>
+  <div class="latest-offer-stage">
+    <div id="latestOfferSlides"></div>
+    <div class="latest-offer-controls">
+      <button type="button" id="offerPrev" aria-label="العرض السابق">❮</button>
+      <span id="offerDots"></span>
+      <button type="button" id="offerNext" aria-label="العرض التالي">❯</button>
+    </div>
+  </div>
+</section>
+
+
+
+
 <section class="wrap section" id="categories">
  <div class="section-head">
   <h2 class="section-title">اختر القسم</h2>
@@ -371,31 +420,44 @@ footer{
  <div class="categories">
 
   <button class="category-card" data-category="games">
-   <img src="03-xbox-games.jpg" alt="إضافة على حسابك">
+   <img src="category-add-to-account.png" alt="إضافة على حسابك">
   </button>
 
   <button class="category-card" data-category="shared">
-   <img src="04-shared-accounts.jpg" alt="حساب مشترك">
+   <img src="category-shared-account.png" alt="حساب مشترك">
   </button>
 
   <button class="category-card" data-category="pass">
-   <img src="02-game-pass.jpg" alt="Game Pass">
+   <img src="category-game-pass.png" alt="Game Pass">
+  </button>
+
+  <button class="category-card" data-category="psplus">
+   <img src="category-playstation-plus.png" alt="PlayStation Plus — حسابات جاهزة">
+  </button>
+
+  <button class="category-card" data-category="cards">
+   <img src="category-digital-cards.png" alt="البطاقات الرقمية">
   </button>
 
   <button class="category-card" data-category="all">
-   <img src="01-digital-cards.jpg" alt="كل المنتجات">
+   <img src="category-all-products.png" alt="كل المنتجات">
   </button>
 
  </div>
 </section>
 <section class="wrap section" id="products" style="display:none">
  <div class="section-head">
-  <h2 class="section-title">منتجات LEVEL UP</h2>
-  <p class="section-sub">المنتجات المتوفرة حالياً بالمتجر</p>
+  <h2 class="section-title" id="catalogTitle">منتجات LEVEL UP</h2>
+  <p class="section-sub" id="catalogSubtitle">المنتجات المتوفرة حالياً بالمتجر</p>
   <div class="gold-line"></div>
  </div>
 
- <div class="toolbar">
+ <div class="catalog-actions">
+ <button type="button" id="backToCategories">← العودة إلى الأقسام</button>
+ <span id="catalogCount"></span>
+</div>
+
+<div class="toolbar">
   <input id="search" class="search" type="search" placeholder="ابحث عن لعبة أو اشتراك...">
   <select id="categoryFilter" class="filter">
    <option value="all">كل الأقسام</option>
@@ -403,6 +465,7 @@ footer{
    <option value="pass">Game Pass</option>
    <option value="cards">بطاقات رقمية</option>
    <option value="shared">حسابات مشتركة</option>
+   <option value="psplus">PlayStation Plus — حسابات جاهزة</option>
   </select>
   <select id="sort" class="filter">
    <option value="default">الترتيب الافتراضي</option>
@@ -423,17 +486,17 @@ footer{
  </div>
  <div class="benefits">
   <div class="benefit">
-   <div>⚡</div>
+   <div class="benefit-icon"><img src="benefit-fast-activation.png" alt=""></div>
    <strong>تفعيل سريع</strong>
    <p>نتابع طلبك ونساعدك بخطوات التفعيل.</p>
   </div>
   <div class="benefit">
-   <div>🛡️</div>
+   <div class="benefit-icon"><img src="benefit-support.png" alt=""></div>
    <strong>خدمة ومتابعة</strong>
    <p>تواصل معنا قبل وبعد الطلب لأي استفسار.</p>
   </div>
   <div class="benefit">
-   <div>🎮</div>
+   <div class="benefit-icon"><img src="benefit-variety.png" alt=""></div>
    <strong>خيارات متعددة</strong>
    <p>ألعاب واشتراكات وبطاقات رقمية متنوعة.</p>
   </div>
@@ -478,6 +541,10 @@ footer{
 </section>
 </main>
 
+
+<section class="galaxy-footer-poster" id="galaxy-footer-poster">
+  <img src="galaxy-x-footer.png" alt="LEVEL UP STORE - GALAXY X وطرق الدفع">
+</section>
 <footer>
  <div class="wrap footer-row">
   <div>
@@ -488,6 +555,15 @@ footer{
   <a href="https://wa.me/962790984231" target="_blank">تواصل معنا عبر واتساب</a>
  </div>
 </footer>
+
+
+<div class="product-details-overlay" id="productDetailsOverlay" onclick="if(event.target===this)closeProductDetails()">
+ <div class="product-details-panel">
+  <button class="details-close" onclick="closeProductDetails()">✕</button>
+  <div id="productDetailsContent"></div>
+  <button class="btn btn-gold details-add" id="detailsAddButton">أضف للسلة</button>
+ </div>
+</div>
 
 <div class="cart-overlay" id="cartOverlay" onclick="overlayClick(event)">
  <div class="cart-panel">
@@ -540,6 +616,14 @@ function getCategory(p){
   category.includes("مشترك")
  ) return "shared";
 
+ if(
+  category.includes("psplus") ||
+  category.includes("playstation") ||
+  category.includes("بلايستيشن") ||
+  name.includes("ps plus") ||
+  name.includes("playstation plus")
+ ) return "psplus";
+
  return "games";
 }
 
@@ -548,7 +632,8 @@ function categoryName(cat){
   games:"ألعاب Xbox",
   pass:"Game Pass",
   cards:"بطاقات رقمية",
-  shared:"حسابات مشتركة"
+  shared:"حسابات مشتركة",
+  psplus:"PlayStation Plus — حسابات جاهزة"
  };
  return names[cat] || "منتجات رقمية";
 }
@@ -598,12 +683,95 @@ async function loadProducts(){
   }
 
   allProducts = data || [];
+  renderLatestOffers();
   renderProducts();
+  openProductFromUrl();
 
  }catch(error){
   console.error(error);
   grid.innerHTML =
    '<div class="empty-state">حدث خطأ أثناء الاتصال بالمتجر. حاول تحديث الصفحة.</div>';
+ }
+}
+
+
+let latestOfferIndex = 0;
+let latestOfferTimer = null;
+
+function renderLatestOffers(){
+ const section = document.getElementById("latestOffers");
+ const slides = document.getElementById("latestOfferSlides");
+ const dots = document.getElementById("offerDots");
+
+ const offers = allProducts
+  .filter(p => p.discount_active === true &&
+    currentPrice(p) < Number(p.price || 0))
+  .sort((a,b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+
+ if(!offers.length){
+  section.style.display = "none";
+  if(latestOfferTimer) clearInterval(latestOfferTimer);
+  return;
+ }
+
+ section.style.display = "";
+ latestOfferIndex = 0;
+
+ slides.innerHTML = offers.map((p,i) => {
+  const oldPrice = Number(p.price || 0);
+  const newPrice = currentPrice(p);
+  const percent = Math.round((1 - newPrice / oldPrice) * 100);
+  const image = p.image_url
+   ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" loading="lazy">`
+   : `<div class="offer-no-image">🎮</div>`;
+
+  return `
+   <article class="latest-offer-card" data-offer-slide="${i}" style="display:none">
+    <div class="offer-image">${image}</div>
+    <div class="offer-info">
+     <span class="offer-tag">عرض لفترة محدودة</span>
+     <h3>${escapeHTML(p.name || "منتج LEVEL UP")}</h3>
+     <div class="offer-prices">
+      <strong>${newPrice.toFixed(2)} JOD</strong>
+      <del>${oldPrice.toFixed(2)} JOD</del>
+      <span class="offer-percent">خصم ${percent}%</span>
+     </div>
+     <button type="button" class="offer-buy" data-offer-buy="${i}">
+      اطلب العرض الآن ←
+     </button>
+    </div>
+   </article>`;
+ }).join("");
+
+ dots.innerHTML = offers.map((_,i) =>
+  `<button type="button" class="offer-dot" data-offer-dot="${i}" aria-label="العرض ${i+1}"></button>`
+ ).join("");
+
+ function show(index){
+  latestOfferIndex = (index + offers.length) % offers.length;
+  slides.querySelectorAll("[data-offer-slide]").forEach((el,i) => {
+   el.style.display = i === latestOfferIndex ? "grid" : "none";
+  });
+  dots.querySelectorAll("button").forEach((el,i) => {
+   el.classList.toggle("active", i === latestOfferIndex);
+  });
+ }
+
+ document.getElementById("offerPrev").onclick = () => show(latestOfferIndex - 1);
+ document.getElementById("offerNext").onclick = () => show(latestOfferIndex + 1);
+
+ dots.querySelectorAll("button").forEach(btn => {
+  btn.onclick = () => show(Number(btn.dataset.offerDot));
+ });
+
+ slides.querySelectorAll("[data-offer-buy]").forEach(btn => {
+  btn.onclick = () => addToCart(offers[Number(btn.dataset.offerBuy)].id);
+ });
+
+ show(0);
+ if(latestOfferTimer) clearInterval(latestOfferTimer);
+ if(offers.length > 1){
+  latestOfferTimer = setInterval(() => show(latestOfferIndex + 1), 5000);
  }
 }
 
@@ -672,6 +840,9 @@ function renderProducts(){
 
      <div class="price-row">
       <span class="price">${finalPrice.toFixed(2)} د.أ</span>
+      <button class="detail-btn" data-open-product="${escapeHTML(String(p.id))}">
+       عرض التفاصيل
+      </button>
       <button class="add-btn" onclick="addToCart('${escapeHTML(String(p.id))}')">
        أضف للسلة +
       </button>
@@ -681,6 +852,116 @@ function renderProducts(){
   `;
  }).join("");
 }
+
+
+/* تفاصيل المنتج */
+let selectedDetailProduct = null;
+
+function openProductDetails(id, updateUrl=true){
+ const product = allProducts.find(p=>String(p.id)===String(id));
+ if(!product)return;
+
+ selectedDetailProduct = product;
+
+ const image = product.image_url
+  ? `<img class="details-image" src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.name)}">`
+  : "";
+
+ const price = currentPrice(product);
+ const shareUrl = location.origin + location.pathname + "#product=" + encodeURIComponent(product.id);
+
+ document.getElementById("productDetailsContent").innerHTML = `
+  ${image}
+  <div class="prod-category">${escapeHTML(categoryName(getCategory(product)))}</div>
+  <h2>${escapeHTML(product.name)}</h2>
+  <p class="details-description">${escapeHTML(product.description || "متوفر الآن من LEVEL UP")}</p>
+  <div class="details-price">${price.toFixed(2)} د.أ</div>
+  <button class="btn btn-dark" style="width:100%;margin-top:12px" onclick="shareProductLink()">
+   مشاركة رابط المنتج ↗
+  </button>
+ `;
+
+ document.getElementById("productDetailsOverlay").classList.add("open");
+
+ if(updateUrl){
+  history.pushState({productId:String(product.id)},"","#product="+encodeURIComponent(product.id));
+ }
+}
+
+async function shareProductLink(){
+ if(!selectedDetailProduct)return;
+
+ const url = location.origin + location.pathname + "#product=" + encodeURIComponent(selectedDetailProduct.id);
+ const data = {
+  title: selectedDetailProduct.name,
+  text: "شوف المنتج من LEVEL UP STORE 🎮",
+  url
+ };
+
+ try{
+  if(navigator.share){
+   await navigator.share(data);
+  }else if(navigator.clipboard){
+   await navigator.clipboard.writeText(url);
+   alert("تم نسخ رابط المنتج");
+  }else{
+   prompt("انسخ رابط المنتج:",url);
+  }
+ }catch(error){
+  if(error.name !== "AbortError") alert("تعذر مشاركة الرابط");
+ }
+}
+
+function closeProductDetails(updateUrl=true){
+ document.getElementById("productDetailsOverlay").classList.remove("open");
+ selectedDetailProduct = null;
+
+ if(updateUrl && location.hash.startsWith("#product=")){
+  history.pushState({},"",location.pathname + location.search);
+ }
+}
+
+function openProductFromUrl(){
+ const match = location.hash.match(/^#product=(.+)$/);
+ if(!match)return;
+
+ let id;
+ try{
+  id = decodeURIComponent(match[1]);
+ }catch(error){
+  return;
+ }
+
+ if(allProducts.length)openProductDetails(id,false);
+}
+
+window.addEventListener("hashchange",()=>{
+ if(location.hash.startsWith("#product=")){
+  openProductFromUrl();
+ }else{
+  closeProductDetails(false);
+ }
+});
+
+window.addEventListener("popstate",()=>{
+ if(location.hash.startsWith("#product=")){
+  openProductFromUrl();
+ }else{
+  closeProductDetails(false);
+ }
+});
+
+document.addEventListener("click",event=>{
+ const button = event.target.closest("[data-open-product]");
+ if(button)openProductDetails(button.dataset.openProduct);
+});
+
+document.getElementById("detailsAddButton").addEventListener("click",()=>{
+ if(!selectedDetailProduct)return;
+ const id = selectedDetailProduct.id;
+ closeProductDetails();
+ addToCart(id);
+});
 
 /* السلة */
 function addToCart(id){
@@ -760,25 +1041,33 @@ function overlayClick(event){
 
 function checkout(){
  if(!cart.length){
-  alert("السلة فارغة");
+  alert("سلة المشتريات فارغة 🛒");
   return;
  }
 
- let message = "مرحبا LEVEL UP 🎮\nبدي أطلب المنتجات التالية:\n\n";
+ let message =
+  "🎮 *LEVEL UP STORE*\n"+
+  "━━━━━━━━━━━━━━\n"+
+  "🛒 *طلب شراء جديد*\n\n"+
+  "المنتجات المطلوبة:\n\n";
 
- cart.forEach(p=>{
+ cart.forEach((p,i)=>{
   message +=
-   "• "+p.name+
-   " × "+p.qty+
-   " = "+(p.price*p.qty).toFixed(2)+" د.أ\n";
+   (i+1)+". *"+p.name+"*\n"+
+   "   الكمية: "+p.qty+"\n"+
+   "   السعر: "+p.price.toFixed(2)+" د.أ\n"+
+   "   الإجمالي: "+(p.price*p.qty).toFixed(2)+" د.أ\n\n";
  });
 
  const total = cart.reduce((sum,p)=>sum+p.price*p.qty,0);
- message += "\nالمجموع: "+total.toFixed(2)+" د.أ";
- message += "\nيرجى تأكيد التوفر وطريقة التفعيل.";
 
- const url =
-  "https://wa.me/"+WHATSAPP_NUMBER+
+ message +=
+  "━━━━━━━━━━━━━━\n"+
+  "💰 *المجموع النهائي: "+total.toFixed(2)+" د.أ*\n\n"+
+  "يرجى تأكيد توفر المنتجات وطريقة التفعيل.\n"+
+  "شكراً لاختياركم LEVEL UP STORE 💜";
+
+ const url = "https://wa.me/"+WHATSAPP_NUMBER+
   "?text="+encodeURIComponent(message);
 
  window.open(url,"_blank");
@@ -802,6 +1091,61 @@ document.querySelectorAll(".category-card").forEach(button=>{
   button.classList.add("active");
   renderProducts();
   document.getElementById("products").scrollIntoView({behavior:"smooth"});
+ });
+});
+
+
+/* ربط قائمة LEVEL UP الجديدة بنظام المنتجات الحالي */
+document.querySelectorAll("[data-store-category]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const category = button.dataset.storeCategory;
+  const productsSection = document.getElementById("products");
+  const filter = document.getElementById("categoryFilter");
+
+  productsSection.style.display = "block";
+  filter.value = category;
+  updateCatalogHeader(category);
+
+  document.querySelectorAll(".category-card").forEach(card=>{
+   card.classList.toggle(
+    "active",
+    card.dataset.category === category
+   );
+  });
+
+  document.querySelectorAll(".store-dropdown").forEach(menu=>{
+   menu.open = false;
+  });
+
+  renderProducts();
+  productsSection.scrollIntoView({
+   behavior:"smooth",
+   block:"start"
+  });
+ });
+});
+
+
+/* عنوان القسم والعودة إلى الأقسام */
+const catalogNames = {
+ games:["ألعاب Xbox – إضافة على حسابك","ألعاب Xbox المتوفرة للإضافة إلى حسابك"],
+ shared:["حسابات Xbox المشتركة","تصفح الحسابات المشتركة المتوفرة"],
+ pass:["اشتراكات Game Pass","اختر مدة الاشتراك المناسبة"],
+ cards:["البطاقات الرقمية","بطاقات الشحن والمنتجات الرقمية"],
+ all:["كل منتجات LEVEL UP","تصفح جميع المنتجات المتوفرة"]
+};
+
+function updateCatalogHeader(category){
+ const info = catalogNames[category] || catalogNames.all;
+ document.getElementById("catalogTitle").textContent = info[0];
+ document.getElementById("catalogSubtitle").textContent = info[1];
+}
+
+document.getElementById("backToCategories").addEventListener("click",()=>{
+ document.getElementById("products").style.display = "none";
+ document.getElementById("categories").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
  });
 });
 
