@@ -5684,3 +5684,185 @@ body {
   text-shadow: 0 1px 3px rgba(0,0,0,.5) !important;
   box-shadow: 0 5px 16px rgba(255,0,45,.4) !important;
 }
+
+/* LEVEL UP — APPROVED NEON GAMING PRODUCT CARDS */
+
+#productGrid .product {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  border: 1px solid rgba(139,92,246,.65) !important;
+  border-radius: 19px !important;
+  background: linear-gradient(155deg,#17102b 0%,#090812 58%,#101323 100%) !important;
+  box-shadow:
+    0 8px 25px rgba(0,0,0,.42),
+    0 0 12px rgba(139,92,246,.13),
+    inset 0 1px 0 rgba(255,255,255,.09) !important;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease !important;
+}
+
+#productGrid .product:hover {
+  transform: translateY(-4px) !important;
+  border-color: #13d9ff !important;
+  box-shadow: 0 0 22px rgba(19,217,255,.2), 0 12px 28px rgba(0,0,0,.4) !important;
+}
+
+#productGrid .cover {
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(19,217,255,.4) !important;
+  background: #080812 !important;
+}
+
+#productGrid .cover img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  transition: transform .45s ease !important;
+}
+
+#productGrid .product:hover .cover img {
+  transform: scale(1.045) !important;
+}
+
+#productGrid .product-tag {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  z-index: 2 !important;
+  padding: 5px 10px !important;
+  border: 1px solid rgba(19,217,255,.5) !important;
+  border-radius: 8px !important;
+  background: rgba(5,12,22,.88) !important;
+  color: #65eaff !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+#productGrid .prod-body {
+  display: flex !important;
+  flex: 1 !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  padding: 13px !important;
+  background: transparent !important;
+}
+
+#productGrid .prod-category {
+  align-self: flex-start !important;
+  padding: 4px 9px !important;
+  border: 1px solid rgba(139,92,246,.45) !important;
+  border-radius: 7px !important;
+  background: rgba(139,92,246,.13) !important;
+  color: #c5a8ff !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+}
+
+#productGrid .prod-body h3 {
+  margin: 0 !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  font-weight: 900 !important;
+}
+
+#productGrid .prod-desc {
+  margin: 0 !important;
+  color: #a9a6bb !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+#productGrid .price-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-top: auto !important;
+  padding-top: 10px !important;
+  border-top: 1px solid rgba(255,255,255,.08) !important;
+}
+
+#productGrid .price {
+  color: #62ff9b !important;
+  font-size: 17px !important;
+  font-weight: 1000 !important;
+  text-shadow: 0 0 12px rgba(65,255,139,.28) !important;
+}
+
+#productGrid .old-price {
+  color: #888397 !important;
+  font-size: 10px !important;
+  text-decoration: line-through !important;
+}
+
+#productGrid .new-price {
+  color: #62ff9b !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+}
+
+#productGrid .detail-btn,
+#productGrid .add-btn {
+  min-height: 36px !important;
+  border-radius: 9px !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  cursor: pointer !important;
+}
+
+#productGrid .detail-btn {
+  border: 1px solid rgba(139,92,246,.6) !important;
+  background: rgba(139,92,246,.15) !important;
+  color: #d7c5ff !important;
+}
+
+#productGrid .add-btn {
+  border: 1px solid rgba(91,255,151,.55) !important;
+  background: linear-gradient(110deg,#17c968,#62ff9b) !important;
+  color: #04130b !important;
+  box-shadow: 0 0 13px rgba(65,255,139,.2) !important;
+}
+
+@media (max-width: 600px) {
+  #productGrid .product {
+    border-radius: 15px !important;
+  }
+
+  #productGrid .prod-body {
+    padding: 10px !important;
+    gap: 7px !important;
+  }
+
+  #productGrid .prod-body h3 {
+    font-size: 13px !important;
+  }
+
+  #productGrid .price-row {
+    gap: 6px !important;
+  }
+
+  #productGrid .price {
+    font-size: 15px !important;
+    width: 100% !important;
+  }
+
+  #productGrid .detail-btn,
+  #productGrid .add-btn {
+    flex: 1 1 100% !important;
+  }
+}
+
