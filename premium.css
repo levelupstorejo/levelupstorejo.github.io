@@ -5239,3 +5239,20 @@ body {
     transform: scale(1.13) !important;
   }
 }
+
+/* LEVEL UP — STRONGER PORTAL IMAGE FILL */
+@media (max-width: 700px) {
+  .command-shortcuts .category-card {
+    padding: 0 !important;
+    overflow: hidden !important;
+    aspect-ratio: 16 / 10 !important;
+  }
+
+  .command-shortcuts .category-card img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    transform: scale(1.25) !important;
+  }
+}
