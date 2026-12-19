@@ -5459,3 +5459,87 @@ body {
     font-size: 12px !important;
   }
 }
+
+/* LEVEL UP — SLIM FULL WIDTH OFFER STRIP */
+#latestOffers.latest-offers {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 5px 0 12px !important;
+  padding: 5px 10px !important;
+}
+
+#latestOffers .section-head {
+  display: none !important;
+}
+
+#latestOffers .latest-offer-stage {
+  width: 100% !important;
+  padding: 5px !important;
+  border-radius: 13px !important;
+}
+
+#latestOffers .latest-offer-card {
+  display: grid !important;
+  grid-template-columns: 38% minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-height: 0 !important;
+}
+
+#latestOffers .offer-image {
+  height: 105px !important;
+  min-height: 0 !important;
+  border-radius: 9px !important;
+}
+
+#latestOffers .offer-info {
+  min-width: 0 !important;
+  padding: 4px !important;
+  gap: 4px !important;
+}
+
+#latestOffers .offer-tag {
+  font-size: 9px !important;
+  padding: 3px 7px !important;
+}
+
+#latestOffers .offer-info h3 {
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+  margin: 2px 0 !important;
+}
+
+#latestOffers .offer-prices {
+  gap: 5px !important;
+  font-size: 11px !important;
+}
+
+#latestOffers .offer-prices strong {
+  font-size: 15px !important;
+}
+
+#latestOffers .offer-info button {
+  min-height: 30px !important;
+  padding: 5px 10px !important;
+  font-size: 10px !important;
+}
+
+#latestOffers .latest-offer-controls {
+  margin: 3px 0 0 !important;
+  gap: 5px !important;
+}
+
+#latestOffers .latest-offer-controls button {
+  width: 25px !important;
+  height: 25px !important;
+}
+
+@media (min-width: 700px) {
+  #latestOffers .latest-offer-card {
+    grid-template-columns: 25% minmax(0, 1fr) !important;
+  }
+
+  #latestOffers .offer-image {
+    height: 120px !important;
+  }
+}
