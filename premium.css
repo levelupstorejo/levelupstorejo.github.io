@@ -5195,3 +5195,31 @@ body {
     object-position: center !important;
   }
 }
+
+/* LEVEL UP — PORTAL FINAL POLISH */
+@media (max-width: 700px) {
+  .command-shortcuts .categories {
+    gap: 8px !important;
+  }
+
+  .command-shortcuts .category-card {
+    border-radius: 15px !important;
+    border-color: rgba(139, 92, 246, .55) !important;
+    box-shadow: 0 7px 22px rgba(0,0,0,.32) !important;
+  }
+
+  .command-shortcuts .category-card img {
+    transform: scale(1.035);
+    transition: transform .3s ease, filter .3s ease !important;
+  }
+
+  .command-shortcuts .category-card:active {
+    border-color: #13d9ff !important;
+    box-shadow: 0 0 22px rgba(19,217,255,.32) !important;
+  }
+
+  .command-shortcuts .category-card:active img {
+    transform: scale(1.07);
+    filter: brightness(1.08) saturate(1.12);
+  }
+}
