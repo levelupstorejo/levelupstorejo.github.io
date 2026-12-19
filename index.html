@@ -305,7 +305,7 @@ footer{
  .section-title{font-size:21px}
 }
 </style>
-<link rel="stylesheet" href="premium.css?v=3">
+<link rel="stylesheet" href="premium.css?v=4">
 </head>
 
 <body>
@@ -316,8 +316,9 @@ footer{
 
 <header>
  <div class="wrap nav">
-  <a class="brand" href="#home">
-   <img src="level-up-header.png" alt="LEVEL UP STORE - ليفل أب ستور" class="animated-store-logo">
+  <a class="brand platinum-brand" href="#home" aria-label="LEVEL UP STORE - ليفل أب ستور">
+   <span class="platinum-brand-en">LEVEL UP <b>STORE</b></span>
+   <span class="platinum-brand-ar">ليفل أب ستور</span>
   </a>
   <nav>
    <a href="#home">الرئيسية</a>
@@ -325,13 +326,51 @@ footer{
    <a href="#products">المنتجات</a>
    <a href="#payments">طرق الدفع</a>
   </nav>
-  <div>
-   <button class="btn btn-dark" onclick="openCart()">
-    🛒 السلة <span class="cart-count" id="cartCount">0</span>
+  <div class="header-actions">
+   <button class="header-circle" type="button" onclick="openCart()" aria-label="السلة">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
+    <span class="cart-count" id="cartCount">0</span>
+   </button>
+   <button class="header-circle" type="button" id="headerSearchBtn" aria-label="بحث">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+   </button>
+   <button class="header-circle" type="button" id="headerMenuBtn" aria-label="الأقسام">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
    </button>
   </div>
  </div>
+
+ <div class="header-drawer-backdrop" id="headerDrawerBackdrop"></div>
+ <aside class="header-drawer" id="headerDrawer" aria-label="أقسام المتجر">
+  <div class="drawer-head"><strong>استكشف LEVEL UP</strong><button type="button" id="headerDrawerClose" aria-label="إغلاق">×</button></div>
+  <button type="button" data-store-category="all">كل المنتجات</button>
+  <button type="button" data-store-category="games">ألعاب Xbox - إضافة على حسابك</button>
+  <button type="button" data-store-category="shared">حساب مشترك</button>
+  <button type="button" data-store-category="pass">Game Pass Ultimate</button>
+  <button type="button" data-store-category="psplus">PlayStation Plus</button>
+  <button type="button" data-store-category="cards">البطاقات الرقمية</button>
+ </aside>
 </header>
+
+
+
+
+<main>
+<section class="wrap section latest-offers" id="latestOffers" style="display:none">
+  <div class="section-head">
+    <h2 class="section-title">🔥 عروض LEVEL UP</h2>
+    <p class="section-sub">LEVEL UP EXCLUSIVE OFFERS</p>
+    <div class="gold-line"></div>
+  </div>
+  <div class="latest-offer-stage">
+    <div id="latestOfferSlides"></div>
+    <div class="latest-offer-controls">
+      <button type="button" id="offerPrev" aria-label="العرض السابق">❮</button>
+      <span id="offerDots"></span>
+      <button type="button" id="offerNext" aria-label="العرض التالي">❯</button>
+    </div>
+  </div>
+</section>
 
 <div class="store-nav-wrap">
  <nav class="store-nav" aria-label="أقسام المتجر">
@@ -356,35 +395,7 @@ footer{
  </nav>
 </div>
 
-
-<main>
-<section class="wrap section latest-offers" id="latestOffers" style="display:none">
-  <div class="section-head">
-    <h2 class="section-title">🔥 عروض LEVEL UP</h2>
-    <p class="section-sub">LEVEL UP EXCLUSIVE OFFERS</p>
-    <div class="gold-line"></div>
-  </div>
-  <div class="latest-offer-stage">
-    <div id="latestOfferSlides"></div>
-    <div class="latest-offer-controls">
-      <button type="button" id="offerPrev" aria-label="العرض السابق">❮</button>
-      <span id="offerDots"></span>
-      <button type="button" id="offerNext" aria-label="العرض التالي">❯</button>
-    </div>
-  </div>
-</section>
-
 <section class="command-center" id="commandCenter">
-  <div class="command-hero">
-    <div class="command-kicker">LEVEL UP / GAMING COMMAND CENTER</div>
-    <h1>ارتقِ بمستوى لعبك</h1>
-    <p>كل ألعابك واشتراكاتك الرقمية في مكان واحد.</p>
-    <button type="button" class="command-explore" onclick="document.getElementById('commandShortcuts').scrollIntoView({behavior:'smooth'})">
-      استكشف المتجر <span>←</span>
-    </button>
-    <div class="command-status">YOUR NEXT LEVEL STARTS HERE</div>
-  </div>
-
   <div class="command-shortcuts" id="commandShortcuts">
     <div class="command-heading">
       <span>CHOOSE YOUR WORLD</span>
@@ -672,61 +683,96 @@ async function loadProducts(){
 let latestOfferIndex = 0;
 let latestOfferTimer = null;
 
+
+
 function renderLatestOffers(){
  const section = document.getElementById("latestOffers");
  const slides = document.getElementById("latestOfferSlides");
  const dots = document.getElementById("offerDots");
+ const controls = document.querySelector("#latestOffers .latest-offer-controls");
 
- const offers = allProducts
-  .filter(p => p.discount_active === true &&
-    currentPrice(p) < Number(p.price || 0))
-  .sort((a,b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+ const offers = [...allProducts];
 
  if(!offers.length){
   section.style.display = "none";
   if(latestOfferTimer) clearInterval(latestOfferTimer);
+  latestOfferTimer = null;
   return;
  }
 
  section.style.display = "";
+
+ let thumbs = document.getElementById("latestOfferThumbs");
+ if(!thumbs){
+  thumbs = document.createElement("div");
+  thumbs.id = "latestOfferThumbs";
+  thumbs.className = "latest-offer-thumbs";
+  controls.insertAdjacentElement("afterend", thumbs);
+ }
+
  latestOfferIndex = 0;
 
  slides.innerHTML = offers.map((p,i) => {
   const oldPrice = Number(p.price || 0);
   const newPrice = currentPrice(p);
-  const percent = Math.round((1 - newPrice / oldPrice) * 100);
+  const discounted = newPrice < oldPrice;
+  const percent = discounted && oldPrice > 0
+   ? Math.round((1 - newPrice / oldPrice) * 100) : 0;
+
   const image = p.image_url
-   ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" loading="lazy">`
+   ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" loading="${i === 0 ? "eager" : "lazy"}">`
    : `<div class="offer-no-image">🎮</div>`;
 
   return `
    <article class="latest-offer-card" data-offer-slide="${i}" style="display:none">
     <div class="offer-image">${image}</div>
     <div class="offer-info">
-     <span class="offer-tag">عرض لفترة محدودة</span>
+     <span class="offer-tag">${discounted ? "عرض لفترة محدودة" : "اختيار LEVEL UP"}</span>
      <h3>${escapeHTML(p.name || "منتج LEVEL UP")}</h3>
      <div class="offer-prices">
       <strong>${newPrice.toFixed(2)} JOD</strong>
-      <del>${oldPrice.toFixed(2)} JOD</del>
-      <span class="offer-percent">خصم ${percent}%</span>
+      ${discounted ? `<del>${oldPrice.toFixed(2)} JOD</del><span class="offer-percent">خصم ${percent}%</span>` : ""}
      </div>
-     <button type="button" class="offer-buy" data-offer-buy="${i}">
-      اطلب العرض الآن ←
-     </button>
+     <div class="offer-hero-actions">
+      <button type="button" class="offer-buy" data-offer-buy="${i}">
+       اشتريها الآن ←
+      </button>
+      <button type="button" class="offer-all" data-offer-all>
+       كل العروض
+      </button>
+     </div>
     </div>
    </article>`;
  }).join("");
 
  dots.innerHTML = offers.map((_,i) =>
-  `<button type="button" class="offer-dot" data-offer-dot="${i}" aria-label="العرض ${i+1}"></button>`
+  `<button type="button" class="offer-dot" data-offer-dot="${i}" aria-label="المنتج ${i+1}"></button>`
  ).join("");
+
+ thumbs.innerHTML = offers.map((p,i) => {
+  const price = currentPrice(p);
+  return `
+   <button type="button" class="offer-thumb" data-offer-thumb="${i}" aria-label="${escapeHTML(p.name || "المنتج")}">
+    ${p.image_url
+     ? `<img src="${escapeHTML(p.image_url)}" alt="" loading="lazy">`
+     : `<span>🎮</span>`}
+    <span class="offer-thumb-name">${escapeHTML(p.name || "منتج LEVEL UP")}</span>
+    <strong>${price.toFixed(2)} JOD</strong>
+   </button>`;
+ }).join("");
 
  function show(index){
   latestOfferIndex = (index + offers.length) % offers.length;
+
   slides.querySelectorAll("[data-offer-slide]").forEach((el,i) => {
-   el.style.display = i === latestOfferIndex ? "grid" : "none";
+   el.style.setProperty("display", i === latestOfferIndex ? "block" : "none", "important");
   });
+
   dots.querySelectorAll("button").forEach((el,i) => {
+   el.classList.toggle("active", i === latestOfferIndex);
+  });
+
+  thumbs.querySelectorAll(".offer-thumb").forEach((el,i) => {
    el.classList.toggle("active", i === latestOfferIndex);
   });
  }
@@ -738,12 +784,28 @@ function renderLatestOffers(){
   btn.onclick = () => show(Number(btn.dataset.offerDot));
  });
 
+ thumbs.querySelectorAll("[data-offer-thumb]").forEach(btn => {
+  btn.onclick = () => show(Number(btn.dataset.offerThumb));
+ });
+
  slides.querySelectorAll("[data-offer-buy]").forEach(btn => {
   btn.onclick = () => addToCart(offers[Number(btn.dataset.offerBuy)].id);
  });
 
+ slides.querySelectorAll("[data-offer-all]").forEach(btn => {
+  btn.onclick = () => {
+   document.getElementById("products").style.display = "block";
+   document.getElementById("categoryFilter").value = "all";
+   renderProducts();
+   document.getElementById("products").scrollIntoView({behavior:"smooth"});
+  };
+ });
+
  show(0);
+
  if(latestOfferTimer) clearInterval(latestOfferTimer);
+ latestOfferTimer = null;
+
  if(offers.length > 1){
   latestOfferTimer = setInterval(() => show(latestOfferIndex + 1), 5000);
  }
@@ -762,19 +824,15 @@ function renderProducts(){
    String(p.category || "")
   ).toLowerCase();
 
-  const matchesSearch = text.includes(search);
-  const matchesCategory =
-   category === "all" || getCategory(p) === category;
-
-  return matchesSearch && matchesCategory;
+  return text.includes(search) &&
+   (category === "all" || getCategory(p) === category);
  });
 
- if(sort === "low"){
-  products.sort((a,b)=>currentPrice(a)-currentPrice(b));
- }
- if(sort === "high"){
-  products.sort((a,b)=>currentPrice(b)-currentPrice(a));
- }
+ if(sort === "low") products.sort((a,b)=>currentPrice(a)-currentPrice(b));
+ if(sort === "high") products.sort((a,b)=>currentPrice(b)-currentPrice(a));
+
+ const count = document.getElementById("catalogCount");
+ if(count) count.textContent = `${products.length} منتج`;
 
  if(!products.length){
   grid.innerHTML =
@@ -789,35 +847,36 @@ function renderProducts(){
   const cat = getCategory(p);
 
   const image = p.image_url
-   ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">`
+   ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
    : "";
 
   return `
-   <article class="product">
-    <div class="cover">
+   <article class="product fgg-product-card">
+    <div class="cover fgg-product-media">
      ${image}
      <span class="cover-fallback" style="${p.image_url ? "display:none" : ""}">🎮</span>
      <span class="product-tag">${escapeHTML(categoryName(cat))}</span>
+     ${discounted ? '<span class="fgg-discount-badge">عرض خاص</span>' : ''}
     </div>
 
-    <div class="prod-body">
+    <div class="prod-body fgg-product-body">
      <div class="prod-category">${escapeHTML(categoryName(cat))}</div>
      <h3>${escapeHTML(p.name)}</h3>
      <p class="prod-desc">${escapeHTML(p.description || "متوفر الآن من LEVEL UP")}</p>
 
-     ${discounted ? `
-      <div>
-       <span class="old-price">${price.toFixed(2)} JOD</span>
-       <span class="new-price">${finalPrice.toFixed(2)} JOD</span>
+     <div class="fgg-price-area">
+      <div class="fgg-price-label">السعر</div>
+      <div class="fgg-price-values">
+       ${discounted ? `<span class="old-price">${price.toFixed(2)} JOD</span>` : ''}
+       <span class="price">${finalPrice.toFixed(2)} <small>JOD</small></span>
       </div>
-     ` : ""}
+     </div>
 
-     <div class="price-row">
-      <span class="price">${finalPrice.toFixed(2)} JOD</span>
-      <button class="detail-btn" data-open-product="${escapeHTML(String(p.id))}">
-       عرض التفاصيل
+     <div class="fgg-product-actions">
+      <button type="button" class="detail-btn" data-open-product="${escapeHTML(String(p.id))}">
+       التفاصيل
       </button>
-      <button class="add-btn" onclick="addToCart('${escapeHTML(String(p.id))}')">
+      <button type="button" class="add-btn" onclick="addToCart('${escapeHTML(String(p.id))}')">
        أضف للسلة +
       </button>
      </div>
@@ -826,7 +885,6 @@ function renderProducts(){
   `;
  }).join("");
 }
-
 
 /* تفاصيل المنتج */
 let selectedDetailProduct = null;
@@ -842,15 +900,26 @@ function openProductDetails(id, updateUrl=true){
   : "";
 
  const price = currentPrice(product);
- const shareUrl = location.origin + location.pathname + "#product=" + encodeURIComponent(product.id);
+ const originalPrice = Number(product.price || 0);
+ const discounted = price < originalPrice;
+ const saving = discounted ? originalPrice - price : 0;
 
  document.getElementById("productDetailsContent").innerHTML = `
   ${image}
   <div class="prod-category">${escapeHTML(categoryName(getCategory(product)))}</div>
   <h2>${escapeHTML(product.name)}</h2>
   <p class="details-description">${escapeHTML(product.description || "متوفر الآن من LEVEL UP")}</p>
-  <div class="details-price">${price.toFixed(2)} JOD</div>
-  <button class="btn btn-dark" style="width:100%;margin-top:12px" onclick="shareProductLink()">
+
+  <div class="details-price-box">
+   <div class="details-price-heading">سعر المنتج</div>
+   <div class="details-price-line">
+    <strong class="details-price">${price.toFixed(2)} JOD</strong>
+    ${discounted ? `<del class="details-old-price">${originalPrice.toFixed(2)} JOD</del>` : ""}
+   </div>
+   ${discounted ? `<div class="details-saving">وفّرت ${saving.toFixed(2)} JOD على هذا المنتج</div>` : ""}
+  </div>
+
+  <button class="btn btn-dark" style="width:100%;margin-top:14px" onclick="shareProductLink()">
    مشاركة رابط المنتج ↗
   </button>
  `;
@@ -1131,6 +1200,35 @@ loadProducts();
 document.addEventListener("visibilitychange",()=>{
  if(!document.hidden)loadProducts();
 });
+</script>
+
+
+<script>
+(() => {
+ const drawer = document.getElementById("headerDrawer");
+ const backdrop = document.getElementById("headerDrawerBackdrop");
+ const close = () => {
+  drawer.classList.remove("open");
+  backdrop.classList.remove("open");
+ };
+ document.getElementById("headerMenuBtn").addEventListener("click", () => {
+  drawer.classList.add("open");
+  backdrop.classList.add("open");
+ });
+ document.getElementById("headerDrawerClose").addEventListener("click", close);
+ backdrop.addEventListener("click", close);
+
+ document.getElementById("headerSearchBtn").addEventListener("click", () => {
+  const products = document.getElementById("products");
+  products.style.display = "block";
+  products.scrollIntoView({behavior:"smooth", block:"start"});
+  setTimeout(() => document.getElementById("search").focus(), 350);
+ });
+
+ drawer.querySelectorAll("[data-store-category]").forEach(button => {
+  button.addEventListener("click", close);
+ });
+})();
 </script>
 
 </body>
