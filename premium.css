@@ -9910,3 +9910,28 @@ header .level-up-header-logo {
     max-height:55px!important;
   }
 }
+
+/* LEVEL UP — HEADER LOGO FINAL SIZE */
+header .level-up-header-logo {
+  width: 330px !important;
+  max-width: 100% !important;
+  height: 68px !important;
+  max-height: 68px !important;
+  object-fit: contain !important;
+  mix-blend-mode: screen !important;
+  background: transparent !important;
+  filter: drop-shadow(0 0 5px rgba(140,75,255,.22)) !important;
+}
+
+header .platinum-brand {
+  background: transparent !important;
+  overflow: visible !important;
+}
+
+@media(max-width:700px) {
+  header .level-up-header-logo {
+    width: 300px !important;
+    height: 64px !important;
+    max-height: 64px !important;
+  }
+}
