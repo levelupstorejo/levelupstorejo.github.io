@@ -10069,3 +10069,21 @@ header .platinum-brand {
     min-height: 66px !important;
   }
 }
+
+/* WhatsApp - Compact Size */
+@media(max-width:700px) {
+  #levelUpFloatingWhatsApp {
+    width:52px !important;
+    height:52px !important;
+    min-width:52px !important;
+    min-height:52px !important;
+    right:16px !important;
+    bottom:115px !important;
+  }
+
+  #levelUpFloatingWhatsApp svg {
+    width:32px !important;
+    height:32px !important;
+    flex:0 0 32px !important;
+  }
+}
