@@ -9793,51 +9793,52 @@ header .platinum-brand-en {
 
 
 
-/* LEVEL UP PREMIUM COUNTDOWN */
+
+/* LEVEL UP — COMPACT GLASS COUNTDOWN */
 #latestOffers .lu-countdown {
  width:max-content;
  max-width:100%;
- margin:10px 0 5px auto;
- padding:9px 12px;
- border:1px solid rgba(172,125,255,.3);
- border-radius:13px;
- background:linear-gradient(145deg,rgba(25,17,39,.9),rgba(9,9,17,.86));
- box-shadow:inset 0 1px 0 rgba(255,255,255,.04),
-            0 5px 16px rgba(0,0,0,.18);
- backdrop-filter:blur(12px);
- -webkit-backdrop-filter:blur(12px);
+ margin:8px auto 5px !important;
+ padding:6px 10px !important;
+ border:1px solid rgba(172,125,255,.20);
+ border-radius:10px;
+ background:rgba(12,10,18,.72);
+ box-shadow:0 3px 10px rgba(0,0,0,.12);
+ backdrop-filter:blur(10px);
+ -webkit-backdrop-filter:blur(10px);
 }
 #latestOffers .lu-countdown-label {
  display:block;
- margin-bottom:7px;
+ margin-bottom:3px;
  color:#C8B6DD;
- font-size:11px;
+ font-size:10px;
  text-align:center;
 }
 #latestOffers .lu-countdown-units {
  display:flex;
  align-items:center;
  justify-content:center;
- gap:5px;
+ gap:4px;
 }
 #latestOffers .lu-countdown-units>span {
- min-width:37px;
+ min-width:29px;
  display:flex;
  flex-direction:column;
  align-items:center;
- gap:3px;
+ gap:1px;
 }
 #latestOffers .lu-countdown-units b {
  color:#fff;
- font-size:18px;
+ font-size:14px;
+ line-height:1.1;
  font-variant-numeric:tabular-nums;
 }
 #latestOffers .lu-countdown-units small {
  color:#BCA8D7;
- font-size:9px;
+ font-size:8px;
 }
 #latestOffers .lu-countdown-units i {
  color:#A66CFF;
+ font-size:12px;
  font-style:normal;
- font-weight:800;
 }
