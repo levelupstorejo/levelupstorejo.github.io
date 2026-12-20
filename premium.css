@@ -9366,3 +9366,68 @@ header .platinum-brand-en {
   height:145px;
  }
 }
+
+/* LEVEL UP - Best sellers horizontal cards */
+#subscriptionShowcase .lu-subscription-track{
+ display:flex!important;
+ flex-direction:row!important;
+ direction:rtl!important;
+ flex-wrap:nowrap!important;
+ gap:14px!important;
+ overflow-x:auto!important;
+ overflow-y:hidden!important;
+ padding:14px 4px 22px!important;
+}
+
+#subscriptionShowcase .lu-subscription-card{
+ display:flex!important;
+ flex:0 0 255px!important;
+ width:255px!important;
+ min-width:255px!important;
+ max-width:255px!important;
+ flex-direction:column!important;
+ overflow:hidden!important;
+ border:2px solid rgba(130,150,190,.18)!important;
+ border-radius:25px!important;
+ background:#0b1729!important;
+ box-shadow:0 8px 25px rgba(0,190,230,.08)!important;
+ scroll-snap-align:start;
+}
+
+#subscriptionShowcase .lu-subscription-card .cover{
+ height:175px!important;
+ min-height:175px!important;
+ flex:none!important;
+}
+
+#subscriptionShowcase .lu-subscription-card .cover img{
+ width:100%!important;
+ height:100%!important;
+ object-fit:contain!important;
+}
+
+#subscriptionShowcase .lu-subscription-card .prod-body{
+ display:flex!important;
+ flex-direction:column!important;
+ flex:1!important;
+ padding:15px!important;
+ min-height:220px!important;
+}
+
+#subscriptionShowcase .lu-subscription-card .prod-body h3{
+ font-size:19px!important;
+ min-height:55px;
+}
+
+#subscriptionShowcase .lu-subscription-card .fgg-price-area{
+ margin-top:auto!important;
+}
+
+@media(max-width:700px){
+ #subscriptionShowcase .lu-subscription-card{
+  flex-basis:245px!important;
+  width:245px!important;
+  min-width:245px!important;
+  max-width:245px!important;
+ }
+}
