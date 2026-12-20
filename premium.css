@@ -9278,3 +9278,12 @@ header .platinum-brand-en {
   margin:15px auto 0!important;
  }
 }
+
+/* Blend gift cards artwork into LEVEL UP background */
+#levelupIntro .lu-giftcards-image{
+ mix-blend-mode:screen!important;
+ background:transparent!important;
+ border:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+}
