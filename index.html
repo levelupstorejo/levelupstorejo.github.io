@@ -703,12 +703,11 @@ function renderLatestOffers(){
    <article class="latest-offer-card" data-offer-slide="${i}" style="display:none">
     <div class="offer-image">${image}</div>
     <div class="offer-info">
-     ${discounted
-      ? `<img src="assets/limited-offer.png" alt="عرض لفترة محدودة" style="display:block;width:190px;height:auto;max-height:60px;object-fit:contain;margin:0 auto 10px;">`
-      : `<span class="offer-tag">اختيار LEVEL UP</span>`}
+     ${!discounted ? `<span class="offer-tag">اختيار LEVEL UP</span>` : ""}
      ${p.game_logo_url
       ? `<div class="offer-game-title"><img src="${escapeHTML(p.game_logo_url)}" alt="${escapeHTML(p.name || "")}" loading="lazy" style="display:block!important;width:auto!important;height:auto!important;max-width:338px!important;max-height:85px!important;object-fit:contain!important;margin:0 auto!important;"></div>`
       : `<h3>${escapeHTML(p.name || "منتج LEVEL UP")}</h3>`}
+     ${discounted ? `<img src="assets/limited-offer.png" alt="عرض لفترة محدودة" style="display:block;width:110px;height:auto;max-height:36px;object-fit:contain;margin:8px 0 0 auto;">` : ""}
      <div class="offer-prices">
       <strong>${newPrice.toFixed(2)} JOD</strong>
       ${discounted ? `<del style="color:#ffffff!important;">${oldPrice.toFixed(2)} JOD</del><span class="offer-percent">خصم ${percent}%</span>` : ""}
