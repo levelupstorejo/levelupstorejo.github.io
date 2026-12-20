@@ -10600,3 +10600,10 @@ header .platinum-brand {
   font-size: 8px !important;
   letter-spacing: 0 !important;
 }
+
+/* Enlarge Xbox icon only */
+#productGrid .levelup-platform-badge img {
+  width: 19px !important;
+  height: 19px !important;
+  flex-basis: 19px !important;
+}
