@@ -10087,3 +10087,24 @@ header .platinum-brand {
     flex:0 0 32px !important;
   }
 }
+
+/* LEVEL UP - GALAXY WHATSAPP BUTTON */
+#levelUpFloatingWhatsApp {
+  background: linear-gradient(135deg,#8b35ff 0%,#5120b8 48%,#00d9ff 100%) !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(0,217,255,.8) !important;
+  box-shadow:
+    0 0 10px rgba(139,53,255,.7),
+    0 0 22px rgba(0,217,255,.45),
+    0 0 35px rgba(139,53,255,.3) !important;
+}
+
+#levelUpFloatingWhatsApp svg {
+  color: white !important;
+}
+
+@keyframes levelUpWhatsAppFloat {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-9px); }
+}
+
