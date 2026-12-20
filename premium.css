@@ -8492,3 +8492,116 @@ header{
   -webkit-backdrop-filter:blur(16px);
   box-shadow:0 5px 22px rgba(0,0,0,.35);
 }
+
+/* LEVEL UP VIVID NEON */
+:root{
+ --galaxy-purple:#A348FF;
+ --galaxy-cyan:#20E7FF;
+ --galaxy-pink:#FF4FD8;
+ --line:rgba(163,72,255,.55);
+}
+
+body{
+ background:
+ radial-gradient(ellipse at 10% 10%,#32145d55,transparent 40%),
+ radial-gradient(ellipse at 90% 30%,#063e5850,transparent 40%),
+ #080612!important;
+}
+
+.section-title,#catalogTitle{
+ color:#fff!important;
+ text-shadow:0 0 14px #A348FF;
+}
+
+.gold-line{
+ background:linear-gradient(90deg,#A348FF,#20E7FF,#FF4FD8)!important;
+ box-shadow:0 0 14px #20E7FF;
+}
+
+.header-circle{
+ border-color:#A348FF!important;
+ background:linear-gradient(145deg,#261342,#101629)!important;
+ box-shadow:0 0 12px #A348FF66!important;
+}
+
+.product{
+ background:linear-gradient(145deg,#25143F,#0D1020)!important;
+ border:1px solid #8549D9!important;
+ box-shadow:0 0 12px #A348FF25!important;
+}
+
+.product:hover{
+ border-color:#20E7FF!important;
+ box-shadow:0 0 22px #20E7FF66!important;
+}
+
+.price,.new-price{
+ color:#20E7FF!important;
+ text-shadow:0 0 12px #20E7FF88;
+}
+
+.prod-category{
+ color:#20E7FF!important;
+}
+
+.add-btn,.details-add,.btn-gold,.offer-buy{
+ background:linear-gradient(110deg,#842BEE,#B23FFF,#416DFF,#16CFEA)!important;
+ color:white!important;
+ border:1px solid #D6B5FF!important;
+ box-shadow:0 0 12px #A348FF99,0 0 24px #20E7FF44!important;
+ transition:.25s!important;
+}
+
+.add-btn:hover,.details-add:hover,.btn-gold:hover,.offer-buy:hover{
+ filter:brightness(1.2)!important;
+ transform:translateY(-3px);
+ box-shadow:0 0 20px #A348FF,0 0 30px #20E7FF88!important;
+}
+
+.detail-btn,#backToCategories,.btn-dark,.offer-all{
+ background:linear-gradient(135deg,#291743,#121B35)!important;
+ color:white!important;
+ border:1px solid #995DFF!important;
+ box-shadow:0 0 10px #A348FF44!important;
+}
+
+.detail-btn:hover,#backToCategories:hover,.btn-dark:hover,.offer-all:hover{
+ border-color:#20E7FF!important;
+ box-shadow:0 0 15px #20E7FF88!important;
+}
+
+.search,.filter{
+ background:#17112B!important;
+ border-color:#995DFF!important;
+}
+
+.search:focus,.filter:focus{
+ border-color:#20E7FF!important;
+ box-shadow:0 0 14px #20E7FF66!important;
+}
+
+#latestOffers .offer-prices strong{
+ color:#20E7FF!important;
+ text-shadow:0 0 15px #20E7FF;
+}
+
+#latestOffers .offer-thumb.active{
+ border-color:#A348FF!important;
+ box-shadow:0 0 18px #A348FF!important;
+}
+
+#latestOffers .offer-thumb strong{
+ color:#20E7FF!important;
+}
+
+.header-circle .cart-count,.cart-count{
+ background:linear-gradient(135deg,#FF4FD8,#873BFF)!important;
+ color:white!important;
+ box-shadow:0 0 12px #FF4FD8!important;
+}
+
+.benefit,.payment-card{
+ background:linear-gradient(145deg,#211438,#101629)!important;
+ border-color:#7546B9!important;
+}
+
