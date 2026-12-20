@@ -9287,3 +9287,8 @@ header .platinum-brand-en {
  outline:0!important;
  box-shadow:none!important;
 }
+
+#levelupIntro .lu-giftcards-image{
+ mix-blend-mode:normal!important;
+ background:transparent!important;
+}
