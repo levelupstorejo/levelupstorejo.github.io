@@ -305,7 +305,7 @@ footer{
  .section-title{font-size:21px}
 }
 </style>
-<link rel="stylesheet" href="premium.css?v=34">
+<link rel="stylesheet" href="premium.css?v=35">
 </head>
 
 <body>
@@ -907,35 +907,37 @@ function renderProducts(){
    ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
    : "";
 
+  const platformLogo = cat === "cards"
+   ? ""
+   : cat === "psplus"
+    ? "assets/brand/playstation-plus.svg"
+    : "assets/brand/xbox.svg";
+
+  const platformName = cat === "psplus" ? "PlayStation Plus" : "Xbox";
+
   return `
-   <article class="product fgg-product-card">
+   <article class="product fgg-product-card levelup-showcase-card"
+    data-open-product="${escapeHTML(String(p.id))}"
+    role="button" tabindex="0"
+    aria-label="تفاصيل ${escapeHTML(p.name)}">
+
     <div class="cover fgg-product-media">
      ${image}
      <span class="cover-fallback" style="${p.image_url ? "display:none" : ""}">🎮</span>
-     <span class="product-tag">${escapeHTML(categoryName(cat))}</span>
-     ${discounted ? '<span class="fgg-discount-badge">عرض خاص</span>' : ''}
+
+     ${platformLogo ? `
+      <span class="levelup-platform-badge">
+       <img src="${platformLogo}" alt="${platformName}">
+      </span>
+     ` : ""}
     </div>
 
     <div class="prod-body fgg-product-body">
-     <div class="prod-category">${escapeHTML(categoryName(cat))}</div>
      <h3>${escapeHTML(p.name)}</h3>
-     <p class="prod-desc">${escapeHTML(p.description || "متوفر الآن من LEVEL UP")}</p>
 
-     <div class="fgg-price-area">
-      <div class="fgg-price-label">السعر</div>
-      <div class="fgg-price-values">
-       ${discounted ? `<span class="old-price">${price.toFixed(2)} JOD</span>` : ''}
-       <span class="price">${finalPrice.toFixed(2)} <small>JOD</small></span>
-      </div>
-     </div>
-
-     <div class="fgg-product-actions">
-      <button type="button" class="detail-btn" data-open-product="${escapeHTML(String(p.id))}">
-       التفاصيل
-      </button>
-      <button type="button" class="add-btn" onclick="addToCart('${escapeHTML(String(p.id))}')">
-       أضف للسلة +
-      </button>
+     <div class="levelup-showcase-price">
+      ${discounted ? `<span class="old-price">${price.toFixed(2)} JOD</span>` : ""}
+      <span class="price">${finalPrice.toFixed(2)} <small>JOD</small></span>
      </div>
     </div>
    </article>

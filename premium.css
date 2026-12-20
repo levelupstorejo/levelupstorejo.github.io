@@ -10311,3 +10311,136 @@ header .platinum-brand {
   color: #999 !important;
 }
 
+
+/* LEVEL UP - Showcase cards inspired by reference */
+#productGrid .levelup-showcase-card {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+  border: 1px solid rgba(145,125,220,.30) !important;
+  border-radius: 23px !important;
+  background: linear-gradient(160deg,#111a31 0%,#0b1022 100%) !important;
+  box-shadow: 0 8px 25px rgba(0,0,0,.28) !important;
+}
+
+#productGrid .levelup-showcase-card .cover {
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 5 !important;
+  background: #10172b !important;
+  border-radius: 17px !important;
+  margin: 9px 9px 0 !important;
+  width: calc(100% - 18px) !important;
+}
+
+#productGrid .levelup-showcase-card .cover img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+#productGrid .levelup-platform-badge {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  z-index: 3 !important;
+  width: 92px !important;
+  height: 39px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 5px 9px !important;
+  border: 1px solid rgba(180,160,255,.35) !important;
+  border-radius: 12px !important;
+  background: rgba(20,18,37,.94) !important;
+  box-shadow: 0 4px 15px rgba(0,0,0,.3) !important;
+}
+
+#productGrid .levelup-platform-badge img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+#productGrid .levelup-showcase-card .prod-body {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  padding: 20px 13px 22px !important;
+  text-align: center !important;
+}
+
+#productGrid .levelup-showcase-card .prod-body h3 {
+  min-height: 66px !important;
+  margin: 0 !important;
+  color: #f4f2ff !important;
+  font-size: 17px !important;
+  font-weight: 900 !important;
+  line-height: 1.6 !important;
+  text-align: center !important;
+}
+
+#productGrid .levelup-showcase-price {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  margin-top: auto !important;
+}
+
+#productGrid .levelup-showcase-price .price {
+  width: auto !important;
+  margin: 0 !important;
+  color: #65dcff !important;
+  font-size: 27px !important;
+  font-weight: 1000 !important;
+  line-height: 1.3 !important;
+}
+
+#productGrid .levelup-showcase-price .price small {
+  font-size: 13px !important;
+  font-weight: 900 !important;
+}
+
+#productGrid .levelup-showcase-price .old-price {
+  color: #9998ad !important;
+  font-size: 13px !important;
+}
+
+#productGrid .levelup-showcase-card:active {
+  transform: scale(.985) !important;
+}
+
+@media(max-width:480px) {
+  #productGrid .levelup-showcase-card {
+    border-radius: 18px !important;
+  }
+
+  #productGrid .levelup-showcase-card .prod-body {
+    padding: 14px 8px 17px !important;
+    gap: 10px !important;
+  }
+
+  #productGrid .levelup-showcase-card .prod-body h3 {
+    font-size: 13px !important;
+    min-height: 58px !important;
+  }
+
+  #productGrid .levelup-showcase-price .price {
+    font-size: 21px !important;
+  }
+
+  #productGrid .levelup-platform-badge {
+    width: 76px !important;
+    height: 33px !important;
+  }
+}
+
