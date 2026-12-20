@@ -9632,3 +9632,9 @@ header .platinum-brand-en {
   display: none !important;
 }
 
+
+.offer-thumb-name {
+  display: none !important;
+  visibility: hidden !important;
+}
+
