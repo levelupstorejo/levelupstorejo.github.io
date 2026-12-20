@@ -10444,3 +10444,47 @@ header .platinum-brand {
   }
 }
 
+
+/* LEVEL UP - Restore game titles and original platform logos */
+
+#productGrid .levelup-showcase-card .prod-body h3 {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  min-height: 58px !important;
+  height: auto !important;
+  overflow: visible !important;
+  color: #f5f2ff !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  line-height: 1.55 !important;
+  text-align: center !important;
+  margin: 0 0 12px !important;
+  padding: 0 3px !important;
+  white-space: normal !important;
+  -webkit-line-clamp: unset !important;
+}
+
+#productGrid .levelup-platform-badge {
+  background: #f5f5f7 !important;
+  border: 1px solid rgba(190,175,255,.55) !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,.28) !important;
+}
+
+#productGrid .levelup-platform-badge img {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
+  object-fit: contain !important;
+}
+
+@media(max-width:480px) {
+  #productGrid .levelup-showcase-card .prod-body h3 {
+    min-height: 54px !important;
+    font-size: 13px !important;
+    margin-bottom: 9px !important;
+  }
+}
+
