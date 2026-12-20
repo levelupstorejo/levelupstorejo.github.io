@@ -10004,3 +10004,68 @@ header .platinum-brand {
     height: 64px !important;
   }
 }
+
+
+/* LEVEL UP FLOATING WHATSAPP - FINAL FIX */
+#levelUpFloatingWhatsApp {
+  position: fixed !important;
+  right: 20px !important;
+  bottom: 125px !important;
+  left: auto !important;
+  top: auto !important;
+  width: 68px !important;
+  height: 68px !important;
+  min-width: 68px !important;
+  min-height: 68px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 3px solid rgba(255,255,255,.18) !important;
+  border-radius: 50% !important;
+  background: #20d366 !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  overflow: visible !important;
+  z-index: 2147483647 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  box-shadow:
+    0 0 0 8px rgba(32,211,102,.13),
+    0 0 25px rgba(32,211,102,.65),
+    0 0 45px rgba(32,211,102,.35) !important;
+  animation: levelUpWaBounce 1.8s ease-in-out infinite !important;
+}
+
+#levelUpFloatingWhatsApp::before,
+#levelUpFloatingWhatsApp::after {
+  content: none !important;
+  display: none !important;
+}
+
+#levelUpFloatingWhatsApp svg {
+  display: block !important;
+  width: 40px !important;
+  height: 40px !important;
+  flex: 0 0 40px !important;
+  color: white !important;
+}
+
+@keyframes levelUpWaBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@media(max-width:700px) {
+  #levelUpFloatingWhatsApp {
+    right: 18px !important;
+    bottom: 120px !important;
+    width: 66px !important;
+    height: 66px !important;
+    min-width: 66px !important;
+    min-height: 66px !important;
+  }
+}
