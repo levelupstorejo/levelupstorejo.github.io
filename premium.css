@@ -9935,3 +9935,16 @@ header .platinum-brand {
     max-height: 64px !important;
   }
 }
+
+/* LEVEL UP - FINAL MOBILE LOGO SIZE */
+@media (max-width:700px) {
+  header .level-up-header-logo {
+    width:270px !important;
+    height:58px !important;
+    max-width:calc(100% - 150px) !important;
+    max-height:58px !important;
+    object-fit:contain !important;
+    display:block !important;
+    margin:auto !important;
+  }
+}
