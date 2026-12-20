@@ -10718,6 +10718,8 @@ header .platinum-brand {
   from{transform:translateX(0)}
   to{transform:translateX(-50%)}
 }
+  to{transform:translateX(-50%)}
+}
 @media(max-width:700px){
   .levelup-funny-ticker{min-height:39px}
   .levelup-ticker-group{gap:18px;padding:9px 14px}
