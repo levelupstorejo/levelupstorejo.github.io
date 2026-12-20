@@ -10620,3 +10620,52 @@ header .platinum-brand {
   overflow: visible !important;
   display: block !important;
 }
+
+/* LEVEL UP - Final gaming cards identity */
+#productGrid .levelup-showcase-card {
+  background: linear-gradient(155deg,#10091e 0%,#080b18 100%) !important;
+  border: 1px solid rgba(145,105,235,.42) !important;
+  box-shadow: 0 8px 25px rgba(0,0,0,.38) !important;
+}
+
+#productGrid .levelup-showcase-card .cover {
+  aspect-ratio: 3 / 4 !important;
+  background: #100b20 !important;
+  border: 1px solid rgba(125,95,210,.28) !important;
+}
+
+#productGrid .levelup-showcase-card .cover img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+#productGrid .levelup-showcase-card .prod-body {
+  flex: 0 0 auto !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  padding: 12px 10px 16px !important;
+}
+
+#productGrid .levelup-showcase-card .prod-body h3 {
+  min-height: 0 !important;
+  margin: 0 !important;
+  color: #f3efff !important;
+  font-size: 15px !important;
+  line-height: 1.45 !important;
+}
+
+#productGrid .levelup-showcase-price {
+  margin-top: 8px !important;
+  gap: 3px !important;
+}
+
+#productGrid .levelup-showcase-price .price {
+  color: #65dcff !important;
+}
+
+#productGrid .levelup-showcase-price .old-price {
+  color: #aaa5ba !important;
+}
+
