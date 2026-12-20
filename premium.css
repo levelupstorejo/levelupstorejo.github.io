@@ -9848,3 +9848,48 @@ header .platinum-brand-en {
   transform: translateY(-20px) !important;
   margin-bottom: -12px !important;
 }
+
+
+/* LEVEL UP — FINAL TEXT WORDMARK */
+header .platinum-brand{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:3px!important;
+ padding:2px 5px!important;
+ text-decoration:none!important;
+}
+header .platinum-brand-en{
+ font-family:'Montserrat',Arial,sans-serif!important;
+ font-size:clamp(19px,5.2vw,27px)!important;
+ font-weight:1000!important;
+ letter-spacing:1.4px!important;
+ line-height:1.05!important;
+ background:linear-gradient(180deg,#fff,#d9d9e4 25%,#858594 50%,#fff 68%,#aaa9bb 85%,#fff)!important;
+ background-clip:text!important;
+ -webkit-background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;
+ filter:drop-shadow(0 0 5px rgba(151,94,255,.25))!important;
+}
+header .platinum-brand-en b{
+ background:inherit!important;
+ background-clip:text!important;
+ -webkit-background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;
+}
+header .platinum-brand-ar{
+ color:#d7c8ff!important;
+ font-size:11px!important;
+ font-weight:800!important;
+ letter-spacing:.5px!important;
+ text-shadow:0 0 7px rgba(151,94,255,.3)!important;
+ animation:none!important;
+}
+header .platinum-brand::after{
+ content:"";
+ width:48%;
+ height:1px;
+ margin-top:2px;
+ background:linear-gradient(90deg,transparent,#8c55ff,#a9eaff,#8c55ff,transparent);
+}
