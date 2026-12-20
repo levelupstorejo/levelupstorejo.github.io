@@ -10242,3 +10242,20 @@ header .platinum-brand {
   display: block !important;
 }
 
+
+/* Original logos - dark cosmic background */
+.header-drawer .drawer-icon.drawer-brand {
+  background: rgba(255,255,255,.045) !important;
+  border: 1px solid rgba(160,145,210,.16) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 0 12px rgba(110,90,190,.07) !important;
+}
+
+.header-drawer .drawer-brand-logo {
+  width: 29px !important;
+  height: 29px !important;
+  object-fit: contain !important;
+  display: block !important;
+  filter: none !important;
+}
+
