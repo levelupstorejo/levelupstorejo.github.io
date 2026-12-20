@@ -10108,3 +10108,19 @@ header .platinum-brand {
   50% { transform:translateY(-9px); }
 }
 
+
+/* FINAL GALAXY WHATSAPP OVERRIDE */
+#levelUpFloatingWhatsApp {
+  background: linear-gradient(135deg,#922cff,#5420bd 50%,#00d9ff) !important;
+  border: 2px solid #a66bff !important;
+  color: #fff !important;
+  box-shadow:
+    0 0 10px #922cff,
+    0 0 22px rgba(0,217,255,.8),
+    0 0 35px rgba(146,44,255,.5) !important;
+}
+
+#levelUpFloatingWhatsApp svg {
+  color: white !important;
+}
+
