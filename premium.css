@@ -10215,3 +10215,17 @@ header .platinum-brand {
   border-color: rgba(130, 160, 255, .28) !important;
 }
 
+
+.header-drawer .drawer-icon.drawer-brand {
+  overflow: hidden !important;
+  background: rgba(255,255,255,.055) !important;
+}
+
+.header-drawer .drawer-brand-logo {
+  display: block !important;
+  width: 26px !important;
+  height: 26px !important;
+  object-fit: contain !important;
+  filter: none !important;
+}
+
