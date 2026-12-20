@@ -8660,3 +8660,32 @@ header .platinum-brand-ar {
 header .platinum-brand-en {
   filter:drop-shadow(0 0 9px rgba(169,138,255,.35)) !important;
 }
+
+/* Compact game cards: image + price only */
+@media(max-width:700px){
+  #productGrid .cover{
+    height:85px!important;
+    aspect-ratio:auto!important;
+    overflow:hidden!important;
+  }
+
+  #productGrid .cover img{
+    object-fit:contain!important;
+    padding:6px!important;
+    box-sizing:border-box!important;
+  }
+
+  #productGrid .prod-body h3{
+    display:none!important;
+  }
+
+  #productGrid .prod-body{
+    padding:10px 6px!important;
+    justify-content:center!important;
+  }
+
+  #productGrid .price-row{
+    justify-content:center!important;
+    padding-top:4px!important;
+  }
+}
