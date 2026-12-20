@@ -691,7 +691,7 @@ function renderLatestOffers(){
  const dots = document.getElementById("offerDots");
  const controls = document.querySelector("#latestOffers .latest-offer-controls");
 
- const offers = [...allProducts];
+ const offers = [...allProducts].filter(p => currentPrice(p) < Number(p.price || 0));
 
  if(!offers.length){
   section.style.display = "none";
@@ -729,7 +729,7 @@ function renderLatestOffers(){
     <div class="offer-info">
      <span class="offer-tag">${discounted ? "عرض لفترة محدودة" : "اختيار LEVEL UP"}</span>
      ${p.game_logo_url
-      ? `<div class="offer-game-title"><img src="${escapeHTML(p.game_logo_url)}" alt="${escapeHTML(p.name || "")}" loading="lazy"></div>`
+      ? `<div class="offer-game-title"><img src="${escapeHTML(p.game_logo_url)}" alt="${escapeHTML(p.name || "")}" loading="lazy" style="display:block!important;width:auto!important;height:auto!important;max-width:260px!important;max-height:65px!important;object-fit:contain!important;margin:0 auto!important;"></div>`
       : `<h3>${escapeHTML(p.name || "منتج LEVEL UP")}</h3>`}
      <div class="offer-prices">
       <strong>${newPrice.toFixed(2)} JOD</strong>
