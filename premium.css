@@ -9948,3 +9948,14 @@ header .platinum-brand {
     margin:auto !important;
   }
 }
+
+@media (max-width:700px) {
+  header .level-up-header-logo {
+    width:290px !important;
+    height:62px !important;
+    max-width:calc(100% - 145px) !important;
+    max-height:62px !important;
+    object-fit:contain !important;
+    margin:auto !important;
+  }
+}
