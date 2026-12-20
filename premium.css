@@ -9620,3 +9620,10 @@ header .platinum-brand-en {
  font-weight:900!important;
  white-space:nowrap!important;
 }
+
+#latestOffers .offer-hero-actions .offer-all {
+  background: #ffffff !important;
+  color: #111111 !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: 0 0 12px rgba(255,255,255,.18) !important;
+}
