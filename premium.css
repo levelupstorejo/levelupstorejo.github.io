@@ -9716,3 +9716,78 @@ header .platinum-brand-en {
 #latestOffers .offer-thumb img {
  filter:brightness(.96) !important;
 }
+
+/* LEVEL UP — Premium subscription glass cards */
+
+#subscriptionShowcase .lu-square-subscription {
+  position: relative !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(170,125,255,.35) !important;
+  border-radius: 16px !important;
+  background: rgba(10,9,18,.72) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.2) !important;
+  transition: transform .4s ease,
+              border-color .4s ease,
+              box-shadow .4s ease !important;
+}
+
+#subscriptionShowcase .lu-square-image {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+}
+
+#subscriptionShowcase .lu-square-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  transition: transform .6s ease !important;
+}
+
+#subscriptionShowcase .lu-square-name {
+  position: relative !important;
+  z-index: 2 !important;
+  margin-top: auto !important;
+  padding: 8px 3px 3px !important;
+  background: rgba(8,8,16,.78) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border-radius: 9px 9px 0 0 !important;
+  color: #fff !important;
+}
+
+#subscriptionShowcase .lu-square-price {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  padding: 5px 2px 8px !important;
+  background: rgba(8,8,16,.88) !important;
+  color: #20E7FF !important;
+  font-weight: 900 !important;
+}
+
+#subscriptionShowcase .lu-square-subscription:active {
+  transform: scale(.97) !important;
+  border-color: rgba(170,125,255,.8) !important;
+}
+
+#subscriptionShowcase .lu-subscription-track {
+  scroll-behavior: smooth !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #subscriptionShowcase .lu-square-subscription,
+  #subscriptionShowcase .lu-square-image img {
+    transition: none !important;
+  }
+}
+
