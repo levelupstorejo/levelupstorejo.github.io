@@ -8922,3 +8922,60 @@ header .platinum-brand-en {
   min-height:390px!important;
  }
 }
+
+/* FINAL LEVEL UP BRAND OVERRIDE */
+#levelupIntro{
+ width:100vw!important;
+ max-width:none!important;
+ margin-left:calc(50% - 50vw)!important;
+ margin-right:calc(50% - 50vw)!important;
+ border:0!important;
+ border-radius:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+ background:
+ radial-gradient(ellipse at 75% 75%,#7228D522,transparent 45%),
+ radial-gradient(ellipse at 20% 55%,#16DDF522,transparent 45%),
+ linear-gradient(150deg,#080512,#090B1B 60%,#080512)!important;
+}
+
+#levelupIntro .lu-card-xbox{
+ background:linear-gradient(145deg,#20DFFF,#164A9B,#101A42)!important;
+ color:white!important;
+ border-color:#72EFFF!important;
+}
+
+#levelupIntro .lu-card-ps{
+ background:linear-gradient(145deg,#F5F2FF,#B9A5ED,#8271B9)!important;
+ color:#21143F!important;
+ border-color:#E8D9FF!important;
+}
+
+#levelupIntro .lu-card-steam{
+ background:linear-gradient(145deg,#5530A0,#21134F,#10152D)!important;
+ color:white!important;
+ border-color:#B68AFF!important;
+}
+
+#levelupIntro .lu-card-game{
+ background:linear-gradient(145deg,#A64EFF,#6225B8,#251044)!important;
+ color:white!important;
+ border-color:#D3A0FF!important;
+}
+
+#levelupIntro .lu-primary{
+ background:linear-gradient(110deg,#A348FF,#20DFFF)!important;
+ color:white!important;
+ box-shadow:0 0 22px #A348FF66!important;
+}
+
+#levelupIntro .lu-secondary{
+ background:linear-gradient(145deg,#24143D,#10182C)!important;
+ border-color:#A348FF!important;
+ color:white!important;
+}
+
+#levelupIntro .lu-intro-copy h1 em{
+ color:#20DFFF!important;
+ text-shadow:0 0 22px #20DFFF66!important;
+}
