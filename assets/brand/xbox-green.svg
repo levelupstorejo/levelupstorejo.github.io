@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 90">
+  <circle cx="43" cy="45" r="34" fill="#107C10"/>
+  <path d="M22 25 C32 18 39 19 43 23 C47 19 54 18 64 25
+           C57 34 50 43 43 54 C36 43 29 34 22 25Z"
+        fill="#fff"/>
+  <path d="M19 32 C13 43 18 58 29 66
+           C33 57 38 49 43 45
+           C48 49 53 57 57 66
+           C68 58 73 43 67 32
+           C57 36 49 44 43 54
+           C37 44 29 36 19 32Z"
+        fill="#fff"/>
+  <text x="87" y="59" fill="#fff"
+        font-family="Arial,sans-serif"
+        font-size="39" font-weight="900"
+        letter-spacing="2">XBOX</text>
+</svg>
