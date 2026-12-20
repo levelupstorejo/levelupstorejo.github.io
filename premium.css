@@ -10607,3 +10607,16 @@ header .platinum-brand {
   height: 19px !important;
   flex-basis: 19px !important;
 }
+
+/* Xbox icon - larger and fully visible */
+#productGrid .levelup-platform-badge img {
+  width: 25px !important;
+  height: 25px !important;
+  min-width: 25px !important;
+  min-height: 25px !important;
+  flex: 0 0 25px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  overflow: visible !important;
+  display: block !important;
+}
