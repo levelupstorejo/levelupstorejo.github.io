@@ -10181,3 +10181,37 @@ header .platinum-brand {
 .drawer-icon.purple {color:#bb8cff;background:rgba(187,140,255,.12)}
 .drawer-icon.neutral {color:#c5c6d4;background:rgba(197,198,212,.1)}
 
+
+/* LEVEL UP - subtle cosmic drawer finish */
+.header-drawer .drawer-head {
+  position: relative !important;
+  border-bottom: 0 !important;
+  padding-bottom: 19px !important;
+  margin-bottom: 7px !important;
+}
+
+.header-drawer .drawer-head::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(100, 210, 255, .45),
+    rgba(165, 120, 255, .5),
+    transparent
+  );
+}
+
+.header-drawer .drawer-item {
+  transition: background .2s ease, border-color .2s ease !important;
+}
+
+.header-drawer .drawer-item:hover {
+  background: rgba(130, 110, 255, .08) !important;
+  border-color: rgba(130, 160, 255, .28) !important;
+}
+
