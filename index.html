@@ -744,7 +744,15 @@ function renderLatestOffers(){
   latestOfferIndex = (index + offers.length) % offers.length;
 
   slides.querySelectorAll("[data-offer-slide]").forEach((el,i) => {
-   el.style.setProperty("display", i === latestOfferIndex ? "block" : "none", "important");
+   if(i === latestOfferIndex){
+    el.style.setProperty("display", "block", "important");
+    el.classList.remove("offer-slide-enter");
+    void el.offsetWidth;
+    el.classList.add("offer-slide-enter");
+   }else{
+    el.classList.remove("offer-slide-enter");
+    el.style.setProperty("display", "none", "important");
+   }
   });
 
   dots.querySelectorAll("button").forEach((el,i) => {

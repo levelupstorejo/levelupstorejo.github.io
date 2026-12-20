@@ -9697,3 +9697,22 @@ header .platinum-brand-en {
   display: none !important;
 }
 
+
+/* Smooth LEVEL UP offer transition */
+#latestOffers .offer-slide-enter {
+ animation: levelUpSmooth .55s cubic-bezier(.22,.61,.36,1) both !important;
+}
+@keyframes levelUpSmooth {
+ from { opacity:0; transform:translateX(12px); }
+ to { opacity:1; transform:translateX(0); }
+}
+#latestOffers .offer-thumb {
+ box-shadow:0 3px 10px rgba(0,0,0,.18) !important;
+ transition:all .5s ease !important;
+}
+#latestOffers .offer-thumb.active {
+ box-shadow:0 0 8px rgba(163,72,255,.22) !important;
+}
+#latestOffers .offer-thumb img {
+ filter:brightness(.96) !important;
+}
