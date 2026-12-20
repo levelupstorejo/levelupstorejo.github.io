@@ -709,7 +709,7 @@ function renderLatestOffers(){
       : `<h3>${escapeHTML(p.name || "منتج LEVEL UP")}</h3>`}
      <div class="offer-prices">
       <strong>${newPrice.toFixed(2)} JOD</strong>
-      ${discounted ? `<del>${oldPrice.toFixed(2)} JOD</del><span class="offer-percent">خصم ${percent}%</span>` : ""}
+      ${discounted ? `<del style="color:#ff4d5a!important;">${oldPrice.toFixed(2)} JOD</del><span class="offer-percent">خصم ${percent}%</span>` : ""}
      </div>
      <div class="offer-hero-actions">
       <button type="button" class="offer-buy" data-offer-buy="${i}">
