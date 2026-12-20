@@ -9893,3 +9893,20 @@ header .platinum-brand::after{
  margin-top:2px;
  background:linear-gradient(90deg,transparent,#8c55ff,#a9eaff,#8c55ff,transparent);
 }
+
+/* LEVEL UP HEADER IMAGE LOGO */
+header .level-up-header-logo {
+  display:block!important;
+  width:100%!important;
+  max-width:310px!important;
+  height:auto!important;
+  max-height:65px!important;
+  object-fit:contain!important;
+  margin:auto!important;
+}
+@media(max-width:700px) {
+  header .level-up-header-logo {
+    max-width:245px!important;
+    max-height:55px!important;
+  }
+}
