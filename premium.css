@@ -9155,3 +9155,97 @@ header .platinum-brand-en {
   left:3%!important;
  }
 }
+
+/* LEVEL UP - REAL FLOATING IMAGE CARDS */
+#levelupIntro{
+ width:100vw!important;
+ max-width:none!important;
+ margin-left:calc(50% - 50vw)!important;
+ margin-right:calc(50% - 50vw)!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ background:
+ radial-gradient(ellipse at 15% 70%,#20DFFF18,transparent 45%),
+ radial-gradient(ellipse at 85% 65%,#9B45FF22,transparent 45%),
+ #080512!important;
+ padding:30px 18px 10px!important;
+}
+
+#levelupIntro .lu-card-cloud{
+ position:relative!important;
+ width:100%!important;
+ max-width:520px!important;
+ min-height:290px!important;
+ margin:10px auto 0!important;
+}
+
+#levelupIntro .lu-image-card{
+ position:absolute!important;
+ width:34%!important;
+ height:190px!important;
+ overflow:hidden!important;
+ border-radius:12px!important;
+ border:1px solid #B98AFF!important;
+ background:#17102D!important;
+ box-shadow:0 12px 30px #0009,0 0 15px #A348FF33!important;
+}
+
+#levelupIntro .lu-image-card img{
+ width:100%!important;
+ height:100%!important;
+ display:block!important;
+ object-fit:cover!important;
+}
+
+#levelupIntro .lu-img-one{
+ top:0!important;right:7%!important;
+ transform:rotate(9deg)!important;z-index:2!important;
+}
+#levelupIntro .lu-img-two{
+ top:55px!important;right:34%!important;
+ transform:rotate(-7deg)!important;z-index:5!important;
+}
+#levelupIntro .lu-img-three{
+ top:105px!important;right:5%!important;
+ transform:rotate(-8deg)!important;z-index:3!important;
+}
+#levelupIntro .lu-img-four{
+ top:35px!important;left:3%!important;
+ transform:rotate(-12deg)!important;z-index:2!important;
+}
+#levelupIntro .lu-img-five{
+ top:145px!important;left:30%!important;
+ transform:rotate(7deg)!important;z-index:1!important;
+}
+
+@media(max-width:700px){
+ #levelupIntro .lu-intro-copy h1{
+  font-size:32px!important;
+  line-height:1.35!important;
+  margin:12px 0!important;
+ }
+ #levelupIntro .lu-intro-copy p{
+  font-size:12px!important;
+  line-height:1.8!important;
+ }
+ #levelupIntro .lu-intro-actions a{
+  min-height:43px!important;
+  font-size:11px!important;
+ }
+ #levelupIntro .lu-card-cloud{
+  min-height:235px!important;
+  max-width:390px!important;
+  margin-top:8px!important;
+ }
+ #levelupIntro .lu-image-card{
+  width:32%!important;
+  height:145px!important;
+  border-radius:9px!important;
+ }
+ #levelupIntro .lu-img-one{top:0!important;right:8%!important}
+ #levelupIntro .lu-img-two{top:43px!important;right:34%!important}
+ #levelupIntro .lu-img-three{top:83px!important;right:5%!important}
+ #levelupIntro .lu-img-four{top:25px!important;left:3%!important}
+ #levelupIntro .lu-img-five{top:112px!important;left:30%!important}
+}
