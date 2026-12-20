@@ -10715,10 +10715,8 @@ header .platinum-brand {
   animation-play-state:paused;
 }
 @keyframes levelupTickerMove{
-  from{transform:translateX(0)}
-  to{transform:translateX(-50%)}
-}
-  to{transform:translateX(-50%)}
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
 }
 @media(max-width:700px){
   .levelup-funny-ticker{min-height:39px}
