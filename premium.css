@@ -9842,3 +9842,9 @@ header .platinum-brand-en {
  font-size:12px;
  font-style:normal;
 }
+
+/* Countdown vertical position refinement */
+#latestOffers .lu-countdown {
+  transform: translateY(-20px) !important;
+  margin-bottom: -12px !important;
+}
