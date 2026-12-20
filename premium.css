@@ -9791,3 +9791,53 @@ header .platinum-brand-en {
   }
 }
 
+
+
+/* LEVEL UP PREMIUM COUNTDOWN */
+#latestOffers .lu-countdown {
+ width:max-content;
+ max-width:100%;
+ margin:10px 0 5px auto;
+ padding:9px 12px;
+ border:1px solid rgba(172,125,255,.3);
+ border-radius:13px;
+ background:linear-gradient(145deg,rgba(25,17,39,.9),rgba(9,9,17,.86));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.04),
+            0 5px 16px rgba(0,0,0,.18);
+ backdrop-filter:blur(12px);
+ -webkit-backdrop-filter:blur(12px);
+}
+#latestOffers .lu-countdown-label {
+ display:block;
+ margin-bottom:7px;
+ color:#C8B6DD;
+ font-size:11px;
+ text-align:center;
+}
+#latestOffers .lu-countdown-units {
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+}
+#latestOffers .lu-countdown-units>span {
+ min-width:37px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:3px;
+}
+#latestOffers .lu-countdown-units b {
+ color:#fff;
+ font-size:18px;
+ font-variant-numeric:tabular-nums;
+}
+#latestOffers .lu-countdown-units small {
+ color:#BCA8D7;
+ font-size:9px;
+}
+#latestOffers .lu-countdown-units i {
+ color:#A66CFF;
+ font-style:normal;
+ font-weight:800;
+}

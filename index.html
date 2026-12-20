@@ -305,7 +305,7 @@ footer{
  .section-title{font-size:21px}
 }
 </style>
-<link rel="stylesheet" href="premium.css?v=13">
+<link rel="stylesheet" href="premium.css?v=14">
 </head>
 
 <body>
@@ -658,6 +658,31 @@ async function loadProducts(){
 
 let latestOfferIndex = 0;
 let latestOfferTimer = null;
+let latestOfferCountdownTimer = null;
+
+function updateOfferCountdowns(){
+ document.querySelectorAll("#latestOfferSlides [data-countdown]").forEach(box => {
+  const remaining = Math.max(0, Number(box.dataset.countdown) - Date.now());
+  const total = Math.floor(remaining / 1000);
+
+  const values = {
+   days: Math.floor(total / 86400),
+   hours: Math.floor((total % 86400) / 3600),
+   minutes: Math.floor((total % 3600) / 60),
+   seconds: total % 60
+  };
+
+  Object.entries(values).forEach(([key,value]) => {
+   const node = box.querySelector(`[data-time="${key}"]`);
+   if(node) node.textContent = String(value).padStart(2,"0");
+  });
+
+  if(remaining <= 0 && !box.dataset.expiredReloaded){
+   box.dataset.expiredReloaded = "yes";
+   setTimeout(() => loadProducts(), 1000);
+  }
+ });
+}
 
 
 
@@ -708,6 +733,15 @@ function renderLatestOffers(){
       ? `<div class="offer-game-title"><img src="${escapeHTML(p.game_logo_url)}" alt="${escapeHTML(p.name || "")}" loading="lazy" style="display:block!important;width:auto!important;height:auto!important;max-width:338px!important;max-height:85px!important;object-fit:contain!important;margin:0 auto!important;"></div>`
       : `<h3>${escapeHTML(p.name || "منتج LEVEL UP")}</h3>`}
      ${discounted ? `<img src="assets/limited-offer.png" alt="عرض لفترة محدودة" style="display:block;width:110px;height:auto;max-height:36px;object-fit:contain;margin:8px 0 0 auto;">` : ""}
+     ${discounted && p.discount_ends_at ? `<div class="lu-countdown" data-countdown="${new Date(p.discount_ends_at).getTime()}">
+      <span class="lu-countdown-label">الوقت المتبقي لانتهاء العرض</span>
+      <div class="lu-countdown-units" dir="ltr">
+       <span><b data-time="days">00</b><small>يوم</small></span>
+       <i>:</i><span><b data-time="hours">00</b><small>ساعة</small></span>
+       <i>:</i><span><b data-time="minutes">00</b><small>دقيقة</small></span>
+       <i>:</i><span><b data-time="seconds">00</b><small>ثانية</small></span>
+      </div>
+     </div>` : ""}
      <div class="offer-prices">
       <strong>${newPrice.toFixed(2)} JOD</strong>
       ${discounted ? `<del style="color:#ffffff!important;">${oldPrice.toFixed(2)} JOD</del><span class="offer-percent">خصم ${percent}%</span>` : ""}
@@ -792,6 +826,10 @@ function renderLatestOffers(){
 
  if(latestOfferTimer) clearInterval(latestOfferTimer);
  latestOfferTimer = null;
+
+ if(latestOfferCountdownTimer) clearInterval(latestOfferCountdownTimer);
+ updateOfferCountdowns();
+ latestOfferCountdownTimer = setInterval(updateOfferCountdowns,1000);
 
  if(offers.length > 1){
   latestOfferTimer = setInterval(() => show(latestOfferIndex + 1), 5000);
