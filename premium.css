@@ -9557,3 +9557,66 @@ header .platinum-brand-en {
  padding:3px 1px!important;
  font-size:7px!important;
 }
+
+/* LEVEL UP - Square subscription tiles */
+#subscriptionShowcase .lu-subscription-track{
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:nowrap!important;
+ gap:9px!important;
+ overflow-x:auto!important;
+}
+
+#subscriptionShowcase .lu-square-subscription{
+ flex:0 0 calc((100% - 27px) / 4)!important;
+ min-width:calc((100% - 27px) / 4)!important;
+ aspect-ratio:1/1!important;
+ height:auto!important;
+ padding:7px!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ gap:5px!important;
+ border:1px solid #8549D9!important;
+ border-radius:17px!important;
+ background:linear-gradient(145deg,#25143F,#0D1020)!important;
+ color:white!important;
+ overflow:hidden!important;
+ cursor:pointer!important;
+}
+
+#subscriptionShowcase .lu-square-image{
+ width:100%!important;
+ aspect-ratio:1/1!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ overflow:hidden!important;
+ border-radius:11px!important;
+}
+
+#subscriptionShowcase .lu-square-image img{
+ width:100%!important;
+ height:100%!important;
+ object-fit:cover!important;
+}
+
+#subscriptionShowcase .lu-square-name{
+ width:100%!important;
+ font-size:10px!important;
+ line-height:1.35!important;
+ text-align:center!important;
+ font-weight:800!important;
+ display:-webkit-box!important;
+ -webkit-line-clamp:2!important;
+ -webkit-box-orient:vertical!important;
+ overflow:hidden!important;
+}
+
+#subscriptionShowcase .lu-square-price{
+ color:#20E7FF!important;
+ font-size:10px!important;
+ font-weight:900!important;
+ white-space:nowrap!important;
+}

@@ -1105,7 +1105,7 @@ function renderSubscriptionShowcase(){
 
  const subscriptions = allProducts.filter(p =>
   getCategory(p) === "pass" || getCategory(p) === "psplus"
- ).slice(0,6);
+ ).slice(0,12);
 
  if(!subscriptions.length){
   track.innerHTML = '<div class="empty-state">الاشتراكات غير متوفرة حالياً.</div>';
@@ -1113,42 +1113,21 @@ function renderSubscriptionShowcase(){
  }
 
  track.innerHTML = subscriptions.map(p=>{
-  const price = Number(p.price || 0);
   const finalPrice = currentPrice(p);
-  const discounted = finalPrice < price;
   const image = p.image_url
-   ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
-   : "";
+   ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" loading="lazy">`
+   : `<span class="lu-square-fallback">🎮</span>`;
 
   return `
-   <article class="product fgg-product-card lu-subscription-card">
-    <div class="cover fgg-product-media">
-     ${image}
-     <span class="cover-fallback" style="${p.image_url ? "display:none" : ""}">🎮</span>
-     <span class="product-tag">${escapeHTML(categoryName(getCategory(p)))}</span>
-     ${discounted ? '<span class="fgg-discount-badge">عرض خاص</span>' : ''}
-    </div>
-    <div class="prod-body fgg-product-body">
-     <div class="prod-category">${escapeHTML(categoryName(getCategory(p)))}</div>
-     <h3>${escapeHTML(p.name)}</h3>
-     <p class="prod-desc">${escapeHTML(p.description || "متوفر الآن من LEVEL UP")}</p>
-     <div class="fgg-price-area">
-      <div class="fgg-price-label">السعر</div>
-      <div class="fgg-price-values">
-       ${discounted ? `<span class="old-price">${price.toFixed(2)} JOD</span>` : ''}
-       <span class="price">${finalPrice.toFixed(2)} <small>JOD</small></span>
-      </div>
-     </div>
-     <div class="fgg-product-actions">
-      <button type="button" class="detail-btn" data-open-product="${escapeHTML(String(p.id))}">التفاصيل</button>
-      <button type="button" class="add-btn" onclick="addToCart('${escapeHTML(String(p.id))}')">أضف للسلة +</button>
-     </div>
-    </div>
-   </article>
+   <button type="button" class="lu-square-subscription"
+    data-open-product="${escapeHTML(String(p.id))}">
+    <span class="lu-square-image">${image}</span>
+    <span class="lu-square-name">${escapeHTML(p.name)}</span>
+    <span class="lu-square-price">${finalPrice.toFixed(2)} JOD</span>
+   </button>
   `;
  }).join("");
 }
-
 document.getElementById("showAllSubscriptions")?.addEventListener("click",()=>{
  const productsSection = document.getElementById("products");
  productsSection.style.display = "block";
