@@ -10689,7 +10689,7 @@ header .platinum-brand {
   display:flex;
   width:max-content;
   direction:ltr;
-  animation:levelupTickerMove 48s linear infinite;
+  animation:levelupTickerMove 32s linear infinite;
 }
 .levelup-ticker-group{
   display:flex;
