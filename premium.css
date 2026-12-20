@@ -8480,3 +8480,15 @@ header .platinum-brand-ar {
   transform: none !important;
   margin: 0 auto !important;
 }
+
+/* تثبيت هيدر LEVEL UP أثناء التصفح */
+header{
+  position:sticky !important;
+  top:0 !important;
+  z-index:1000 !important;
+  width:100%;
+  background:rgba(9,8,12,.96) !important;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:0 5px 22px rgba(0,0,0,.35);
+}
