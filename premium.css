@@ -9249,3 +9249,32 @@ header .platinum-brand-en {
  #levelupIntro .lu-img-four{top:25px!important;left:3%!important}
  #levelupIntro .lu-img-five{top:112px!important;left:30%!important}
 }
+
+/* LEVEL UP - Gift Cards Artwork */
+#levelupIntro .lu-card-cloud{
+ width:100%!important;
+ max-width:460px!important;
+ min-height:0!important;
+ height:auto!important;
+ margin:18px auto 0!important;
+ position:relative!important;
+}
+
+#levelupIntro .lu-giftcards-image{
+ display:block!important;
+ width:100%!important;
+ max-width:100%!important;
+ height:auto!important;
+ object-fit:contain!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ margin:auto!important;
+}
+
+@media(max-width:700px){
+ #levelupIntro .lu-card-cloud{
+  max-width:390px!important;
+  margin:15px auto 0!important;
+ }
+}
