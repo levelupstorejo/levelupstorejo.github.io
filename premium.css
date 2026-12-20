@@ -9959,3 +9959,48 @@ header .platinum-brand {
     margin:auto !important;
   }
 }
+\n
+/* LEVEL UP - FLOATING WHATSAPP */
+#levelUpFloatingWhatsApp {
+  position: fixed !important;
+  right: 22px !important;
+  bottom: 105px !important;
+  width: 68px !important;
+  height: 68px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  background: #20d366 !important;
+  color: white !important;
+  z-index: 99999 !important;
+  text-decoration: none !important;
+  box-shadow:
+    0 0 0 8px rgba(32,211,102,.12),
+    0 0 25px rgba(32,211,102,.55),
+    0 0 48px rgba(32,211,102,.25) !important;
+  animation: levelUpWhatsAppFloat 2s ease-in-out infinite !important;
+}
+
+#levelUpFloatingWhatsApp svg {
+  width: 39px !important;
+  height: 39px !important;
+}
+
+@keyframes levelUpWhatsAppFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-11px); }
+}
+
+#levelUpFloatingWhatsApp:active {
+  transform: scale(.92);
+}
+
+@media(max-width:700px) {
+  #levelUpFloatingWhatsApp {
+    right: 18px !important;
+    bottom: 100px !important;
+    width: 64px !important;
+    height: 64px !important;
+  }
+}
