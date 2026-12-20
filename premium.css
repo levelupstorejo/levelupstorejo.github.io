@@ -10124,3 +10124,60 @@ header .platinum-brand {
   color: white !important;
 }
 
+
+/* LEVEL UP - FGG style drawer */
+.header-drawer {
+ gap: 9px !important;
+ padding: 22px 17px !important;
+ background: #101019 !important;
+}
+
+.header-drawer .drawer-item {
+ display: flex !important;
+ align-items: center !important;
+ gap: 13px !important;
+ width: 100% !important;
+ min-height: 53px !important;
+ padding: 8px 10px !important;
+ border: 1px solid rgba(150,150,190,.13) !important;
+ border-radius: 12px !important;
+ background: rgba(255,255,255,.035) !important;
+ color: #eeeafa !important;
+ text-align: right !important;
+ font-size: 14px !important;
+ font-weight: 600 !important;
+ transition: .2s ease !important;
+}
+
+.header-drawer .drawer-item:active {
+ background: rgba(130,105,255,.13) !important;
+ transform: scale(.98);
+}
+
+.drawer-icon {
+ width: 36px;
+ height: 36px;
+ min-width: 36px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ border-radius: 10px;
+ background: rgba(255,255,255,.055);
+}
+
+.drawer-icon svg {
+ width: 20px;
+ height: 20px;
+ fill: none;
+ stroke: currentColor;
+ stroke-width: 1.7;
+ stroke-linecap: round;
+ stroke-linejoin: round;
+}
+
+.drawer-icon.cyan {color:#54dfff;background:rgba(84,223,255,.11)}
+.drawer-icon.blue {color:#679aff;background:rgba(103,154,255,.12)}
+.drawer-icon.green {color:#65d99a;background:rgba(101,217,154,.11)}
+.drawer-icon.purple {color:#bb8cff;background:rgba(187,140,255,.12)}
+.drawer-icon.neutral {color:#c5c6d4;background:rgba(197,198,212,.1)}
+
