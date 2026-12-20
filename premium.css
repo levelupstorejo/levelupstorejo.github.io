@@ -9627,3 +9627,8 @@ header .platinum-brand-en {
   border: 1px solid #ffffff !important;
   box-shadow: 0 0 12px rgba(255,255,255,.18) !important;
 }
+
+#latestOffers .latest-offer-thumbs .offer-thumb-name {
+  display: none !important;
+}
+
