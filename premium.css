@@ -10229,3 +10229,16 @@ header .platinum-brand {
   filter: none !important;
 }
 
+
+.header-drawer .drawer-icon.drawer-brand {
+  background: #f0f0f0 !important;
+  border-radius: 10px !important;
+}
+
+.header-drawer .drawer-brand-logo {
+  width: 27px !important;
+  height: 27px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
