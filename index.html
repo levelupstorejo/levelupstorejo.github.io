@@ -305,7 +305,7 @@ footer{
  .section-title{font-size:21px}
 }
 </style>
-<link rel="stylesheet" href="premium.css?v=37">
+<link rel="stylesheet" href="premium.css?v=38">
 </head>
 
 <body>
@@ -927,7 +927,8 @@ function renderProducts(){
 
      ${platformLogo ? `
       <span class="levelup-platform-badge">
-       <img src="${platformLogo}" alt="${platformName}">
+       <img src="${platformLogo}" alt="">
+       <span class="platform-badge-name">${platformName.toUpperCase()}</span>
       </span>
      ` : ""}
     </div>

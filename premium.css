@@ -10508,3 +10508,29 @@ header .platinum-brand {
   filter: none !important;
 }
 
+
+/* LEVEL UP - Xbox compact platform badge */
+#productGrid .levelup-platform-badge {
+  width: 92px !important;
+  height: 34px !important;
+  padding: 4px 8px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  background: #171525 !important;
+  border: 1px solid rgba(139,92,246,.65) !important;
+}
+#productGrid .levelup-platform-badge img {
+  width: 23px !important;
+  height: 23px !important;
+  flex: 0 0 23px !important;
+  object-fit: contain !important;
+}
+#productGrid .platform-badge-name {
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.5px !important;
+}
