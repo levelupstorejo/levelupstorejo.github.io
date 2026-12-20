@@ -8793,3 +8793,132 @@ header .platinum-brand-en {
  .lu-card-steam{right:6%;bottom:0}
  .lu-card-game{left:2%;top:10%}
 }
+
+/* LEVEL UP HERO - FIXED FGG STYLE */
+#levelupIntro{
+ display:grid!important;
+ grid-template-columns:1fr!important;
+ gap:10px!important;
+ min-height:0!important;
+ padding:38px 24px 25px!important;
+ margin-top:24px!important;
+ border-radius:22px!important;
+ background:
+ radial-gradient(ellipse at 50% 85%,#063b5155,transparent 55%),
+ linear-gradient(160deg,#031522,#06101e)!important;
+ overflow:hidden!important;
+}
+
+#levelupIntro .lu-intro-copy{
+ width:100%!important;
+ max-width:none!important;
+ text-align:right!important;
+ order:1!important;
+}
+
+#levelupIntro .lu-eyebrow{
+ justify-content:flex-start!important;
+ color:#91b4c5!important;
+}
+
+#levelupIntro .lu-intro-copy h1{
+ font-size:clamp(38px,10vw,55px)!important;
+ line-height:1.4!important;
+ text-align:right!important;
+}
+
+#levelupIntro .lu-intro-copy p{
+ font-size:15px!important;
+ line-height:2.1!important;
+ text-align:right!important;
+}
+
+#levelupIntro .lu-intro-actions{
+ display:flex!important;
+ flex-direction:row!important;
+ gap:12px!important;
+}
+
+#levelupIntro .lu-intro-actions a{
+ flex:1!important;
+ min-width:0!important;
+ font-size:14px!important;
+}
+
+#levelupIntro .lu-trust-line{
+ text-align:right!important;
+}
+
+#levelupIntro .lu-card-cloud{
+ order:2!important;
+ position:relative!important;
+ width:100%!important;
+ min-height:350px!important;
+ margin:15px auto 0!important;
+ display:block!important;
+}
+
+#levelupIntro .lu-float-card{
+ position:absolute!important;
+ width:43%!important;
+ height:210px!important;
+ padding:14px!important;
+ border-radius:15px!important;
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:space-between!important;
+ overflow:hidden!important;
+ box-shadow:0 18px 35px #0009,0 0 15px #20dfff22!important;
+}
+
+#levelupIntro .lu-float-card strong{
+ display:block!important;
+ font-size:21px!important;
+ font-weight:900!important;
+ line-height:1.4!important;
+}
+
+#levelupIntro .lu-float-card span{
+ display:block!important;
+ font-size:10px!important;
+}
+
+#levelupIntro .lu-card-xbox{
+ top:0!important;
+ right:7%!important;
+ left:auto!important;
+ transform:rotate(9deg)!important;
+}
+
+#levelupIntro .lu-card-ps{
+ top:95px!important;
+ right:37%!important;
+ left:auto!important;
+ transform:rotate(-7deg)!important;
+ z-index:4!important;
+}
+
+#levelupIntro .lu-card-steam{
+ top:145px!important;
+ right:5%!important;
+ bottom:auto!important;
+ transform:rotate(-8deg)!important;
+}
+
+#levelupIntro .lu-card-game{
+ top:65px!important;
+ left:3%!important;
+ right:auto!important;
+ transform:rotate(-12deg)!important;
+}
+
+@media(min-width:701px){
+ #levelupIntro{
+  grid-template-columns:1fr 1fr!important;
+  min-height:560px!important;
+  padding:45px!important;
+ }
+ #levelupIntro .lu-card-cloud{
+  min-height:390px!important;
+ }
+}
