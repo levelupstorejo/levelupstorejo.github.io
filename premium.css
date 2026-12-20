@@ -10578,3 +10578,25 @@ header .platinum-brand {
   letter-spacing: .5px !important;
   white-space: nowrap !important;
 }
+
+/* Extra compact Xbox badge frame */
+#productGrid .levelup-platform-badge {
+  width: 58px !important;
+  height: 22px !important;
+  min-width: 58px !important;
+  padding: 2px 4px !important;
+  gap: 3px !important;
+  border-radius: 7px !important;
+  border-width: 1px !important;
+}
+
+#productGrid .levelup-platform-badge img {
+  width: 13px !important;
+  height: 13px !important;
+  flex-basis: 13px !important;
+}
+
+#productGrid .platform-badge-name {
+  font-size: 8px !important;
+  letter-spacing: 0 !important;
+}
