@@ -391,6 +391,21 @@ footer{
  </div>
 </section>
 
+
+<section class="wrap section lu-subscriptions" id="subscriptionShowcase">
+ <div class="section-head">
+  <h2 class="section-title">اشتراكات الألعاب 🎮</h2>
+  <p class="section-sub">اختار اشتراكك وكمل لعبك مع LEVEL UP</p>
+  <div class="gold-line"></div>
+ </div>
+ <div class="lu-subscription-track" id="subscriptionTrack">
+  <div class="loading">جاري تحميل الاشتراكات...</div>
+ </div>
+ <div class="lu-subscription-footer">
+  <button type="button" id="showAllSubscriptions">عرض كل الاشتراكات ←</button>
+ </div>
+</section>
+
 <section class="wrap section" id="products" style="display:none">
  <div class="section-head">
   <h2 class="section-title" id="catalogTitle">منتجات LEVEL UP</h2>
@@ -550,6 +565,14 @@ function getCategory(p){
  ) return "cards";
 
  if(
+  category.includes("psplus") ||
+  category.includes("playstation") ||
+  category.includes("بلايستيشن") ||
+  name.includes("ps plus") ||
+  name.includes("playstation plus")
+ ) return "psplus";
+
+ if(
   type === "subscription" ||
   category.includes("pass") ||
   category.includes("اشتراك") ||
@@ -562,17 +585,8 @@ function getCategory(p){
   category.includes("مشترك")
  ) return "shared";
 
- if(
-  category.includes("psplus") ||
-  category.includes("playstation") ||
-  category.includes("بلايستيشن") ||
-  name.includes("ps plus") ||
-  name.includes("playstation plus")
- ) return "psplus";
-
  return "games";
 }
-
 function categoryName(cat){
  const names = {
   games:"ألعاب Xbox",
@@ -630,6 +644,7 @@ async function loadProducts(){
 
   allProducts = data || [];
   renderLatestOffers();
+  renderSubscriptionShowcase();
   renderProducts();
   openProductFromUrl();
 
@@ -788,7 +803,10 @@ function renderProducts(){
   ).toLowerCase();
 
   return text.includes(search) &&
-   (category === "all" || getCategory(p) === category);
+   (category === "all" ||
+    (category === "subscriptions"
+     ? ["pass","psplus"].includes(getCategory(p))
+     : getCategory(p) === category));
  });
 
  if(sort === "low") products.sort((a,b)=>currentPrice(a)-currentPrice(b));
@@ -1078,6 +1096,68 @@ function checkout(){
 
  window.open(url,"_blank");
 }
+
+
+/* LEVEL UP - Subscription Showcase */
+function renderSubscriptionShowcase(){
+ const track = document.getElementById("subscriptionTrack");
+ if(!track) return;
+
+ const subscriptions = allProducts.filter(p =>
+  getCategory(p) === "pass" || getCategory(p) === "psplus"
+ ).slice(0,6);
+
+ if(!subscriptions.length){
+  track.innerHTML = '<div class="empty-state">الاشتراكات غير متوفرة حالياً.</div>';
+  return;
+ }
+
+ track.innerHTML = subscriptions.map(p=>{
+  const price = Number(p.price || 0);
+  const finalPrice = currentPrice(p);
+  const discounted = finalPrice < price;
+  const image = p.image_url
+   ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+   : "";
+
+  return `
+   <article class="product fgg-product-card lu-subscription-card">
+    <div class="cover fgg-product-media">
+     ${image}
+     <span class="cover-fallback" style="${p.image_url ? "display:none" : ""}">🎮</span>
+     <span class="product-tag">${escapeHTML(categoryName(getCategory(p)))}</span>
+     ${discounted ? '<span class="fgg-discount-badge">عرض خاص</span>' : ''}
+    </div>
+    <div class="prod-body fgg-product-body">
+     <div class="prod-category">${escapeHTML(categoryName(getCategory(p)))}</div>
+     <h3>${escapeHTML(p.name)}</h3>
+     <p class="prod-desc">${escapeHTML(p.description || "متوفر الآن من LEVEL UP")}</p>
+     <div class="fgg-price-area">
+      <div class="fgg-price-label">السعر</div>
+      <div class="fgg-price-values">
+       ${discounted ? `<span class="old-price">${price.toFixed(2)} JOD</span>` : ''}
+       <span class="price">${finalPrice.toFixed(2)} <small>JOD</small></span>
+      </div>
+     </div>
+     <div class="fgg-product-actions">
+      <button type="button" class="detail-btn" data-open-product="${escapeHTML(String(p.id))}">التفاصيل</button>
+      <button type="button" class="add-btn" onclick="addToCart('${escapeHTML(String(p.id))}')">أضف للسلة +</button>
+     </div>
+    </div>
+   </article>
+  `;
+ }).join("");
+}
+
+document.getElementById("showAllSubscriptions")?.addEventListener("click",()=>{
+ const productsSection = document.getElementById("products");
+ productsSection.style.display = "block";
+ document.getElementById("search").value = "";
+ document.getElementById("categoryFilter").value = "subscriptions";
+ document.getElementById("catalogTitle").textContent = "كل الاشتراكات";
+ renderProducts();
+ productsSection.scrollIntoView({behavior:"smooth"});
+});
 
 /* البحث والتصفية */
 document.getElementById("search").addEventListener("input",renderProducts);

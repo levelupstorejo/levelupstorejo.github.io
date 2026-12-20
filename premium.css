@@ -9292,3 +9292,77 @@ header .platinum-brand-en {
  mix-blend-mode:normal!important;
  background:transparent!important;
 }
+
+/* LEVEL UP - Horizontal subscriptions showcase */
+#subscriptionShowcase{
+ position:relative;
+ overflow:hidden;
+ padding-top:24px;
+ padding-bottom:30px;
+}
+
+#subscriptionShowcase .lu-subscription-track{
+ display:flex;
+ flex-direction:row;
+ gap:14px;
+ overflow-x:auto;
+ overflow-y:hidden;
+ padding:12px 4px 20px;
+ scroll-snap-type:x mandatory;
+ -webkit-overflow-scrolling:touch;
+ scrollbar-width:thin;
+ scrollbar-color:#9b5cff transparent;
+}
+
+#subscriptionShowcase .lu-subscription-card{
+ flex:0 0 245px;
+ width:245px;
+ min-width:245px;
+ scroll-snap-align:start;
+ border:1px solid rgba(155,92,255,.55);
+ box-shadow:0 8px 28px rgba(105,55,220,.13);
+}
+
+#subscriptionShowcase .lu-subscription-card .cover{
+ height:170px;
+}
+
+#subscriptionShowcase .lu-subscription-card .prod-body{
+ padding:14px;
+}
+
+#subscriptionShowcase .lu-subscription-footer{
+ display:flex;
+ justify-content:center;
+ margin-top:12px;
+}
+
+#subscriptionShowcase #showAllSubscriptions{
+ border:1px solid #9b5cff;
+ border-radius:14px;
+ padding:12px 26px;
+ color:#fff;
+ background:linear-gradient(110deg,#8b42ed,#16c9ed);
+ font-weight:800;
+ cursor:pointer;
+}
+
+#subscriptionShowcase .lu-subscription-track::-webkit-scrollbar{
+ height:5px;
+}
+
+#subscriptionShowcase .lu-subscription-track::-webkit-scrollbar-thumb{
+ background:linear-gradient(90deg,#9b5cff,#19d4ed);
+ border-radius:10px;
+}
+
+@media(max-width:700px){
+ #subscriptionShowcase .lu-subscription-card{
+  flex-basis:210px;
+  width:210px;
+  min-width:210px;
+ }
+ #subscriptionShowcase .lu-subscription-card .cover{
+  height:145px;
+ }
+}
