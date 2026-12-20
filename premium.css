@@ -9495,3 +9495,65 @@ header .platinum-brand-en {
  font-size:7px!important;
  padding:3px!important;
 }
+
+/* FINAL FIX - exactly 4 compact cards per mobile view */
+#subscriptionShowcase .lu-subscription-track{
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:nowrap!important;
+ gap:6px!important;
+ width:100%!important;
+ box-sizing:border-box!important;
+ overflow-x:auto!important;
+ overflow-y:hidden!important;
+}
+
+#subscriptionShowcase .lu-subscription-card{
+ display:flex!important;
+ flex:0 0 calc((100% - 18px) / 4)!important;
+ width:calc((100% - 18px) / 4)!important;
+ min-width:calc((100% - 18px) / 4)!important;
+ max-width:calc((100% - 18px) / 4)!important;
+ box-sizing:border-box!important;
+ border-radius:10px!important;
+}
+
+#subscriptionShowcase .lu-subscription-card .cover{
+ height:65px!important;
+ min-height:65px!important;
+}
+
+#subscriptionShowcase .lu-subscription-card .prod-body{
+ padding:5px!important;
+ min-height:125px!important;
+}
+
+#subscriptionShowcase .lu-subscription-card .prod-body h3{
+ font-size:9px!important;
+ line-height:1.4!important;
+ min-height:38px!important;
+ overflow-wrap:anywhere!important;
+}
+
+#subscriptionShowcase .lu-subscription-card .prod-desc{
+ font-size:7px!important;
+}
+
+#subscriptionShowcase .lu-subscription-card .prod-category{
+ font-size:8px!important;
+}
+
+#subscriptionShowcase .lu-subscription-card .price{
+ font-size:10px!important;
+}
+
+#subscriptionShowcase .lu-subscription-card .fgg-product-actions{
+ flex-direction:column!important;
+ gap:3px!important;
+}
+
+#subscriptionShowcase .lu-subscription-card .fgg-product-actions button{
+ min-height:25px!important;
+ padding:3px 1px!important;
+ font-size:7px!important;
+}
