@@ -11225,3 +11225,27 @@ footer .wrap {
   flex-basis:76px!important;
  }
 }
+
+/* LEVEL UP footer payment images - final sizing */
+.lu-footer-payment-card img{
+  width:100px!important;
+  height:68px!important;
+  flex:0 0 100px!important;
+  padding:0!important;
+  object-fit:contain!important;
+  background:transparent!important;
+  border-radius:8px!important;
+}
+
+@media(max-width:700px){
+  .lu-footer-payment-card{
+    min-height:82px!important;
+    padding:9px 12px!important;
+    gap:12px!important;
+  }
+  .lu-footer-payment-card img{
+    width:88px!important;
+    height:62px!important;
+    flex-basis:88px!important;
+  }
+}
