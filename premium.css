@@ -10671,3 +10671,77 @@ header .platinum-brand {
 
 
 
+
+
+/* LEVEL UP - Mixed products showcase */
+.lu-mixed-showcase{padding-top:28px;padding-bottom:42px}
+.lu-mixed-track{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:13px;
+}
+.lu-mixed-card{
+ min-width:0;padding:0;overflow:hidden;text-align:right;
+ border:1px solid rgba(145,105,235,.42);
+ border-radius:17px;
+ background:linear-gradient(155deg,#10091e,#080b18);
+ color:#f3efff;
+ box-shadow:0 8px 22px rgba(0,0,0,.28);
+ display:flex;flex-direction:column;cursor:pointer;
+ transition:transform .2s,border-color .2s;
+}
+.lu-mixed-card:hover{
+ transform:translateY(-3px);
+ border-color:#36d7ff;
+}
+.lu-mixed-image{
+ display:block;aspect-ratio:4/3;
+ background:#100b20;overflow:hidden;
+}
+.lu-mixed-image img{
+ display:block;width:100%;height:100%;object-fit:cover;
+}
+.lu-mixed-fallback{
+ height:100%;display:grid;place-items:center;font-size:32px;
+}
+.lu-mixed-info{
+ display:flex;flex-direction:column;gap:7px;padding:10px;
+}
+.lu-mixed-category{font-size:10px;color:#a99bcf}
+.lu-mixed-name{
+ font-size:13px;font-weight:800;line-height:1.45;min-height:37px;
+}
+.lu-mixed-price{
+ display:flex;flex-direction:column;gap:3px;margin-top:3px;
+}
+.lu-mixed-price del{font-size:10px;color:#aaa5ba}
+.lu-mixed-price strong{font-size:16px;color:#65dcff}
+.lu-mixed-price small{font-size:10px}
+.lu-mixed-footer{text-align:center;margin-top:22px}
+.lu-mixed-footer button{
+ border:1px solid #8c59e9;border-radius:15px;
+ padding:13px 25px;color:#fff;font-weight:900;
+ background:linear-gradient(110deg,#8244e8,#13bde9);
+}
+@media(max-width:700px){
+ .lu-mixed-track{
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:calc((100% - 18px)/3);
+  grid-template-columns:none;
+  grid-template-rows:1fr;
+  gap:9px;
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+  scroll-snap-type:x mandatory;
+  padding:3px 1px 12px;
+ }
+ .lu-mixed-card{
+  scroll-snap-align:start;
+  border-radius:14px;
+ }
+ .lu-mixed-image{aspect-ratio:1/1}
+ .lu-mixed-info{padding:8px;gap:6px}
+ .lu-mixed-name{font-size:11px;min-height:46px}
+ .lu-mixed-price strong{font-size:13px}
+}

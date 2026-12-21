@@ -434,6 +434,20 @@ footer{
  </div>
 </section>
 
+<section class="wrap section lu-mixed-showcase" id="mixedShowcase">
+ <div class="section-head">
+  <h2 class="section-title">تسوّق منتجات LEVEL UP ✨</h2>
+  <p class="section-sub">ألعاب واشتراكات وبطاقات رقمية — كل اللي بتحبه بمكان واحد</p>
+  <div class="gold-line"></div>
+ </div>
+ <div class="lu-mixed-track" id="mixedProductTrack">
+  <div class="loading">جاري تحميل المنتجات...</div>
+ </div>
+ <div class="lu-mixed-footer">
+  <button type="button" id="showAllMixedProducts">عرض كل المنتجات ←</button>
+ </div>
+</section>
+
 <section class="wrap section" id="products" style="display:none">
  <div class="section-head">
   <h2 class="section-title" id="catalogTitle">منتجات LEVEL UP</h2>
@@ -671,6 +685,7 @@ async function loadProducts(){
   allProducts = data || [];
   renderLatestOffers();
   renderSubscriptionShowcase();
+  renderMixedShowcase();
   renderProducts();
   openProductFromUrl();
 
@@ -1204,6 +1219,76 @@ function renderSubscriptionShowcase(){
   `;
  }).join("");
 }
+
+/* LEVEL UP - Mixed Products Showcase */
+function renderMixedShowcase(){
+ const track = document.getElementById("mixedProductTrack");
+ if(!track) return;
+
+ const categories = ["games","pass","cards","shared","psplus"];
+ const pools = categories.map(category =>
+  allProducts.filter(p => getCategory(p) === category)
+ );
+
+ const selected = [];
+ let added = true;
+
+ while(selected.length < 15 && added){
+  added = false;
+
+  for(const pool of pools){
+   const product = pool.shift();
+
+   if(product && !selected.some(p => String(p.id) === String(product.id))){
+    selected.push(product);
+    added = true;
+   }
+
+   if(selected.length === 15) break;
+  }
+ }
+
+ if(!selected.length){
+  track.innerHTML = '<div class="empty-state">المنتجات غير متوفرة حالياً.</div>';
+  return;
+ }
+
+ track.innerHTML = selected.map(p => {
+  const price = Number(p.price || 0);
+  const finalPrice = currentPrice(p);
+  const discounted = finalPrice < price;
+
+  const image = p.image_url
+   ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" loading="lazy">`
+   : '<span class="lu-mixed-fallback">🎮</span>';
+
+  return `
+   <button type="button" class="lu-mixed-card"
+    data-open-product="${escapeHTML(String(p.id))}">
+    <span class="lu-mixed-image">${image}</span>
+    <span class="lu-mixed-info">
+     <span class="lu-mixed-category">${escapeHTML(categoryName(getCategory(p)))}</span>
+     <span class="lu-mixed-name">${escapeHTML(p.name)}</span>
+     <span class="lu-mixed-price">
+      ${discounted ? `<del>${price.toFixed(2)} JOD</del>` : ""}
+      <strong>${finalPrice.toFixed(2)} <small>JOD</small></strong>
+     </span>
+    </span>
+   </button>
+  `;
+ }).join("");
+}
+
+document.getElementById("showAllMixedProducts")?.addEventListener("click",()=>{
+ const productsSection = document.getElementById("products");
+ productsSection.style.display = "block";
+ document.getElementById("search").value = "";
+ document.getElementById("categoryFilter").value = "all";
+ updateCatalogHeader("all");
+ renderProducts();
+ productsSection.scrollIntoView({behavior:"smooth",block:"start"});
+});
+
 document.getElementById("showAllSubscriptions")?.addEventListener("click",()=>{
  const productsSection = document.getElementById("products");
  productsSection.style.display = "block";
