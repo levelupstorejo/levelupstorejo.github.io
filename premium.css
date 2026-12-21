@@ -11539,3 +11539,111 @@ footer .wrap {
   user-select:none!important;
   -webkit-tap-highlight-color:transparent!important;
 }
+
+/* LEVEL UP - Compact cinematic game purchase modal */
+.product-details-panel{
+  background:rgba(9,7,19,.82)!important;
+  padding:52px 16px 18px!important;
+}
+
+.product-details-panel::before{
+  z-index:0!important;
+  inset:-12px!important;
+  background-image:
+    linear-gradient(rgba(8,6,18,.48),rgba(8,6,18,.68)),
+    var(--game-cover)!important;
+  background-position:center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  opacity:.48!important;
+  filter:blur(13px)!important;
+  transform:scale(1.04);
+}
+
+.product-details-panel > *{
+  position:relative;
+  z-index:1;
+}
+
+.product-details-panel .details-image{
+  display:block;
+  width:100%!important;
+  max-height:215px!important;
+  margin:0 auto 14px!important;
+  object-fit:contain!important;
+}
+
+.product-details-panel h2{
+  font-size:23px!important;
+  line-height:1.4!important;
+  margin:10px 0!important;
+}
+
+.product-details-panel .details-description{
+  font-size:13px!important;
+  line-height:1.7!important;
+}
+
+.product-details-panel .details-price-box{
+  padding:15px!important;
+  margin:14px 0!important;
+}
+
+.product-details-panel .details-price{
+  font-size:29px!important;
+}
+
+.product-details-panel .purchase-methods{
+  gap:9px!important;
+  margin:14px 0 10px!important;
+}
+
+.product-details-panel button.purchase-method-card{
+  min-height:88px!important;
+  padding:11px!important;
+  gap:6px!important;
+}
+
+.product-details-panel .purchase-method-card strong{
+  font-size:13px!important;
+}
+
+.product-details-panel .purchase-method-card span{
+  font-size:10px!important;
+}
+
+.product-details-panel #purchaseEmailBox{
+  padding:12px!important;
+  margin:10px 0!important;
+}
+
+.product-details-panel .details-add{
+  min-height:54px!important;
+  padding:12px!important;
+  font-size:17px!important;
+}
+
+.product-details-panel .details-close{
+  width:38px!important;
+  height:38px!important;
+}
+
+@media(max-width:480px){
+  .product-details-overlay.open{
+    padding:8px!important;
+  }
+  .product-details-panel{
+    max-height:92vh!important;
+    padding:48px 12px 14px!important;
+    border-radius:20px!important;
+  }
+  .product-details-panel .details-image{
+    max-height:185px!important;
+  }
+  .product-details-panel h2{
+    font-size:20px!important;
+  }
+  .product-details-panel .details-price{
+    font-size:25px!important;
+  }
+}
