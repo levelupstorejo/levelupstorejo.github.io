@@ -11206,3 +11206,22 @@ footer .wrap {
  .lu-footer-payment-card strong{font-size:13px!important}
  .lu-footer-payment-card small{font-size:10px!important}
 }
+
+/* Payment images - remove empty space */
+.lu-footer-payment-card img{
+  width:88px!important;
+  height:62px!important;
+  padding:0!important;
+  object-fit:contain!important;
+  background:#fff!important;
+  border-radius:10px!important;
+  flex:0 0 88px!important;
+}
+
+@media(max-width:700px){
+ .lu-footer-payment-card img{
+  width:76px!important;
+  height:54px!important;
+  flex-basis:76px!important;
+ }
+}
