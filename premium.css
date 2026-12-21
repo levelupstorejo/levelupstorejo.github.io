@@ -11328,3 +11328,8 @@ footer .wrap {
  flex-direction:row!important;
  gap:12px!important;
 }
+
+/* Hide old oversized footer poster */
+#galaxy-footer-poster{
+ display:none!important;
+}
