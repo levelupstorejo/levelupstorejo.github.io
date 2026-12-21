@@ -110,6 +110,7 @@ small{color:#bbb}
 <option value="shared_account">حساب مشترك</option>
 <option value="personal_account">حساب شخصي</option>
 <option value="subscription">اشتراك</option>
+<option value="psplus">اشتراك PlayStation Plus</option>
 <option value="gift_card">بطاقة رقمية</option>
 <option value="other">أخرى</option>
 </select>
@@ -374,7 +375,7 @@ async function editProduct(p){
   if(category===null)return;
 
   const productType=prompt(
-    "نوع المنتج:\nshared_account\npersonal_account\nsubscription\ngift_card\nother",
+    "نوع المنتج:\nshared_account\npersonal_account\nsubscription\npsplus\ngift_card\nother",
     p.product_type||"other"
   );
   if(productType===null)return;
