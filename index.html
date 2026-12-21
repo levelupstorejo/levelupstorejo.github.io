@@ -341,6 +341,21 @@ footer{
  color:white;font-weight:bold;font-size:13px;
 }
 </style>
+
+<style>
+.lu-purchase-overlay{display:none;position:fixed;inset:0;z-index:99999;background:rgba(5,4,18,.82);backdrop-filter:blur(9px);align-items:center;justify-content:center;padding:18px}
+.lu-purchase-overlay.is-open{display:flex}
+.lu-purchase-panel{position:relative;width:min(100%,540px);max-height:88vh;overflow:auto;padding:30px 22px;border:1px solid rgba(157,111,255,.55);border-radius:22px;background:linear-gradient(145deg,#17112c,#080d20);box-shadow:0 0 35px rgba(115,75,255,.22);color:#fff;text-align:right}
+.lu-purchase-close{position:absolute;top:10px;left:14px;border:0;background:transparent;color:#fff;font-size:30px;cursor:pointer}
+.lu-purchase-symbol{text-align:center;color:#9d8aff;font-weight:900;letter-spacing:2px;margin-bottom:10px}
+.lu-purchase-panel h2{text-align:center;margin:8px 0 22px;color:#fff}
+.lu-purchase-option{padding:16px;margin:12px 0;border:1px solid rgba(91,190,255,.3);border-radius:15px;background:rgba(65,76,145,.13)}
+.lu-purchase-option h3{margin:0 0 10px;color:#a9caff;font-size:17px}
+.lu-purchase-option p,.lu-purchase-help{margin:0;color:#e0e3f5;line-height:1.9;font-size:14px}
+.lu-purchase-help{text-align:center;margin:18px 0 14px}
+.lu-purchase-contact{display:block;text-align:center;padding:12px;border-radius:12px;text-decoration:none;color:#fff;font-weight:700;background:linear-gradient(100deg,#6844d9,#168fc5)}
+</style>
+
 </head>
 
 <body>
@@ -607,7 +622,7 @@ footer{
    <div class="lu-footer-link-column">
     <h3>المساعدة</h3>
     <a href="https://wa.me/962790984231" target="_blank">تواصل معنا</a>
-    <a href="#products">طريقة الشراء</a>
+    <a href="#" id="purchaseMethodBtn">طريقة الشراء</a>
     <a href="#payments">طرق الدفع</a>
    </div>
   </div>
@@ -656,6 +671,28 @@ footer{
    مريحة وخدمة تستحق ثقتك.
   </p>
   <a class="lu-about-contact" href="https://wa.me/962790984231" target="_blank" rel="noopener">تواصل معنا عبر واتساب</a>
+ </div>
+</div>
+
+
+<div class="lu-purchase-overlay" id="purchaseMethodOverlay">
+ <div class="lu-purchase-panel" role="dialog" aria-modal="true" aria-labelledby="purchaseMethodTitle">
+  <button type="button" class="lu-purchase-close" id="purchaseMethodClose" aria-label="إغلاق">×</button>
+  <div class="lu-purchase-symbol">LEVEL UP STORE</div>
+  <h2 id="purchaseMethodTitle">طريقة الشراء</h2>
+
+  <section class="lu-purchase-option">
+   <h3>🎮 حساب جاهز عليه اللعبة</h3>
+   <p>بنوفّرلك حساب جاهز وموجود عليه اللعبة المطلوبة. بعد تأكيد الطلب والدفع، بنرسل إلك بيانات الحساب والتعليمات اللازمة لإضافته على جهازك والبدء باللعب، حسب طريقة الاستخدام المحددة للمنتج.</p>
+  </section>
+
+  <section class="lu-purchase-option">
+   <h3>👤 تفعيل اللعبة على حسابك</h3>
+   <p>بتشتري اللعبة وبنفعّلك إياها على حسابك الشخصي، بدون الحاجة لاستخدام حساب جديد للعب. بتظل اللعبة مرتبطة بحسابك حسب شروط وطريقة التفعيل، وبنوضحلك خطوات التفعيل بعد تأكيد الطلب.</p>
+  </section>
+
+  <p class="lu-purchase-help">مش عارف أي طريقة تناسبك؟ تواصل معنا وبنساعدك تختار الأنسب.</p>
+  <a class="lu-purchase-contact" href="https://wa.me/962790984231" target="_blank" rel="noopener">تواصل معنا عبر واتساب</a>
  </div>
 </div>
 
@@ -1571,5 +1608,21 @@ if ("serviceWorker" in navigator) {
  });
 })();
 </script>
+
+<script>
+(() => {
+ const btn = document.getElementById("purchaseMethodBtn");
+ const overlay = document.getElementById("purchaseMethodOverlay");
+ const close = document.getElementById("purchaseMethodClose");
+ if (!btn || !overlay || !close) return;
+ const open = (e) => { e.preventDefault(); overlay.classList.add("is-open"); };
+ const shut = () => overlay.classList.remove("is-open");
+ btn.addEventListener("click", open);
+ close.addEventListener("click", shut);
+ overlay.addEventListener("click", (e) => { if (e.target === overlay) shut(); });
+ document.addEventListener("keydown", (e) => { if (e.key === "Escape") shut(); });
+})();
+</script>
+
 </body>
 </html>
