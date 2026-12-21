@@ -10711,9 +10711,7 @@ header .platinum-brand {
   color:#65dcff;
   font-style:normal;
 }
-.levelup-funny-ticker:hover .levelup-ticker-track{
-  animation-play-state:paused;
-}
+
 @keyframes levelupTickerMove{
   from{transform:translate3d(0,0,0)}
   to{transform:translate3d(-50%,0,0)}
@@ -10723,6 +10721,11 @@ header .platinum-brand {
   .levelup-ticker-group{gap:18px;padding:9px 14px}
   .levelup-ticker-group span{font-size:11px}
 }
-@media(prefers-reduced-motion:reduce){
-  .levelup-ticker-track{animation:none}
+
+
+
+/* LEVEL UP ticker: always moving */
+.levelup-ticker-track{
+  animation:levelupTickerMove 32s linear infinite !important;
+  animation-play-state:running !important;
 }
