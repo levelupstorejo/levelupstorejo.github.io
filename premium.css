@@ -10872,3 +10872,28 @@ footer .wrap {
  .lu-footer-payment-card strong{font-size:18px}
  .lu-footer-payment-card small{font-size:13px}
 }
+
+/* LEVEL UP - Compact mobile footer */
+@media(max-width:700px){
+ .lu-premium-footer{padding:24px 16px 16px!important}
+ .lu-footer-intro{margin-bottom:25px}
+ .lu-footer-brand{font-size:24px}
+ .lu-footer-intro>p{font-size:13px;margin:7px 0 12px}
+ .lu-footer-delivery{font-size:13px;padding:6px 12px;margin-bottom:13px}
+ .lu-footer-whatsapp{min-height:52px;font-size:16px;border-radius:13px}
+ .lu-footer-whatsapp span{font-size:22px}
+ .lu-footer-links{gap:14px;margin-bottom:26px}
+ .lu-footer-link-column{gap:12px}
+ .lu-footer-link-column h3,.lu-footer-payments h3{font-size:16px;margin-bottom:4px}
+ .lu-footer-link-column a{font-size:13px}
+ .lu-footer-payments{margin-bottom:22px}
+ .lu-footer-payments h3{margin-bottom:12px}
+ .lu-footer-payment-card{
+  min-height:72px;padding:9px 11px;margin-bottom:10px;
+  border-radius:14px;gap:12px
+ }
+ .lu-footer-payment-card img{width:62px;height:48px}
+ .lu-footer-payment-card strong{font-size:14px}
+ .lu-footer-payment-card small{font-size:11px}
+ .lu-footer-bottom{padding-top:16px;font-size:11px}
+}
