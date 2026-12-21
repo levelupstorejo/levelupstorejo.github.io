@@ -11299,3 +11299,16 @@ footer .wrap {
  border-color:rgba(139,92,246,.25)!important;
  color:#aaa1c5!important;
 }
+
+/* LEVEL UP - WhatsApp galaxy icon */
+.lu-footer-whatsapp .lu-whatsapp-logo{
+ width:32px!important;
+ height:32px!important;
+ flex:0 0 32px;
+ color:#b98aff!important;
+ filter:drop-shadow(0 0 5px rgba(139,92,246,.8));
+}
+.lu-footer-whatsapp:hover .lu-whatsapp-logo{
+ color:#20d9f5!important;
+ filter:drop-shadow(0 0 8px rgba(19,217,255,.8));
+}
