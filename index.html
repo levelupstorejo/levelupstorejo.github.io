@@ -726,7 +726,7 @@ footer{
  <div class="product-details-panel">
   <button class="details-close" onclick="closeProductDetails()">✕</button>
   <div id="productDetailsContent"></div>
-  <button class="btn btn-gold details-add" id="detailsAddButton">أضف للسلة</button>
+  <button class="btn btn-gold details-add" id="detailsAddButton">تأكيد طريقة الشراء</button>
  </div>
 </div>
 
@@ -1124,12 +1124,50 @@ function renderProducts(){
 
 /* تفاصيل المنتج */
 let selectedDetailProduct = null;
+let selectedPurchaseMethod = "new";
+
+function selectPurchaseMethod(method){
+ selectedPurchaseMethod = method;
+ document.querySelectorAll(".purchase-method-card").forEach(card=>{
+  card.classList.toggle("selected",card.dataset.method===method);
+ });
+ const emailBox = document.getElementById("purchaseEmailBox");
+ if(emailBox) emailBox.hidden = method !== "account";
+}
+
+function confirmProductPurchase(){
+ if(!selectedDetailProduct)return;
+
+ const emailInput = document.getElementById("purchaseXboxEmail");
+ const email = selectedPurchaseMethod === "account"
+  ? (emailInput?.value || "").trim()
+  : "";
+
+ if(selectedPurchaseMethod === "account" &&
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  alert("يرجى إدخال بريد إلكتروني صحيح لحساب Xbox.");
+  emailInput?.focus();
+  return;
+ }
+
+ const product = selectedDetailProduct;
+ const method = selectedPurchaseMethod;
+ closeProductDetails();
+ addToCart(product.id,{method,email});
+}
 
 function openProductDetails(id, updateUrl=true){
  const product = allProducts.find(p=>String(p.id)===String(id));
  if(!product)return;
 
  selectedDetailProduct = product;
+ selectedPurchaseMethod = "new";
+
+ const panel = document.querySelector(".product-details-panel");
+ panel.style.setProperty(
+  "--game-cover",
+  product.image_url ? `url("${String(product.image_url).replace(/["\\\\]/g, "")}")` : "none"
+ );
 
  const image = product.image_url
   ? `<img class="details-image" src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.name)}">`
@@ -1153,6 +1191,22 @@ function openProductDetails(id, updateUrl=true){
     ${discounted ? `<del class="details-old-price">${originalPrice.toFixed(2)} JOD</del>` : ""}
    </div>
    ${discounted ? `<div class="details-saving">وفّرت ${saving.toFixed(2)} JOD على هذا المنتج</div>` : ""}
+  </div>
+
+  <div class="purchase-methods">
+   <button type="button" class="purchase-method-card selected" data-method="new" onclick="selectPurchaseMethod('new')">
+    <strong>🎮 حساب جديد</strong>
+    <span>حساب جاهز عليه اللعبة</span>
+   </button>
+   <button type="button" class="purchase-method-card" data-method="account" onclick="selectPurchaseMethod('account')">
+    <strong>👤 إضافة على حسابك</strong>
+    <span>تفعيل اللعبة على حساب Xbox الشخصي</span>
+   </button>
+  </div>
+  <div id="purchaseEmailBox" hidden>
+   <label for="purchaseXboxEmail">إيميل حساب Xbox</label>
+   <input id="purchaseXboxEmail" type="email" autocomplete="email" placeholder="example@email.com">
+   <p>بعد تأكيد الطلب سنتواصل معك لإكمال التفعيل.</p>
   </div>
 
   <button class="btn btn-dark" style="width:100%;margin-top:14px" onclick="shareProductLink()">
@@ -1236,29 +1290,22 @@ document.addEventListener("click",event=>{
 });
 
 document.getElementById("detailsAddButton").addEventListener("click",()=>{
- if(!selectedDetailProduct)return;
- const id = selectedDetailProduct.id;
- closeProductDetails();
- addToCart(id);
+ confirmProductPurchase();
 });
 
 /* السلة */
-function addToCart(id){
+function addToCart(id, purchase={}){
  const product = allProducts.find(p=>String(p.id)===String(id));
  if(!product)return;
 
- const existing = cart.find(x=>String(x.id)===String(id));
-
- if(existing){
-  existing.qty++;
- }else{
-  cart.push({
-   id:product.id,
-   name:product.name,
-   price:currentPrice(product),
-   qty:1
-  });
- }
+ cart.push({
+  id:product.id,
+  name:product.name,
+  price:currentPrice(product),
+  qty:1,
+  purchaseMethod:purchase.method || "new",
+  customerEmail:purchase.email || ""
+ });
 
  updateCart();
  openCart();
@@ -1334,6 +1381,8 @@ function checkout(){
   message +=
    (i+1)+". *"+p.name+"*\n"+
    "   الكمية: "+p.qty+"\n"+
+   "   طريقة الشراء: "+(p.purchaseMethod==="account" ? "إضافة على حسابي" : "حساب جديد")+"\n"+
+   (p.customerEmail ? "   إيميل Xbox: "+p.customerEmail+"\n" : "")+
    "   السعر: "+p.price.toFixed(2)+" JOD\n"+
    "   الإجمالي: "+(p.price*p.qty).toFixed(2)+" JOD\n\n";
  });

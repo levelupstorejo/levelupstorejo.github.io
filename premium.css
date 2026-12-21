@@ -11332,3 +11332,150 @@ footer .wrap {
 #galaxy-footer-poster{
  display:none!important;
 }
+
+/* LEVEL UP - Premium Galaxy Product Modal */
+.product-details-overlay.open{
+  background:rgba(5,3,14,.88)!important;
+  backdrop-filter:blur(12px);
+  padding:14px!important;
+  align-items:center!important;
+}
+.product-details-panel{
+  position:relative!important;
+  isolation:isolate;
+  width:min(100%,760px)!important;
+  min-height:0!important;
+  max-height:94vh!important;
+  overflow-y:auto!important;
+  border:1px solid rgba(165,125,255,.55)!important;
+  border-radius:26px!important;
+  background:linear-gradient(145deg,#171126,#090713 75%)!important;
+  box-shadow:0 0 55px rgba(139,92,246,.2)!important;
+}
+.product-details-panel::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background-image:var(--game-cover);
+  background-position:center;
+  background-size:cover;
+  opacity:.13;
+  filter:blur(18px);
+  pointer-events:none;
+}
+.details-close{
+  position:sticky!important;
+  top:0!important;
+  left:auto!important;
+  float:right;
+  z-index:20!important;
+  width:42px!important;
+  height:42px!important;
+  display:grid!important;
+  place-items:center!important;
+  color:#fff!important;
+  background:#211735!important;
+  border:1px solid #b99aff!important;
+  font-size:24px!important;
+  cursor:pointer;
+}
+.details-image{
+  max-height:340px!important;
+  object-fit:contain!important;
+  filter:drop-shadow(0 12px 25px #0009);
+}
+.product-details-panel h2{color:#e8dcff!important}
+.details-description{color:#c8bddf!important}
+.details-price{color:#a98aff!important}
+
+/* LEVEL UP - Purchase Method Cards */
+.purchase-methods{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:22px 0 14px;
+}
+.purchase-method-card{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:9px;
+  min-height:105px;
+  padding:17px;
+  text-align:right;
+  color:#e9e1ff;
+  background:linear-gradient(145deg,#211735,#100d1d);
+  border:1px solid rgba(160,125,220,.35);
+  border-radius:16px;
+  cursor:pointer;
+  transition:.2s ease;
+}
+.purchase-method-card strong{
+  font-size:15px;
+}
+.purchase-method-card span{
+  color:#aaa0c2;
+  font-size:12px;
+}
+.purchase-method-card.selected{
+  border-color:#9b7aff;
+  background:linear-gradient(145deg,#30204d,#151329);
+  box-shadow:0 0 20px rgba(155,122,255,.2),
+             inset 0 0 16px rgba(155,122,255,.08);
+}
+#purchaseEmailBox{
+  margin:14px 0;
+  padding:16px;
+  border:1px solid rgba(91,190,255,.4);
+  border-radius:15px;
+  background:rgba(35,75,110,.12);
+}
+#purchaseEmailBox[hidden]{
+  display:none!important;
+}
+#purchaseEmailBox label{
+  display:block;
+  margin-bottom:9px;
+  color:#d9eaff;
+}
+#purchaseXboxEmail{
+  width:100%;
+  box-sizing:border-box;
+  padding:13px;
+  color:#fff;
+  background:#100d1d;
+  border:1px solid #647fba;
+  border-radius:10px;
+  outline:none;
+}
+#purchaseXboxEmail:focus{
+  border-color:#65c8ff;
+  box-shadow:0 0 12px rgba(101,200,255,.2);
+}
+#purchaseEmailBox p{
+  margin:9px 0 0;
+  color:#aaaac2;
+  font-size:12px;
+}
+@media(max-width:480px){
+  .purchase-methods{gap:8px}
+  .purchase-method-card{padding:12px;min-height:100px}
+  .purchase-method-card strong{font-size:13px}
+  .purchase-method-card span{font-size:11px}
+}
+
+/* Product modal close button - final positioning */
+.product-details-panel{
+  padding-top:62px!important;
+}
+.product-details-panel .details-close{
+  position:absolute!important;
+  top:12px!important;
+  right:12px!important;
+  left:auto!important;
+  float:none!important;
+  z-index:50!important;
+  border-radius:12px!important;
+  box-shadow:0 0 16px rgba(185,154,255,.2);
+}
