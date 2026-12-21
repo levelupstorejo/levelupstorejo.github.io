@@ -1,0 +1,27 @@
+{
+  "name": "LEVEL UP STORE",
+  "short_name": "LEVEL UP",
+  "description": "متجر LEVEL UP للألعاب والاشتراكات والبطاقات الرقمية في الأردن",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./?source=homescreen",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080512",
+  "theme_color": "#090611",
+  "icons": [
+    {
+      "src": "assets/level-up-logo-transparent.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/level-up-logo-transparent.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
