@@ -44,7 +44,12 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#30205c,transparent 4
 </div>
 </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = "https://miiuhfafabjwtiirirpk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_bhRWwfsgSTnU0YB7xUWywA_6LiL5qPh";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 const KEY="levelup_cart";
 let cart=[];
 try{cart=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(cart))cart=[]}catch(e){cart=[]}
@@ -72,12 +77,62 @@ function render(){
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function quantity(i,n){if(!cart[i])return;cart[i].qty=(Number(cart[i].qty)||1)+n;if(cart[i].qty<=0)cart.splice(i,1);save()}
 function removeItem(i){cart.splice(i,1);save()}
-function checkout(){
+async function checkout(){
  if(!cart.length){alert("السلة فارغة");return}
- let msg="🎮 *LEVEL UP STORE*\n🛒 *طلب شراء جديد*\n\n";
- cart.forEach((p,i)=>{msg+=(i+1)+". *"+p.name+"*\nالكمية: "+p.qty+"\nطريقة الشراء: "+(p.purchaseMethod==="account"?"إضافة على حسابي":"حساب جديد")+"\n"+(p.customerEmail?"إيميل Xbox: "+p.customerEmail+"\n":"")+"السعر: "+money(p.price)+" JOD\n\n"});
- msg+="المجموع: "+money(cart.reduce((s,p)=>s+Number(p.price)*Number(p.qty),0))+" JOD\nيرجى تأكيد توفر المنتجات وطريقة التفعيل.";
- window.open("https://wa.me/962790984231?text="+encodeURIComponent(msg),"_blank");
+
+ const button = document.querySelector(".buy");
+ if(button){
+  button.disabled = true;
+  button.textContent = "جاري التحقق من توفر المنتجات...";
+ }
+
+ try{
+  const ids = [...new Set(cart.map(p=>p.id))];
+  const {data, error} = await db
+   .from("products")
+   .select("id,name,in_stock")
+   .in("id", ids);
+
+  if(error){
+   alert("تعذر التحقق من توفر المنتجات. حاول مرة ثانية.");
+   console.error(error);
+   return;
+  }
+
+  const products = new Map((data || []).map(p=>[String(p.id),p]));
+  const unavailable = cart.filter(p=>{
+   const current = products.get(String(p.id));
+   return !current || current.in_stock === false;
+  });
+
+  if(unavailable.length){
+   const names = unavailable.map(p=>"• "+p.name).join("\\n");
+   alert("المنتجات التالية SOLD OUT أو لم تعد متاحة:\\n\\n"+names+"\\n\\nاحذفها من السلة قبل إكمال الطلب.");
+   return;
+  }
+
+  let msg="🎮 *LEVEL UP STORE*\\n🛒 *طلب شراء جديد*\\n\\n";
+  cart.forEach((p,i)=>{
+   msg+=(i+1)+". *"+p.name+"*\\nالكمية: "+p.qty+
+   "\\nطريقة الشراء: "+(p.purchaseMethod==="account"?"إضافة على حسابي":"حساب جديد")+
+   "\\n"+(p.customerEmail?"إيميل Xbox: "+p.customerEmail+"\\n":"")+
+   "السعر: "+money(p.price)+" JOD\\n\\n";
+  });
+
+  msg+="المجموع: "+money(cart.reduce((sum,p)=>sum+Number(p.price)*Number(p.qty),0))+
+   " JOD\\nيرجى تأكيد توفر المنتجات وطريقة التفعيل.";
+
+  window.open("https://wa.me/962790984231?text="+encodeURIComponent(msg),"_blank");
+
+ }catch(e){
+  console.error(e);
+  alert("حدث خطأ أثناء التحقق من المنتجات. حاول مرة ثانية.");
+ }finally{
+  if(button){
+   button.disabled = false;
+   button.textContent = "إكمال الطلب عبر واتساب";
+  }
+ }
 }
 render();
 </script>

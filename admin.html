@@ -260,7 +260,12 @@ productImage.style.background="#222";
 productImage.style.display=p.image_url?"block":"none";
   
   const info=document.createElement("small");
-  info.textContent=" | "+(p.is_active?"ظاهر للزبائن":"مخفي");
+  info.textContent=" | "+(p.is_active?"ظاهر للزبائن":"مخفي")+" | "+(p.in_stock===false?"نفدت الكمية":"متوفر");
+
+  const stock=document.createElement("button");
+  stock.className="secondary";
+  stock.textContent=p.in_stock===false?"إعادة توفير المنتج":"تحديد كنفدت الكمية";
+  stock.onclick=()=>setProductStock(p.id,p.in_stock===false);
 
   const toggle=document.createElement("button");
   toggle.className="secondary";
@@ -354,7 +359,7 @@ discountToggle.onclick=()=>{
     :"إدارة الخصم ▼";
 };
 
-item.append(productImage,title,info,toggle,del,edit,discountToggle,discount);
+item.append(productImage,title,info,toggle,stock,del,edit,discountToggle,discount);
   
   box.appendChild(item);
  });
@@ -509,6 +514,19 @@ async function saveDiscount(id,originalPrice,priceValue,endValue,isActive){
  }
 
  message(isActive?"تم حفظ وتفعيل الخصم بنجاح":"تم حفظ إعدادات الخصم وإيقافه");
+ await loadProducts();
+}
+
+async function setProductStock(id,inStock){
+ const {error}=await db.from("products")
+  .update({in_stock:inStock}).eq("id",id);
+
+ if(error){
+  message("تعذر تغيير حالة التوفر: "+error.message);
+  return;
+ }
+
+ message(inStock?"تمت إعادة توفير المنتج":"تم وضع المنتج كنفدت الكمية");
  await loadProducts();
 }
 

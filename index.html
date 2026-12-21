@@ -1075,6 +1075,7 @@ function renderProducts(){
     <div class="cover fgg-product-media">
      ${image}
      <span class="cover-fallback" style="${p.image_url ? "display:none" : ""}">🎮</span>
+     ${p.in_stock === false ? '<span class="out-of-stock-badge">SOLD OUT</span>' : ""}
 
      ${platformLogo ? `
       <span class="levelup-platform-badge">
@@ -1112,6 +1113,10 @@ function selectPurchaseMethod(method){
 
 function confirmProductPurchase(){
  if(!selectedDetailProduct)return;
+ if(selectedDetailProduct.in_stock === false){
+  alert("عذراً، هذا المنتج SOLD OUT حالياً.");
+  return;
+ }
 
  const emailInput = document.getElementById("purchaseXboxEmail");
  const email = selectedPurchaseMethod === "account"
@@ -1188,6 +1193,14 @@ function openProductDetails(id, updateUrl=true){
    مشاركة رابط المنتج ↗
   </button>
  `;
+
+ const purchaseButton = document.getElementById("detailsAddButton");
+ if(purchaseButton){
+  purchaseButton.disabled = product.in_stock === false;
+  purchaseButton.textContent = product.in_stock === false
+   ? "SOLD OUT"
+   : "تأكيد طريقة الشراء";
+ }
 
  document.getElementById("productDetailsOverlay").classList.add("open");
 
@@ -1272,6 +1285,10 @@ document.getElementById("detailsAddButton").addEventListener("click",()=>{
 function addToCart(id, purchase={}){
  const product = allProducts.find(p=>String(p.id)===String(id));
  if(!product)return;
+ if(product.in_stock === false){
+  alert("عذراً، هذا المنتج SOLD OUT حالياً.");
+  return;
+ }
 
  cart.push({
   id:product.id,
