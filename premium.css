@@ -12103,3 +12103,18 @@ footer .wrap {
   opacity:1!important;
 }
 
+
+/* REMOVE OLD STAMP OVERLAY LINES */
+.out-of-stock-badge::before,
+.out-of-stock-badge::after{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  background:none!important;
+}
+
+.levelup-ink-stamp{
+  position:relative;
+  z-index:2;
+}
+
