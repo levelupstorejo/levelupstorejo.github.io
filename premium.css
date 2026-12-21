@@ -12081,3 +12081,13 @@ footer .wrap {
   filter:drop-shadow(0 1px 2px rgba(0,0,0,.65));
 }
 
+
+.out-of-stock-badge{
+  width:86%!important;
+  max-width:240px!important;
+  opacity:1!important;
+}
+
+.levelup-ink-stamp{
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,.8));
+}
