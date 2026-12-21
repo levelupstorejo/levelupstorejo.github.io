@@ -12091,3 +12091,15 @@ footer .wrap {
 .levelup-ink-stamp{
   filter:drop-shadow(0 1px 3px rgba(0,0,0,.8));
 }
+
+/* FINAL PROPORTIONS */
+.out-of-stock-badge{
+  width:76%!important;
+  max-width:215px!important;
+  opacity:1!important;
+}
+
+.levelup-ink-stamp{
+  opacity:1!important;
+}
+
