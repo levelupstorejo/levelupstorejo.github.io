@@ -11957,3 +11957,44 @@ footer .wrap {
     font-size:15px;
   }
 }
+
+/* LEVEL UP STORE - COMPLETE STAMP LAYOUT */
+.stamp-top{
+  position:absolute !important;
+  top:19% !important;
+  left:50% !important;
+  transform:translateX(-50%);
+  width:100%;
+  font-size:clamp(8px,2.4vw,11px) !important;
+  letter-spacing:1.2px;
+  white-space:nowrap;
+  z-index:5;
+}
+
+.stamp-word{
+  top:50% !important;
+  left:50% !important;
+  transform:translate(-50%,-50%) !important;
+  z-index:6 !important;
+}
+
+.stamp-bottom{
+  position:absolute !important;
+  bottom:17% !important;
+  left:50% !important;
+  transform:translateX(-50%);
+  width:100%;
+  font-size:clamp(8px,2.4vw,11px) !important;
+  letter-spacing:1.2px;
+  white-space:nowrap;
+  z-index:5;
+}
+
+.stamp-stars{
+  position:absolute !important;
+  bottom:29% !important;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:5;
+}
+
