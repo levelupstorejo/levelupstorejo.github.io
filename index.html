@@ -616,14 +616,14 @@ footer{
     <h3>المتجر</h3>
     <a href="#products">كل المنتجات</a>
     <a href="#categories">أقسام المتجر</a>
-    <a href="#payments">طرق الدفع</a>
+    <a href="#" class="paymentMethodBtn">طرق الدفع</a>
     <a href="#" id="aboutStoreBtn">عن المتجر</a>
    </div>
    <div class="lu-footer-link-column">
     <h3>المساعدة</h3>
     <a href="https://wa.me/962790984231" target="_blank">تواصل معنا</a>
     <a href="#" id="purchaseMethodBtn">طريقة الشراء</a>
-    <a href="#payments">طرق الدفع</a>
+    <a href="#" class="paymentMethodBtn">طرق الدفع</a>
    </div>
   </div>
 
@@ -692,6 +692,32 @@ footer{
   </section>
 
   <p class="lu-purchase-help">مش عارف أي طريقة تناسبك؟ تواصل معنا وبنساعدك تختار الأنسب.</p>
+  <a class="lu-purchase-contact" href="https://wa.me/962790984231" target="_blank" rel="noopener">تواصل معنا عبر واتساب</a>
+ </div>
+</div>
+
+
+<div class="lu-purchase-overlay" id="paymentMethodOverlay">
+ <div class="lu-purchase-panel" role="dialog" aria-modal="true" aria-labelledby="paymentMethodTitle">
+  <button type="button" class="lu-purchase-close" id="paymentMethodClose" aria-label="إغلاق">×</button>
+  <div class="lu-purchase-symbol">LEVEL UP STORE</div>
+  <h2 id="paymentMethodTitle">طرق الدفع والاستلام</h2>
+
+  <section class="lu-purchase-option">
+   <h3>🛵 توصيل عن طريق مندوب</h3>
+   <p>بتقدر تختار التوصيل عن طريق مندوب، وبتدفع عند استلام طلبك.</p>
+  </section>
+
+  <section class="lu-purchase-option">
+   <h3>💳 الدفع عبر CliQ</h3>
+   <p>حوّل قيمة الطلب عبر CliQ، وبعد تأكيد الدفع بنجهّز طلبك وبنرسل المنتجات الرقمية إما عبر واتساب أو البريد الإلكتروني حسب اختيارك.</p>
+  </section>
+
+  <section class="lu-purchase-option">
+   <h3>📩 استلام طلبك</h3>
+   <p>عبر واتساب أو بريدك الإلكتروني.</p>
+  </section>
+
   <a class="lu-purchase-contact" href="https://wa.me/962790984231" target="_blank" rel="noopener">تواصل معنا عبر واتساب</a>
  </div>
 </div>
@@ -1621,6 +1647,27 @@ if ("serviceWorker" in navigator) {
  close.addEventListener("click", shut);
  overlay.addEventListener("click", (e) => { if (e.target === overlay) shut(); });
  document.addEventListener("keydown", (e) => { if (e.key === "Escape") shut(); });
+})();
+</script>
+
+
+<script>
+(() => {
+ const overlay = document.getElementById("paymentMethodOverlay");
+ const close = document.getElementById("paymentMethodClose");
+ const buttons = document.querySelectorAll(".paymentMethodBtn");
+ if (!overlay || !close || !buttons.length) return;
+ buttons.forEach(btn => btn.addEventListener("click", e => {
+  e.preventDefault();
+  overlay.classList.add("is-open");
+ }));
+ close.addEventListener("click", () => overlay.classList.remove("is-open"));
+ overlay.addEventListener("click", e => {
+  if (e.target === overlay) overlay.classList.remove("is-open");
+ });
+ document.addEventListener("keydown", e => {
+  if (e.key === "Escape") overlay.classList.remove("is-open");
+ });
 })();
 </script>
 
