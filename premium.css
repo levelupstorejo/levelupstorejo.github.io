@@ -11998,3 +11998,62 @@ footer .wrap {
   z-index:5;
 }
 
+
+/* FINAL LEVEL UP STORE STAMP POSITION */
+.out-of-stock-badge{
+  display:block!important;
+  overflow:visible!important;
+  isolation:isolate;
+}
+
+.out-of-stock-badge > .stamp-top{
+  position:absolute!important;
+  top:17%!important;
+  bottom:auto!important;
+  left:50%!important;
+  width:90%!important;
+  transform:translateX(-50%)!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  font-size:9px!important;
+  letter-spacing:.7px!important;
+  z-index:8!important;
+}
+
+.out-of-stock-badge > .stamp-word{
+  position:absolute!important;
+  top:50%!important;
+  left:50%!important;
+  width:92%!important;
+  margin:0!important;
+  padding:7px 0!important;
+  transform:translate(-50%,-50%)!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  font-size:18px!important;
+  line-height:1.1!important;
+  z-index:9!important;
+}
+
+.out-of-stock-badge > .stamp-stars{
+  position:absolute!important;
+  top:auto!important;
+  bottom:27%!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  z-index:8!important;
+}
+
+.out-of-stock-badge > .stamp-bottom{
+  position:absolute!important;
+  top:auto!important;
+  bottom:14%!important;
+  left:50%!important;
+  width:90%!important;
+  transform:translateX(-50%)!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  font-size:9px!important;
+  letter-spacing:.7px!important;
+  z-index:8!important;
+}
