@@ -11135,3 +11135,54 @@ footer .wrap {
  }
 
 }
+
+/* LEVEL UP - Unified compact section spacing */
+@media(max-width:700px){
+
+ main > section{
+  margin-top:0!important;
+  margin-bottom:0!important;
+ }
+
+ main > section.wrap.section{
+  padding-top:12px!important;
+  padding-bottom:12px!important;
+ }
+
+ #latestOffers{
+  padding-top:8px!important;
+  padding-bottom:10px!important;
+ }
+
+ #levelupIntro{
+  margin-top:0!important;
+  margin-bottom:0!important;
+  padding-top:22px!important;
+  padding-bottom:18px!important;
+ }
+
+ #subscriptionShowcase{
+  margin:0!important;
+  padding-top:14px!important;
+  padding-bottom:12px!important;
+ }
+
+ #mixedShowcase{
+  margin:0!important;
+  padding-top:14px!important;
+  padding-bottom:12px!important;
+ }
+
+ #products,
+ #payments{
+  margin:0!important;
+  padding-top:12px!important;
+  padding-bottom:12px!important;
+ }
+
+ .lu-premium-footer{
+  margin:0!important;
+  padding-top:16px!important;
+ }
+
+}
