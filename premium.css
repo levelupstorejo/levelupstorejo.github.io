@@ -11249,3 +11249,11 @@ footer .wrap {
     flex-basis:88px!important;
   }
 }
+
+/* CliQ logo visibility fix */
+.lu-footer-payment-card img[alt="CliQ"]{
+  background:#fff!important;
+  object-fit:contain!important;
+  padding:5px!important;
+  border-radius:10px!important;
+}
