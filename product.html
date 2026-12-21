@@ -270,7 +270,7 @@ function renderProduct(p){
  <label class="method"><input type="radio" name="method" value="account"><span><strong>إضافة على حسابك</strong><small>إضافة المنتج إلى حساب Xbox الخاص بك.</small></span></label>
  </div>
  <div class="email-box" id="emailBox"><label for="customerEmail">إيميل حساب Xbox</label><input id="customerEmail" type="email" placeholder="name@example.com" autocomplete="email"><div class="email-note">نطلب الإيميل فقط. لا تدخل كلمة المرور داخل المتجر.</div></div>
- <div class="actions"><button class="btn btn-primary" onclick="addProduct()" ${p.in_stock===false?"disabled":""}>${p.in_stock===false?"SOLD OUT":"أضف إلى السلة"}</button><button class="btn" onclick="location.href='index.html'">متابعة التسوق</button></div>
+ <div class="actions"><button class="btn btn-primary" onclick="addProduct()" ${p.in_stock===false || p.in_stock==="false" || p.in_stock===0?"disabled":""}>${p.in_stock===false || p.in_stock==="false" || p.in_stock===0?"SOLD OUT":"أضف إلى السلة"}</button><button class="btn" onclick="location.href='index.html'">متابعة التسوق</button></div>
  <div class="notice">السعر النهائي والخصم يُحتسبان حسب بيانات المنتج الحالية.</div>
  </div></div></article>`;
  document.getElementById("aboutText").textContent=p.description||"متوفر الآن من LEVEL UP STORE.";
@@ -313,7 +313,7 @@ async function loadRecommendations(currentId){
 
 function addProduct(){
  if(!product)return;
- if(product.in_stock === false){
+ if(product.in_stock === false || product.in_stock === "false" || product.in_stock === 0){
   alert("عذراً، هذا المنتج SOLD OUT حالياً.");
   return;
  }
