@@ -11257,3 +11257,45 @@ footer .wrap {
   padding:5px!important;
   border-radius:10px!important;
 }
+
+/* LEVEL UP - Galaxy footer identity */
+.lu-premium-footer{
+ background:
+  radial-gradient(ellipse at 85% 0%,rgba(139,92,246,.18),transparent 48%),
+  radial-gradient(ellipse at 10% 80%,rgba(19,217,255,.08),transparent 45%),
+  #080612!important;
+ border-top:1px solid rgba(139,92,246,.5)!important;
+}
+.lu-footer-brand{color:#b99aff!important}
+.lu-footer-brand span{color:#f7f5ff!important}
+.lu-footer-intro>p{color:#c4bddb!important}
+.lu-footer-delivery{
+ color:#d9ccff!important;
+ background:rgba(139,92,246,.12)!important;
+ border:1px solid rgba(139,92,246,.55)!important;
+}
+.lu-footer-whatsapp{
+ color:#fff!important;
+ background:linear-gradient(110deg,rgba(139,92,246,.2),rgba(19,217,255,.09))!important;
+ border:1px solid rgba(139,92,246,.75)!important;
+ box-shadow:0 0 22px rgba(139,92,246,.13)!important;
+}
+.lu-footer-whatsapp span{
+ color:#25D366!important;
+}
+.lu-footer-link-column h3,
+.lu-footer-payments h3{color:#d8c9ff!important}
+.lu-footer-link-column a{
+ color:#c4bddb!important;
+}
+.lu-footer-link-column a:hover{
+ color:#13D9FF!important;
+}
+.lu-footer-payment-card{
+ background:linear-gradient(120deg,rgba(139,92,246,.12),rgba(19,217,255,.05))!important;
+ border-color:rgba(139,92,246,.35)!important;
+}
+.lu-footer-bottom{
+ border-color:rgba(139,92,246,.25)!important;
+ color:#aaa1c5!important;
+}
