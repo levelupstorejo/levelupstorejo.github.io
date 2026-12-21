@@ -11879,3 +11879,52 @@ footer .wrap {
   font-size:8px;
  }
 }
+
+/* LEVEL UP SOLD OUT - HIGH VISIBILITY */
+.out-of-stock-badge{
+  border:3px double rgba(255,255,255,.95);
+  color:rgba(255,255,255,.98);
+  opacity:.94;
+  text-shadow:0 2px 5px rgba(0,0,0,.95);
+  box-shadow:
+    0 0 0 5px rgba(255,255,255,.20),
+    0 0 12px rgba(255,255,255,.25),
+    inset 0 0 0 5px rgba(255,255,255,.16);
+}
+
+.out-of-stock-badge::before{
+  border:2px dashed rgba(255,255,255,.92);
+}
+
+.out-of-stock-badge::after{
+  background:rgba(12,10,28,.62);
+  border-color:rgba(255,255,255,.95);
+}
+
+.stamp-word{
+  width:100%;
+  font-size:clamp(14px,4vw,20px);
+  letter-spacing:0;
+  font-weight:1000;
+  color:#fff;
+  text-shadow:0 2px 5px #000;
+}
+
+.stamp-top,.stamp-bottom{
+  font-size:clamp(7px,2.2vw,10px);
+  letter-spacing:1px;
+  font-weight:1000;
+  color:#fff;
+}
+
+.stamp-stars{
+  color:#fff;
+  font-size:14px;
+  text-shadow:0 1px 5px #000;
+}
+
+@media(max-width:600px){
+  .stamp-word{font-size:14px;}
+  .stamp-top,.stamp-bottom{font-size:7px;}
+}
+
