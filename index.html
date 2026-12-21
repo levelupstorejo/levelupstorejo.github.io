@@ -1131,7 +1131,7 @@ function confirmProductPurchase(){
  }
 
  const product = selectedDetailProduct;
- const method = selectedPurchaseMethod;
+ const method = ["pass","psplus"].includes(getCategory(product)) ? "subscription" : selectedPurchaseMethod;
  closeProductDetails();
  addToCart(product.id,{method,email});
 }
@@ -1141,7 +1141,7 @@ function openProductDetails(id, updateUrl=true){
  if(!product)return;
 
  selectedDetailProduct = product;
- selectedPurchaseMethod = "new";
+ selectedPurchaseMethod = ["pass","psplus"].includes(getCategory(product)) ? "subscription" : "new";
 
  const panel = document.querySelector(".product-details-panel");
  panel.style.setProperty(
@@ -1173,6 +1173,7 @@ function openProductDetails(id, updateUrl=true){
    ${discounted ? `<div class="details-saving">وفّرت ${saving.toFixed(2)} JOD على هذا المنتج</div>` : ""}
   </div>
 
+  ${["pass","psplus"].includes(getCategory(product)) ? "" : `
   <div class="purchase-methods">
    <button type="button" class="purchase-method-card selected" data-method="new" onclick="selectPurchaseMethod('new')">
     <strong>🎮 حساب جديد</strong>
@@ -1180,14 +1181,14 @@ function openProductDetails(id, updateUrl=true){
    </button>
    <button type="button" class="purchase-method-card" data-method="account" onclick="selectPurchaseMethod('account')">
     <strong>👤 إضافة على حسابك</strong>
-    <span>تفعيل اللعبة على حساب Xbox الشخصي</span>
+    <span>تفعيل المنتج على حسابك</span>
    </button>
   </div>
   <div id="purchaseEmailBox" hidden>
    <label for="purchaseXboxEmail">إيميل حساب Xbox</label>
    <input id="purchaseXboxEmail" type="email" autocomplete="email" placeholder="example@email.com">
    <p>بعد تأكيد الطلب سنتواصل معك لإكمال التفعيل.</p>
-  </div>
+  </div>`}
 
   <button class="btn btn-dark" style="width:100%;margin-top:14px" onclick="shareProductLink()">
    مشاركة رابط المنتج ↗
@@ -1199,7 +1200,7 @@ function openProductDetails(id, updateUrl=true){
   purchaseButton.disabled = product.in_stock === false;
   purchaseButton.textContent = product.in_stock === false
    ? "SOLD OUT"
-   : "تأكيد طريقة الشراء";
+   : (["pass","psplus"].includes(getCategory(product)) ? "أضف إلى السلة" : "تأكيد طريقة الشراء");
  }
 
  document.getElementById("productDetailsOverlay").classList.add("open");
@@ -1345,7 +1346,7 @@ function checkout(){
   message +=
    (i+1)+". *"+p.name+"*\n"+
    "   الكمية: "+p.qty+"\n"+
-   "   طريقة الشراء: "+(p.purchaseMethod==="account" ? "إضافة على حسابي" : "حساب جديد")+"\n"+
+   "   طريقة الشراء: "+(p.purchaseMethod==="account" ? "إضافة على حسابي" : p.purchaseMethod==="subscription" ? "اشتراك" : "حساب جديد")+"\n"+
    (p.customerEmail ? "   إيميل Xbox: "+p.customerEmail+"\n" : "")+
    "   السعر: "+p.price.toFixed(2)+" JOD\n"+
    "   الإجمالي: "+(p.price*p.qty).toFixed(2)+" JOD\n\n";

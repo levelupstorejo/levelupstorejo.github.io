@@ -66,7 +66,7 @@ function render(){
  <div class="cart-row">
   <strong>${esc(p.name)}</strong>
   <div class="cart-price">${money(p.price)} JOD</div>
-  <div class="cart-options">طريقة الشراء: ${p.purchaseMethod==="account"?"إضافة على حسابي":"حساب جديد"}${p.customerEmail?"<br>إيميل Xbox: "+esc(p.customerEmail):""}</div>
+  <div class="cart-options">طريقة الشراء: ${p.purchaseMethod==="account"?"إضافة على حسابي":p.purchaseMethod==="subscription"?"اشتراك":"حساب جديد"}${p.customerEmail?"<br>إيميل Xbox: "+esc(p.customerEmail):""}</div>
   <div class="controls">
    <button onclick="quantity(${i},1)">+</button><span>${Number(p.qty)||1}</span><button onclick="quantity(${i},-1)">−</button>
    <button class="remove" onclick="removeItem(${i})">حذف</button>
@@ -114,7 +114,7 @@ async function checkout(){
   let msg="🎮 *LEVEL UP STORE*\\n🛒 *طلب شراء جديد*\\n\\n";
   cart.forEach((p,i)=>{
    msg+=(i+1)+". *"+p.name+"*\\nالكمية: "+p.qty+
-   "\\nطريقة الشراء: "+(p.purchaseMethod==="account"?"إضافة على حسابي":"حساب جديد")+
+   "\\nطريقة الشراء: "+(p.purchaseMethod==="account"?"إضافة على حسابي":p.purchaseMethod==="subscription"?"اشتراك":"حساب جديد")+
    "\\n"+(p.customerEmail?"إيميل Xbox: "+p.customerEmail+"\\n":"")+
    "السعر: "+money(p.price)+" JOD\\n\\n";
   });
