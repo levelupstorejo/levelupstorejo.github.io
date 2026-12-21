@@ -291,7 +291,7 @@ footer{
  .section-title{font-size:21px}
 }
 </style>
-<link rel="stylesheet" href="premium.css?v=60">
+<link rel="stylesheet" href="premium.css?v=61">
 
 <style>
 .lu-about-overlay{
@@ -1075,7 +1075,7 @@ function renderProducts(){
     <div class="cover fgg-product-media">
      ${image}
      <span class="cover-fallback" style="${p.image_url ? "display:none" : ""}">🎮</span>
-     ${p.in_stock === false ? '<span class="out-of-stock-badge" aria-label="SOLD OUT"><span class="stamp-top">LEVEL UP STORE</span><span class="stamp-word">SOLD OUT</span><span class="stamp-stars">✦　✦　✦</span><span class="stamp-bottom">LEVEL UP STORE</span></span>' : ""}
+     ${p.in_stock === false ? '<span class="out-of-stock-badge" aria-label="SOLD OUT"><svg class="levelup-ink-stamp" viewBox="0 0 240 240" role="img" aria-label="LEVEL UP STORE SOLD OUT"><defs><path id="stampTop-${p.id}" d="M 35,120 A 85,85 0 0 1 205,120"/><path id="stampBottom-${p.id}" d="M 35,120 A 85,85 0 0 0 205,120"/></defs><circle cx="120" cy="120" r="108" fill="rgba(10,8,20,.10)" stroke="white" stroke-width="3.5" opacity=".9"/><circle cx="120" cy="120" r="99" fill="none" stroke="white" stroke-width="1.8" opacity=".8"/><circle cx="120" cy="120" r="87" fill="none" stroke="white" stroke-width="2" stroke-dasharray="5 5" opacity=".75"/><text fill="white" font-size="14" font-weight="900" letter-spacing="1.5" text-anchor="middle"><textPath href="#stampTop-${p.id}" startOffset="50%">LEVEL UP STORE</textPath></text><text x="55" y="91" fill="white" font-size="13">✦</text><text x="172" y="91" fill="white" font-size="13">✦</text><g transform="rotate(-12 120 120)"><rect x="12" y="96" width="216" height="49" rx="10" fill="rgba(12,8,25,.48)" stroke="white" stroke-width="3"/><rect x="17" y="101" width="206" height="39" rx="7" fill="none" stroke="white" stroke-width="1" opacity=".7"/><text x="120" y="130" fill="white" font-size="27" font-weight="1000" text-anchor="middle" letter-spacing=".5">SOLD OUT</text></g><text x="55" y="164" fill="white" font-size="13">✦</text><text x="172" y="164" fill="white" font-size="13">✦</text><text fill="white" font-size="14" font-weight="900" letter-spacing="1.5" text-anchor="middle"><textPath href="#stampBottom-${p.id}" startOffset="50%">LEVEL UP STORE</textPath></text><circle cx="120" cy="120" r="114" fill="none" stroke="white" stroke-width=".8" stroke-dasharray="2 4" opacity=".65"/></svg></span>' : ""}
 
      ${platformLogo ? `
       <span class="levelup-platform-badge">

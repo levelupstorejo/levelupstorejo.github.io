@@ -12057,3 +12057,27 @@ footer .wrap {
   letter-spacing:.7px!important;
   z-index:8!important;
 }
+
+/* LEVEL UP OFFICIAL CIRCULAR INK STAMP */
+.out-of-stock-badge{
+  width:76%!important;
+  max-width:220px!important;
+  aspect-ratio:1!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  opacity:.96!important;
+  display:block!important;
+}
+
+.levelup-ink-stamp{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.65));
+}
+
