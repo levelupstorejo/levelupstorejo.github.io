@@ -312,7 +312,36 @@ footer{
 }
 </style>
 <link rel="stylesheet" href="premium.css?v=55">
-</head>
+
+<style>
+.lu-about-overlay{
+ display:none;position:fixed;inset:0;z-index:9999;
+ background:rgba(0,0,0,.82);backdrop-filter:blur(8px);
+ align-items:center;justify-content:center;padding:20px;
+}
+.lu-about-overlay.open{display:flex}
+.lu-about-panel{
+ position:relative;width:min(480px,100%);padding:34px 25px;
+ border:1px solid #8c6acb;border-radius:22px;
+ background:radial-gradient(ellipse at top,#292044,#10101d 70%);
+ color:#f5f2ff;text-align:center;
+ box-shadow:0 20px 70px #000b,0 0 30px #7954c744;
+}
+.lu-about-close{
+ position:absolute;top:10px;left:13px;width:36px;height:36px;
+ border:1px solid #ffffff30;border-radius:50%;
+ background:#ffffff12;color:white;font-size:25px;
+}
+.lu-about-symbol{color:#b9a0ff;font-weight:900;letter-spacing:4px;font-size:15px}
+.lu-about-panel h2{font-size:23px;margin:18px 0;color:#fff}
+.lu-about-panel p{font-size:14px;line-height:2.1;color:#d0cbe0;margin:12px 0}
+.lu-about-contact{
+ display:inline-block;margin-top:16px;padding:12px 20px;
+ border-radius:12px;background:linear-gradient(110deg,#8b65d8,#4d83c8);
+ color:white;font-weight:bold;font-size:13px;
+}
+</style>
+\n</head>
 
 <body>
 
@@ -573,7 +602,7 @@ footer{
     <a href="#products">كل المنتجات</a>
     <a href="#categories">أقسام المتجر</a>
     <a href="#payments">طرق الدفع</a>
-    <a href="#levelupIntro">عن المتجر</a>
+    <a href="#" id="aboutStoreBtn">عن المتجر</a>
    </div>
    <div class="lu-footer-link-column">
     <h3>المساعدة</h3>
@@ -611,7 +640,26 @@ footer{
  </div>
 </footer>
 
-\n<div class="product-details-overlay" id="productDetailsOverlay" onclick="if(event.target===this)closeProductDetails()">
+\n
+<div class="lu-about-overlay" id="aboutStoreOverlay">
+ <div class="lu-about-panel" role="dialog" aria-modal="true" aria-labelledby="aboutStoreTitle">
+  <button type="button" class="lu-about-close" id="aboutStoreClose" aria-label="إغلاق">×</button>
+  <div class="lu-about-symbol">LEVEL UP</div>
+  <h2 id="aboutStoreTitle">عن LEVEL UP STORE</h2>
+  <p>
+   LEVEL UP STORE – ليفل أب ستور، متجرك للألعاب والاشتراكات والمنتجات الرقمية.
+   نوفر لك خيارات متنوعة لعالم الألعاب، مع أسعار واضحة بالدينار الأردني
+   وتجربة شراء سهلة وسريعة.
+  </p>
+  <p>
+   نهتم بمتابعة طلبك ومساعدتك قبل وبعد الشراء، ونسعى دائماً لتقديم تجربة
+   مريحة وخدمة تستحق ثقتك.
+  </p>
+  <a class="lu-about-contact" href="https://wa.me/962790984231" target="_blank" rel="noopener">تواصل معنا عبر واتساب</a>
+ </div>
+</div>
+
+<div class="product-details-overlay" id="productDetailsOverlay" onclick="if(event.target===this)closeProductDetails()">
  <div class="product-details-panel">
   <button class="details-close" onclick="closeProductDetails()">✕</button>
   <div id="productDetailsContent"></div>
@@ -1495,5 +1543,33 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 
-</body>
+
+<script>
+(() => {
+ const overlay = document.getElementById("aboutStoreOverlay");
+ const openBtn = document.getElementById("aboutStoreBtn");
+ const closeBtn = document.getElementById("aboutStoreClose");
+ if(!overlay || !openBtn || !closeBtn) return;
+
+ const close = () => {
+  overlay.classList.remove("open");
+  document.body.style.overflow = "";
+ };
+
+ openBtn.addEventListener("click", e => {
+  e.preventDefault();
+  overlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+ });
+
+ closeBtn.addEventListener("click", close);
+ overlay.addEventListener("click", e => {
+  if(e.target === overlay) close();
+ });
+ document.addEventListener("keydown", e => {
+  if(e.key === "Escape") close();
+ });
+})();
+</script>
+\n</body>
 </html>
