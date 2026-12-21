@@ -261,26 +261,6 @@ footer{
  background:var(--gold);color:#17100a;border-radius:20px;
  padding:3px 7px;font-size:10px;
 }
-.cart-overlay{
- display:none;position:fixed;inset:0;z-index:50;
- background:#000b;justify-content:flex-start;
-}
-.cart-overlay.open{display:flex}
-.cart-panel{
- width:min(430px,100%);height:100%;overflow:auto;
- background:#100f0d;border-left:1px solid #574329;padding:20px;
-}
-.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
-.cart-items{padding:10px 0}
-.cart-item{padding:13px 0;border-bottom:1px solid #302820;font-size:12px}
-.cart-item strong{color:var(--gold2)}
-.qty-controls{display:flex;gap:8px;align-items:center;margin-top:8px}
-.qty-controls button,.remove-btn{
- background:#241d15;color:#f2d9a5;border:1px solid #5c472b;
- border-radius:6px;padding:6px 10px;
-}
-.cart-total{font-size:18px;color:var(--gold2);font-weight:bold;padding:15px 0}
-.close-btn{background:#292016;color:white;border:1px solid #66502f;border-radius:8px;padding:8px 12px}
 @media(max-width:900px){
  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
  nav{gap:12px}
@@ -730,18 +710,7 @@ footer{
  </div>
 </div>
 
-<div class="cart-overlay" id="cartOverlay" onclick="overlayClick(event)">
- <div class="cart-panel">
-  <div class="cart-head">
-   <h2>🛒 سلة المشتريات</h2>
-   <button class="close-btn" onclick="closeCart()">إغلاق ✕</button>
-  </div>
-  <div class="cart-items" id="cartItems"></div>
-  <div class="cart-total" id="cartTotal"></div>
-  <p class="prod-desc">سيتم إرسال تفاصيل طلبك عبر واتساب لتأكيد التوفر وطريقة التفعيل.</p>
-  <button class="btn btn-gold" style="width:100%" onclick="checkout()">إكمال الطلب عبر واتساب</button>
- </div>
-</div>
+
 
 <script>
 /* نفس بيانات الربط الموجودة في لوحة التحكم */
@@ -754,6 +723,12 @@ const WHATSAPP_NUMBER = "962790984231";
 
 let allProducts = [];
 let cart = [];
+try {
+ cart = JSON.parse(localStorage.getItem("levelup_cart") || "[]");
+ if(!Array.isArray(cart)) cart = [];
+} catch(e) {
+ cart = [];
+}
 
 /* تصنيف المنتج حسب بيانات لوحة التحكم */
 function getCategory(p){
@@ -1286,7 +1261,7 @@ window.addEventListener("popstate",()=>{
 
 document.addEventListener("click",event=>{
  const button = event.target.closest("[data-open-product]");
- if(button)openProductDetails(button.dataset.openProduct);
+ if(button)location.href="product.html?id="+encodeURIComponent(button.dataset.openProduct);
 });
 
 document.getElementById("detailsAddButton").addEventListener("click",()=>{
@@ -1312,33 +1287,11 @@ function addToCart(id, purchase={}){
 }
 
 function updateCart(){
- const count = cart.reduce((sum,p)=>sum+p.qty,0);
- document.getElementById("cartCount").textContent = count;
-
- const box = document.getElementById("cartItems");
-
- if(!cart.length){
-  box.innerHTML='<div class="empty-state">السلة فاضية حالياً 🛒</div>';
-  document.getElementById("cartTotal").textContent="";
-  return;
- }
-
- box.innerHTML = cart.map((p,i)=>`
-  <div class="cart-item">
-   <strong>${escapeHTML(p.name)}</strong>
-   <div>${p.price.toFixed(2)} JOD</div>
-   <div class="qty-controls">
-    <button onclick="changeQty(${i},1)">+</button>
-    <span>${p.qty}</span>
-    <button onclick="changeQty(${i},-1)">-</button>
-    <button class="remove-btn" onclick="removeItem(${i})">حذف</button>
-   </div>
-  </div>
- `).join("");
-
- const total = cart.reduce((sum,p)=>sum+p.price*p.qty,0);
- document.getElementById("cartTotal").textContent =
-  "المجموع: "+total.toFixed(2)+" JOD";
+ try{localStorage.setItem("levelup_cart",JSON.stringify(cart));}
+ catch(e){console.warn("تعذر حفظ السلة:",e);}
+ const count=cart.reduce((sum,p)=>sum+(Number(p.qty)||0),0);
+ const counter=document.getElementById("cartCount");
+ if(counter)counter.textContent=count;
 }
 
 function changeQty(index,amount){
@@ -1353,17 +1306,11 @@ function removeItem(index){
  updateCart();
 }
 
-function openCart(){
- document.getElementById("cartOverlay").classList.add("open");
-}
+function openCart(){location.href="cart.html"}
 
-function closeCart(){
- document.getElementById("cartOverlay").classList.remove("open");
-}
 
-function overlayClick(event){
- if(event.target.id === "cartOverlay")closeCart();
-}
+
+
 
 function checkout(){
  if(!cart.length){

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090817">
+<title>سلة المشتريات | LEVEL UP STORE</title>
+<link rel="stylesheet" href="premium.css?v=56">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#30205c,transparent 45%),#080817;color:#f6f5ff;font-family:Tahoma,Arial,sans-serif}
+.cart-page{width:min(760px,calc(100% - 28px));margin:30px auto 60px}
+.cart-title{font-size:23px;margin:25px 0 8px}
+.cart-sub{color:#a8a9c5;font-size:12px;margin-bottom:22px}
+.cart-box{background:#121326;border:1px solid #343454;border-radius:20px;padding:20px}
+.cart-row{padding:17px 0;border-bottom:1px solid #343454}
+.cart-row:last-child{border:0}
+.cart-row strong{display:block;font-size:15px;margin-bottom:9px}
+.cart-price{color:#65dcff;font-weight:bold}
+.cart-options{font-size:12px;color:#aaaaca;line-height:2;margin-top:7px}
+.controls{display:flex;align-items:center;gap:10px;margin-top:12px}
+.controls button{border:1px solid #454568;background:#20213c;color:white;border-radius:9px;padding:7px 13px}
+.controls .remove{margin-right:auto;color:#ff9aab}
+.total{border-top:1px solid #343454;padding-top:18px;margin-top:18px;font-size:20px;font-weight:bold;color:#65dcff}
+.actions{display:grid;gap:10px;margin-top:20px}
+.actions button,.actions a{display:block;text-align:center;padding:14px;border:0;border-radius:12px;font-weight:bold;text-decoration:none;font-size:14px}
+.buy{background:linear-gradient(110deg,#a477ff,#59d9ff);color:#090817}
+.back{background:#20213c;color:white}
+.empty{text-align:center;color:#aaaaca;padding:35px 10px;line-height:2}
+@media(max-width:600px){.cart-page{margin-top:15px}.cart-box{padding:15px}.cart-title{font-size:20px}.cart-row strong{font-size:13px}.total{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="cart-page">
+<a href="index.html" style="color:#65dcff;text-decoration:none">← العودة للمتجر</a>
+<h1 class="cart-title">🛒 سلة المشتريات</h1>
+<div class="cart-sub">راجع منتجاتك قبل إكمال الطلب</div>
+<div class="cart-box">
+<div id="items"></div>
+<div class="total" id="total"></div>
+<div class="actions">
+<button class="buy" onclick="checkout()">إكمال الطلب عبر واتساب</button>
+<a class="back" href="index.html">متابعة التسوق</a>
+</div>
+</div>
+</div>
+<script>
+const KEY="levelup_cart";
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(cart))cart=[]}catch(e){cart=[]}
+const money=n=>Number(n||0).toFixed(2);
+function save(){localStorage.setItem(KEY,JSON.stringify(cart));render()}
+function render(){
+ const box=document.getElementById("items");
+ if(!cart.length){
+  box.innerHTML='<div class="empty">سلتك فارغة حالياً 🛒<br>تصفح المتجر وأضف منتجاتك.</div>';
+  document.getElementById("total").textContent="";
+  return;
+ }
+ box.innerHTML=cart.map((p,i)=>`
+ <div class="cart-row">
+  <strong>${esc(p.name)}</strong>
+  <div class="cart-price">${money(p.price)} JOD</div>
+  <div class="cart-options">طريقة الشراء: ${p.purchaseMethod==="account"?"إضافة على حسابي":"حساب جديد"}${p.customerEmail?"<br>إيميل Xbox: "+esc(p.customerEmail):""}</div>
+  <div class="controls">
+   <button onclick="quantity(${i},1)">+</button><span>${Number(p.qty)||1}</span><button onclick="quantity(${i},-1)">−</button>
+   <button class="remove" onclick="removeItem(${i})">حذف</button>
+  </div>
+ </div>`).join("");
+ document.getElementById("total").textContent="المجموع: "+money(cart.reduce((s,p)=>s+Number(p.price)*Number(p.qty),0))+" JOD";
+}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function quantity(i,n){if(!cart[i])return;cart[i].qty=(Number(cart[i].qty)||1)+n;if(cart[i].qty<=0)cart.splice(i,1);save()}
+function removeItem(i){cart.splice(i,1);save()}
+function checkout(){
+ if(!cart.length){alert("السلة فارغة");return}
+ let msg="🎮 *LEVEL UP STORE*\n🛒 *طلب شراء جديد*\n\n";
+ cart.forEach((p,i)=>{msg+=(i+1)+". *"+p.name+"*\nالكمية: "+p.qty+"\nطريقة الشراء: "+(p.purchaseMethod==="account"?"إضافة على حسابي":"حساب جديد")+"\n"+(p.customerEmail?"إيميل Xbox: "+p.customerEmail+"\n":"")+"السعر: "+money(p.price)+" JOD\n\n"});
+ msg+="المجموع: "+money(cart.reduce((s,p)=>s+Number(p.price)*Number(p.qty),0))+" JOD\nيرجى تأكيد توفر المنتجات وطريقة التفعيل.";
+ window.open("https://wa.me/962790984231?text="+encodeURIComponent(msg),"_blank");
+}
+render();
+</script>
+</body>
+</html>
