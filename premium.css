@@ -11531,3 +11531,11 @@ footer .wrap {
     padding:11px!important;
   }
 }
+
+/* Prevent Chrome text selection overlay on purchase cards */
+.product-details-panel .purchase-method-card,
+.product-details-panel .purchase-method-card *{
+  -webkit-user-select:none!important;
+  user-select:none!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
