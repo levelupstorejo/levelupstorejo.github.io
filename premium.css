@@ -11103,3 +11103,35 @@ footer .wrap {
   font-size:9px!important;
  }
 }
+
+/* LEVEL UP - Remove excessive section gaps */
+@media(max-width:700px){
+
+ main > section.wrap.section{
+  margin-top:10px!important;
+  margin-bottom:10px!important;
+ }
+
+ #subscriptionShowcase{
+  padding-bottom:12px!important;
+  margin-bottom:8px!important;
+ }
+
+ #mixedShowcase{
+  padding-top:12px!important;
+  padding-bottom:8px!important;
+  margin-top:8px!important;
+  margin-bottom:0!important;
+ }
+
+ #products{
+  margin-top:0!important;
+  margin-bottom:0!important;
+ }
+
+ .lu-premium-footer{
+  margin-top:0!important;
+  padding-top:18px!important;
+ }
+
+}
