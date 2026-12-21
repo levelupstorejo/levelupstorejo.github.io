@@ -11312,3 +11312,19 @@ footer .wrap {
  color:#20d9f5!important;
  filter:drop-shadow(0 0 8px rgba(19,217,255,.8));
 }
+
+/* WhatsApp icon - compact white */
+.lu-footer-whatsapp .lu-whatsapp-logo{
+ width:30px!important;
+ height:30px!important;
+ min-width:30px!important;
+ max-width:30px!important;
+ flex:0 0 30px!important;
+ color:#ffffff!important;
+ filter:none!important;
+ display:block!important;
+}
+.lu-footer-whatsapp{
+ flex-direction:row!important;
+ gap:12px!important;
+}
