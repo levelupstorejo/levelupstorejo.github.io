@@ -1075,7 +1075,7 @@ function renderProducts(){
     <div class="cover fgg-product-media">
      ${image}
      <span class="cover-fallback" style="${p.image_url ? "display:none" : ""}">🎮</span>
-     ${p.in_stock === false ? '<span class="out-of-stock-badge">SOLD OUT</span>' : ""}
+     ${p.in_stock === false ? '<span class="out-of-stock-badge" aria-label="SOLD OUT"><span class="stamp-top">LEVEL UP STORE</span><span class="stamp-word">SOLD OUT</span><span class="stamp-stars">✦　✦　✦</span><span class="stamp-bottom">LEVEL UP STORE</span></span>' : ""}
 
      ${platformLogo ? `
       <span class="levelup-platform-badge">

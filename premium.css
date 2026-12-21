@@ -11793,29 +11793,89 @@ footer .wrap {
   }
 }
 
-/* LEVEL UP - SOLD OUT */
-.fgg-product-media{
- position:relative;
-}
+/* LEVEL UP - REAL INK SOLD OUT STAMP */
+.fgg-product-media{position:relative}
 
 .out-of-stock-badge{
  position:absolute;
- top:12px;
- left:12px;
- z-index:5;
- padding:7px 12px;
- border-radius:7px;
- background:#c51d35;
- color:#fff;
- font-size:12px;
- font-weight:900;
- letter-spacing:1px;
- box-shadow:0 3px 14px #0008;
+ top:50%;left:50%;
+ z-index:6;
+ width:clamp(132px,68%,218px);
+ aspect-ratio:1;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ box-sizing:border-box;
+ padding:13px;
+ border:3px double rgba(255,255,255,.78);
+ border-radius:50%;
+ color:rgba(255,255,255,.88);
+ background:rgba(12,10,28,.12);
+ opacity:.86;
+ transform:translate(-50%,-50%) rotate(-13deg);
+ box-shadow:0 0 0 5px rgba(255,255,255,.12),inset 0 0 0 5px rgba(255,255,255,.10);
+ text-shadow:0 1px 2px rgba(0,0,0,.7);
  pointer-events:none;
+ overflow:hidden;
 }
+.out-of-stock-badge::before{
+ content:"";
+ position:absolute;
+ inset:7px;
+ border:1.5px dashed rgba(255,255,255,.72);
+ border-radius:50%;
+}
+.out-of-stock-badge::after{
+ content:"";
+ position:absolute;
+ left:-5%;right:-5%;
+ top:39%;height:27%;
+ border-top:2px solid rgba(255,255,255,.82);
+ border-bottom:2px solid rgba(255,255,255,.82);
+ background:rgba(18,14,35,.42);
+}
+.stamp-top,.stamp-bottom,.stamp-word,.stamp-stars{
+ position:relative;
+ z-index:1;
+ display:block;
+ text-align:center;
+}
+.stamp-top,.stamp-bottom{
+ font-size:clamp(8px,2.5vw,11px);
+ font-weight:900;
+ letter-spacing:1.4px;
+}
+.stamp-word{
+ width:120%;
+ padding:8px 0;
+ margin:4px 0;
+ color:rgba(255,255,255,.96);
+ font-size:clamp(17px,5vw,25px);
+ line-height:1;
+ font-weight:1000;
+ letter-spacing:1px;
+ white-space:nowrap;
+}
+.stamp-stars{font-size:12px;letter-spacing:3px}
 
 #detailsAddButton:disabled{
  opacity:.65;
  cursor:not-allowed;
  background:#555;
+}
+
+@media(max-width:600px){
+ .out-of-stock-badge{
+  width:58%;
+  max-width:165px;
+  opacity:.78;
+ }
+ .stamp-word{
+  font-size:19px;
+ }
+ .stamp-top,.stamp-bottom{
+  font-size:8px;
+ }
 }
