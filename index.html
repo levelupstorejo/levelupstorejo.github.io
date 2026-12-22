@@ -1294,6 +1294,7 @@ function addToCart(id, purchase={}){
  cart.push({
   id:product.id,
   name:product.name,
+  image_url:product.image_url || "",
   price:currentPrice(product),
   qty:1,
   purchaseMethod:purchase.method || "new",

@@ -321,7 +321,7 @@ function addProduct(){
  const method=["Game Pass","PlayStation Plus"].includes(categoryName(product))?"subscription":document.querySelector('input[name="method"]:checked')?.value||"new";
  const email=(document.getElementById("customerEmail")?.value||"").trim();
  if(method==="account"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("أدخل إيميل Xbox صحيحاً.");return}
- cart.push({id:product.id,name:product.name,price:currentPrice(product),qty:1,purchaseMethod:method,customerEmail:method==="account"?email:""});
+ cart.push({id:product.id,name:product.name,image_url:product.image_url || "",price:currentPrice(product),qty:1,purchaseMethod:method,customerEmail:method==="account"?email:""});
  saveCart();openCart();
 }
 function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(cart))}catch(e){alert("تعذر حفظ السلة على هذا الجهاز.")}updateCart()}

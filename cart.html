@@ -27,6 +27,13 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#30205c,transparent 4
 .buy{background:linear-gradient(110deg,#a477ff,#59d9ff);color:#090817}
 .back{background:#20213c;color:white}
 .empty{text-align:center;color:#aaaaca;padding:35px 10px;line-height:2}
+
+.cart-product-head{display:flex;align-items:center;gap:13px;margin-bottom:10px;min-width:0}
+.cart-product-image,.cart-product-placeholder{width:86px;height:86px;flex:0 0 86px;border-radius:12px;object-fit:cover;border:1px solid #454568;background:#20213c}
+.cart-product-placeholder{display:grid;place-items:center;font-size:30px}
+.cart-product-info{min-width:0;flex:1}
+.cart-product-info strong{overflow-wrap:anywhere;line-height:1.6}
+@media(max-width:600px){.cart-product-image,.cart-product-placeholder{width:76px;height:76px;flex-basis:76px}}
 @media(max-width:600px){.cart-page{margin-top:15px}.cart-box{padding:15px}.cart-title{font-size:20px}.cart-row strong{font-size:13px}.total{font-size:18px}}
 </style>
 </head>
@@ -64,8 +71,13 @@ function render(){
  }
  box.innerHTML=cart.map((p,i)=>`
  <div class="cart-row">
-  <strong>${esc(p.name)}</strong>
-  <div class="cart-price">${money(p.price)} JOD</div>
+  <div class="cart-product-head">
+   ${p.image_url ? `<img class="cart-product-image" src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'">` : `<div class="cart-product-placeholder">🎮</div>`}
+   <div class="cart-product-info">
+    <strong>${esc(p.name)}</strong>
+    <div class="cart-price">${money(p.price)} JOD</div>
+   </div>
+  </div>
   <div class="cart-options">طريقة الشراء: ${p.purchaseMethod==="account"?"إضافة على حسابي":p.purchaseMethod==="subscription"?"اشتراك":"حساب جديد"}${p.customerEmail?"<br>إيميل Xbox: "+esc(p.customerEmail):""}</div>
   <div class="controls">
    <button onclick="quantity(${i},1)">+</button><span>${Number(p.qty)||1}</span><button onclick="quantity(${i},-1)">−</button>
