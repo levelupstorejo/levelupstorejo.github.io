@@ -454,6 +454,21 @@ footer{
 </section>
 
 
+
+<section class="wrap lu-secret-section" id="levelup-secret-corner" dir="rtl">
+ <div class="lu-secret-card">
+  <div class="lu-secret-top">
+   <span class="lu-secret-icon">🤫</span>
+   <span class="lu-secret-label">ركن LEVEL UP السري</span>
+   <span class="lu-secret-spark">✦</span>
+  </div>
+  <p class="lu-secret-intro">عندنا إلك سر صغير...</p>
+  <p class="lu-secret-joke" id="levelupSecretJoke" aria-live="polite">اكبس واكتشف شو مخبّيلك LEVEL UP 😂</p>
+  <button type="button" class="lu-secret-button" id="levelupSecretButton">اكشف النكتة 🎁</button>
+  <div class="lu-secret-footer">ضحكة صغيرة... وتجربة لعب أكبر 🎮</div>
+ </div>
+</section>
+
 <section class="wrap section lu-subscriptions" id="subscriptionShowcase">
  <div class="section-head">
   <h2 class="section-title">الأكثر مبيعاً هالفترة 🔥</h2>
@@ -1686,6 +1701,40 @@ if ("serviceWorker" in navigator) {
  });
  document.addEventListener("keydown", e => {
   if (e.key === "Escape") overlay.classList.remove("is-open");
+ });
+})();
+</script>
+
+
+<script id="levelup-secret-script">
+(function(){
+ const button = document.getElementById("levelupSecretButton");
+ const output = document.getElementById("levelupSecretJoke");
+ if (!button || !output || button.dataset.ready) return;
+ button.dataset.ready = "1";
+
+ const jokes = [
+  "يا زلمة، من كثر ما بتتفرج صرنا نحسبك موظف معنا! 😂",
+  "داخل تشتري لعبة ولا جاي تتأكد إن الأسعار لسا موجودة؟ 😂",
+  "يدك على الماوس وقلبك على الخصم... فاهمين عليك! 😎",
+  "إذا ضليت تتفرج هيك، بنعطيك مكتب جنب الكاشير! 🤣",
+  "اللعبة مستنيتك، وإنت مستني اللعبة تصير ببلاش! 🎮",
+  "لا تخاف، التصفح مجاني... لحد الآن! 😂",
+  "شكلك حافظ المنتجات أكثر منا، بدنا نوظفك! 😁",
+  "وصلت للركن السري؟ معناته إنت من جماعة LEVEL UP المميزين! 💜"
+ ];
+
+ let previous = -1;
+
+ button.addEventListener("click", function(){
+  let next;
+  do {
+   next = Math.floor(Math.random() * jokes.length);
+  } while (jokes.length > 1 && next === previous);
+  previous = next;
+
+  output.textContent = jokes[next];
+  button.textContent = "هات نكتة ثانية 😂";
  });
 })();
 </script>

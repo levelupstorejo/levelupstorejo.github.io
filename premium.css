@@ -12226,3 +12226,67 @@ footer .wrap {
 .lu-funny-banner .lu-funny-icon{
   filter:none!important;
 }
+
+
+/* LEVEL UP SECRET CORNER */
+.lu-secret-section{
+ margin-top:24px;
+ margin-bottom:28px;
+}
+.lu-secret-card{
+ position:relative;
+ overflow:hidden;
+ box-sizing:border-box;
+ width:100%;
+ padding:20px 16px;
+ text-align:center;
+ border:1px solid rgba(164,112,255,.55);
+ border-radius:22px;
+ background:linear-gradient(125deg,#171027,#101b31 55%,#211333);
+ color:#fff;
+}
+.lu-secret-top{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ color:#c9a8ff;
+ font-weight:900;
+ font-size:14px;
+}
+.lu-secret-icon{font-size:23px}
+.lu-secret-spark{color:#65dcff}
+.lu-secret-intro{
+ margin:14px 0 5px;
+ color:#aebbd5;
+ font-size:13px;
+}
+.lu-secret-joke{
+ min-height:48px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:8px 0 14px;
+ color:#fff;
+ font-size:clamp(16px,4vw,19px);
+ font-weight:900;
+ line-height:1.9;
+}
+.lu-secret-button{
+ border:1px solid #9d72ff;
+ border-radius:13px;
+ padding:11px 22px;
+ background:linear-gradient(110deg,#6939b8,#246b9e);
+ color:#fff;
+ font:inherit;
+ font-size:14px;
+ font-weight:900;
+ cursor:pointer;
+}
+.lu-secret-button:active{transform:scale(.97)}
+.lu-secret-footer{
+ margin-top:13px;
+ color:#83dfff;
+ font-size:11px;
+ font-weight:700;
+}
