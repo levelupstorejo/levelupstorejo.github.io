@@ -12151,3 +12151,39 @@ footer .wrap {
     box-sizing:border-box!important;
   }
 }
+
+/* FINAL MOBILE CATALOG CENTERING */
+@media screen and (max-width:700px){
+
+  #products.wrap.section{
+    width:100%!important;
+    max-width:100%!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    padding-left:14px!important;
+    padding-right:14px!important;
+    box-sizing:border-box!important;
+  }
+
+  #products #productGrid.products{
+    display:grid!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:0 auto!important;
+    padding:0!important;
+    box-sizing:border-box!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:12px!important;
+    direction:rtl!important;
+    justify-content:center!important;
+    align-items:stretch!important;
+  }
+
+  #products #productGrid > .product{
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+  }
+}
