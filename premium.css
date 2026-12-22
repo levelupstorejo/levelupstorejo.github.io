@@ -12290,3 +12290,43 @@ footer .wrap {
  font-size:11px;
  font-weight:700;
 }
+
+
+/* LEVEL UP SECRET CORNER COMPACT */
+.lu-secret-section{
+  margin-top:16px!important;
+  margin-bottom:20px!important;
+}
+.lu-secret-card{
+  padding:13px 14px!important;
+  border-radius:18px!important;
+  background:linear-gradient(120deg,#171027,#111a30 55%,#211333)!important;
+  border:1px solid rgba(164,112,255,.55)!important;
+  box-shadow:0 0 16px rgba(120,70,220,.12)!important;
+}
+.lu-secret-top{
+  font-size:13px!important;
+  gap:7px!important;
+}
+.lu-secret-icon{
+  font-size:19px!important;
+}
+.lu-secret-intro{
+  margin:7px 0 3px!important;
+  font-size:12px!important;
+  line-height:1.6!important;
+  color:#aebbd5!important;
+}
+.lu-secret-joke{
+  min-height:38px!important;
+  margin:5px 0 10px!important;
+  font-size:clamp(14px,3.8vw,16px)!important;
+  line-height:1.7!important;
+  font-weight:800!important;
+}
+.lu-secret-button{
+  padding:9px 19px!important;
+  border-radius:12px!important;
+  font-size:13px!important;
+  font-weight:900!important;
+}
