@@ -12126,3 +12126,28 @@ footer .wrap {
   unicode-bidi:isolate!important;
   text-align:center!important;
 }
+
+/* LEVEL UP - CENTER MAIN PRODUCT GRID */
+@media(max-width:700px){
+  #productGrid.products{
+    width:100%!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    padding-left:12px!important;
+    padding-right:12px!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    justify-content:center!important;
+    justify-items:stretch!important;
+    gap:16px!important;
+  }
+
+  #productGrid.products > .product{
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+  }
+}
