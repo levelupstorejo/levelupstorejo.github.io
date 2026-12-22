@@ -12118,3 +12118,11 @@ footer .wrap {
   z-index:2;
 }
 
+
+
+/* Correct English product title direction */
+.prod-body h3[dir="ltr"]{
+  direction:ltr!important;
+  unicode-bidi:isolate!important;
+  text-align:center!important;
+}

@@ -1086,7 +1086,7 @@ function renderProducts(){
     </div>
 
     <div class="prod-body fgg-product-body">
-     <h3>${escapeHTML(p.name)}</h3>
+     <h3 dir="ltr" style="unicode-bidi:isolate;text-align:center;"><bdi>${escapeHTML(p.name)}</bdi></h3>
 
      <div class="levelup-showcase-price">
       ${discounted ? `<span class="old-price">${price.toFixed(2)} JOD</span>` : ""}
