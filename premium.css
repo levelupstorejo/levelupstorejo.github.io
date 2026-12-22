@@ -12219,3 +12219,10 @@ footer .wrap {
   font-size:27px;
   filter:drop-shadow(0 0 7px #a855ff);
 }
+
+.lu-funny-banner{
+  text-shadow:none!important;
+}
+.lu-funny-banner .lu-funny-icon{
+  filter:none!important;
+}
