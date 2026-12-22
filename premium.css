@@ -8925,10 +8925,11 @@ header .platinum-brand-en {
 
 /* FINAL LEVEL UP BRAND OVERRIDE */
 #levelupIntro{
- width:100vw!important;
- max-width:none!important;
- margin-left:calc(50% - 50vw)!important;
- margin-right:calc(50% - 50vw)!important;
+ width:100%!important;
+ max-width:100%!important;
+ box-sizing:border-box!important;
+ margin-left:0!important;
+ margin-right:0!important;
  border:0!important;
  border-radius:0!important;
  outline:0!important;
@@ -9158,10 +9159,11 @@ header .platinum-brand-en {
 
 /* LEVEL UP - REAL FLOATING IMAGE CARDS */
 #levelupIntro{
- width:100vw!important;
- max-width:none!important;
- margin-left:calc(50% - 50vw)!important;
- margin-right:calc(50% - 50vw)!important;
+ width:100%!important;
+ max-width:100%!important;
+ box-sizing:border-box!important;
+ margin-left:0!important;
+ margin-right:0!important;
  border:0!important;
  border-radius:0!important;
  box-shadow:none!important;
@@ -10776,8 +10778,11 @@ footer .wrap {
 }
 
 #levelUpIntro {
-  width: 100vw !important;
-  max-width: 100vw !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
 }
 
 #mixedShowcase,
