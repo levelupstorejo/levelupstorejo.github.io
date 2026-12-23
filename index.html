@@ -1292,7 +1292,7 @@ document.addEventListener("click",event=>{
  if(button){
   event.preventDefault();
   const target = "product.html?id="+encodeURIComponent(button.dataset.openProduct);
-  playLevelUpClick().then(()=>{location.href=target;});
+  location.href=target;
  }
 });
 
@@ -1502,29 +1502,9 @@ document.getElementById("categoryFilter").addEventListener("change",renderProduc
 document.getElementById("sort").addEventListener("change",renderProducts);
 
 
-/* LEVEL UP - صوت الضغط للألعاب والأقسام */
-function playLevelUpClick(){
-  return new Promise(resolve=>{
-    const audio = new Audio("assets/levelup-click.wav");
-    let finished = false;
-    const fallback = setTimeout(finish, 1600);
-
-    function finish(){
-      if(finished) return;
-      finished = true;
-      clearTimeout(fallback);
-      resolve();
-    }
-
-    audio.addEventListener("ended", finish, {once:true});
-    audio.addEventListener("error", finish, {once:true});
-    audio.play().catch(finish);
-  });
-}
-
 document.querySelectorAll(".category-card").forEach(button=>{
  button.addEventListener("click",()=>{
-  playLevelUpClick();
+
   document.getElementById("products").style.display = "block";
   const category = button.dataset.category;
   document.getElementById("categoryFilter").value = category;
@@ -1543,7 +1523,7 @@ document.querySelectorAll(".category-card").forEach(button=>{
 /* ربط قائمة LEVEL UP الجديدة بنظام المنتجات الحالي */
 document.querySelectorAll("[data-store-category]").forEach(button=>{
  button.addEventListener("click",()=>{
-  playLevelUpClick();
+
   const category = button.dataset.storeCategory;
   const productsSection = document.getElementById("products");
   const filter = document.getElementById("categoryFilter");
