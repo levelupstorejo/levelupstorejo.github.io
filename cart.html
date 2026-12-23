@@ -26,6 +26,15 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#30205c,transparent 4
 .actions button,.actions a{display:block;text-align:center;padding:14px;border:0;border-radius:12px;font-weight:bold;text-decoration:none;font-size:14px}
 .buy{background:linear-gradient(110deg,#a477ff,#59d9ff);color:#090817}
 .back{background:#20213c;color:white}
+
+.customer-fields{margin-top:22px;padding:17px;border:1px solid #343454;border-radius:15px;background:linear-gradient(145deg,#19182f,#111326)}
+.customer-heading{font-size:15px;font-weight:bold;color:#65dcff;margin-bottom:16px}
+.customer-fields label{display:block;font-size:12px;color:#d8d7ed;margin:13px 0 7px}
+.customer-fields label span{color:#9292ad;font-weight:normal}
+.customer-fields input,.customer-fields textarea{display:block;width:100%;padding:12px;border:1px solid #454568;border-radius:10px;background:#0c0d20;color:#fff;font:inherit;font-size:14px;outline:none}
+.customer-fields input:focus,.customer-fields textarea:focus{border-color:#65dcff}
+.customer-fields textarea{resize:vertical;min-height:75px}
+.customer-hint{font-size:11px;color:#a8a9c5;margin-top:12px}
 .empty{text-align:center;color:#aaaaca;padding:35px 10px;line-height:2}
 
 .cart-product-head{display:flex;align-items:center;gap:13px;margin-bottom:10px;min-width:0}
@@ -45,6 +54,17 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#30205c,transparent 4
 <div class="cart-box">
 <div id="items"></div>
 <div class="total" id="total"></div>
+
+<div class="customer-fields">
+  <div class="customer-heading">👤 بيانات صاحب الطلب</div>
+  <label for="customerName">الاسم الكامل *</label>
+  <input id="customerName" type="text" maxlength="80" autocomplete="name" placeholder="اكتب اسمك الكامل">
+  <label for="customerPhone">رقم الهاتف *</label>
+  <input id="customerPhone" type="tel" maxlength="20" autocomplete="tel" placeholder="مثال: 0791234567">
+  <label for="customerNote">ملاحظات الطلب <span>(اختياري)</span></label>
+  <textarea id="customerNote" rows="3" maxlength="500" placeholder="أي تفاصيل إضافية تريد إخبارنا بها..."></textarea>
+  <div class="customer-hint">* الاسم ورقم الهاتف مطلوبان لإتمام الطلب.</div>
+</div>
 <div class="actions">
 <button class="buy" onclick="checkout()">إكمال الطلب عبر واتساب</button>
 <a class="back" href="index.html">متابعة التسوق</a>
@@ -91,6 +111,23 @@ function quantity(i,n){if(!cart[i])return;cart[i].qty=(Number(cart[i].qty)||1)+n
 function removeItem(i){cart.splice(i,1);save()}
 async function checkout(){
  if(!cart.length){alert("السلة فارغة");return}
+
+ const customerName = document.getElementById("customerName").value.trim();
+ const customerPhone = document.getElementById("customerPhone").value.trim();
+ const customerNote = document.getElementById("customerNote").value.trim();
+ const phoneDigits = customerPhone.replace(/[^0-9]/g,"");
+
+ if(!customerName){
+  alert("يرجى كتابة الاسم الكامل.");
+  document.getElementById("customerName").focus();
+  return;
+ }
+ if(!/^[0-9]{7,15}$/.test(phoneDigits)){
+  alert("يرجى إدخال رقم هاتف صحيح.");
+  document.getElementById("customerPhone").focus();
+  return;
+ }
+
 
  const button = document.querySelector(".buy");
  if(button){
@@ -150,6 +187,11 @@ async function checkout(){
     "◈ *ORDER DETAILS*\n" +
     "رقم الطلب: *"+orderId+"*\n" +
     "التاريخ: "+dateText+"\n" +
+    "━━━━━━━━━━━━━━━━━━━━\n\n" +
+    "👤 *بيانات الزبون*\n" +
+    "الاسم: "+customerName+"\n" +
+    "الهاتف: "+customerPhone+"\n" +
+    (customerNote?"ملاحظات: "+customerNote+"\n":"") +
     "━━━━━━━━━━━━━━━━━━━━\n\n" +
     "✧ *تفاصيل المنتجات*\n\n";
 
