@@ -109,123 +109,175 @@ function render(){
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function quantity(i,n){if(!cart[i])return;cart[i].qty=(Number(cart[i].qty)||1)+n;if(cart[i].qty<=0)cart.splice(i,1);save()}
 function removeItem(i){cart.splice(i,1);save()}
-async function checkout(){
- if(!cart.length){alert("السلة فارغة");return}
 
- const customerName = document.getElementById("customerName").value.trim();
- const customerPhone = document.getElementById("customerPhone").value.trim();
- const customerNote = document.getElementById("customerNote").value.trim();
- const phoneDigits = customerPhone.replace(/[^0-9]/g,"");
+async function checkout(){
+ if(!cart.length){
+  alert("السلة فارغة");
+  return;
+ }
+
+ const customerName=document.getElementById("customerName").value.trim();
+ const customerPhone=document.getElementById("customerPhone").value.trim();
+ const customerNote=document.getElementById("customerNote").value.trim();
+ const phoneDigits=customerPhone.replace(/[^0-9]/g,"");
 
  if(!customerName){
   alert("يرجى كتابة الاسم الكامل.");
   document.getElementById("customerName").focus();
   return;
  }
+
  if(!/^[0-9]{7,15}$/.test(phoneDigits)){
   alert("يرجى إدخال رقم هاتف صحيح.");
   document.getElementById("customerPhone").focus();
   return;
  }
 
-
- const button = document.querySelector(".buy");
+ const button=document.querySelector(".buy");
  if(button){
-  button.disabled = true;
-  button.textContent = "جاري التحقق من توفر المنتجات...";
+  button.disabled=true;
+  button.textContent="جاري التحقق وحفظ الطلب...";
  }
 
+ const waWindow=window.open("about:blank","_blank");
+
  try{
-  const ids = [...new Set(cart.map(p=>p.id))];
-  const {data, error} = await db
+  const ids=[...new Set(cart.map(p=>p.id))];
+
+  const {data:productsData,error:productsError}=await db
    .from("products")
-   .select("id,name,in_stock")
-   .in("id", ids);
+   .select("id,name,in_stock,price")
+   .in("id",ids);
 
-  if(error){
-   alert("تعذر التحقق من توفر المنتجات. حاول مرة ثانية.");
-   console.error(error);
-   return;
-  }
+  if(productsError) throw productsError;
 
-  const products = new Map((data || []).map(p=>[String(p.id),p]));
-  const unavailable = cart.filter(p=>{
-   const current = products.get(String(p.id));
-   return !current || current.in_stock === false;
+  const products=new Map((productsData||[]).map(p=>[String(p.id),p]));
+
+  const unavailable=cart.filter(p=>{
+   const current=products.get(String(p.id));
+   return !current || current.in_stock===false;
   });
 
   if(unavailable.length){
-   const names = unavailable.map(p=>"• "+p.name).join("\\n");
-   alert("المنتجات التالية SOLD OUT أو لم تعد متاحة:\\n\\n"+names+"\\n\\nاحذفها من السلة قبل إكمال الطلب.");
+   if(waWindow) waWindow.close();
+   alert("بعض المنتجات لم تعد متاحة:\n"+unavailable.map(p=>"• "+p.name).join("\n"));
    return;
   }
 
-  const now = new Date();
-  const orderId = "LU-" +
-    now.getFullYear() +
-    String(now.getMonth()+1).padStart(2,"0") +
-    String(now.getDate()).padStart(2,"0") + "-" +
-    String(now.getHours()).padStart(2,"0") +
-    String(now.getMinutes()).padStart(2,"0") +
-    String(now.getSeconds()).padStart(2,"0");
+  const total=cart.reduce((sum,p)=>sum+Number(p.price)*Number(p.qty),0);
 
-  const dateText = now.toLocaleString("en-GB",{
-    timeZone:"Asia/Amman",
-    day:"2-digit",month:"short",year:"numeric",
-    hour:"2-digit",minute:"2-digit",hour12:true
+  const orderItems=cart.map(p=>({
+   product_id:p.id,
+   name:String(p.name||""),
+   price:Number(p.price),
+   qty:Number(p.qty)||1,
+   line_total:Number(p.price)*(Number(p.qty)||1),
+   purchase_method:p.purchaseMethod||"new",
+   customer_email:p.customerEmail||"",
+   image_url:p.image_url||""
+  }));
+
+  const {data:order,error:orderError}=await db
+   .from("orders")
+   .insert({
+    items:orderItems,
+    total:Number(total.toFixed(2)),
+    currency:"JOD",
+    status:"pending",
+    customer_name:customerName,
+    customer_phone:customerPhone,
+    customer_note:customerNote||null
+   })
+   .select("id,order_number,created_at")
+   .single();
+
+  if(orderError) throw orderError;
+
+  const orderNumber=order.order_number;
+  const dateText=new Date(order.created_at).toLocaleString("en-GB",{
+   timeZone:"Asia/Amman",
+   day:"2-digit",
+   month:"short",
+   year:"numeric",
+   hour:"2-digit",
+   minute:"2-digit",
+   hour12:true
   });
 
-  const total = cart.reduce(
-    (sum,p)=>sum+Number(p.price)*Number(p.qty),0
+  const lines=[
+   "✦ LEVEL UP STORE",
+   "G A M I N G   S T O R E",
+   "━━━━━━━━━━━━━━━━━━━━",
+   "",
+   "🎮 طلب شراء جديد",
+   "رقم الطلب: "+orderNumber,
+   "التاريخ: "+dateText,
+   "━━━━━━━━━━━━━━━━━━━━",
+   "",
+   "👤 بيانات الزبون",
+   "الاسم: "+customerName,
+   "الهاتف: "+customerPhone
+  ];
+
+  if(customerNote) lines.push("ملاحظات: "+customerNote);
+
+  lines.push("━━━━━━━━━━━━━━━━━━━━","","✧ تفاصيل المنتجات","");
+
+  orderItems.forEach((p,i)=>{
+   lines.push(
+    (i+1)+". "+p.name,
+    "الكمية: "+p.qty,
+    "طريقة الشراء: "+
+     (p.purchase_method==="account"?"إضافة على حسابي":
+      p.purchase_method==="subscription"?"اشتراك":"حساب جديد")
+   );
+
+   if(p.customer_email) lines.push("إيميل Xbox: "+p.customer_email);
+
+   lines.push(
+    "السعر: "+Number(p.price).toFixed(2)+" JOD",
+    "الإجمالي: "+Number(p.line_total).toFixed(2)+" JOD",
+    ""
+   );
+  });
+
+  lines.push(
+   "━━━━━━━━━━━━━━━━━━━━",
+   "💎 المجموع: "+Number(total).toFixed(2)+" JOD",
+   "━━━━━━━━━━━━━━━━━━━━",
+   "",
+   "يرجى مراجعة الطلب وتأكيد تفاصيل إتمام عملية الشراء.",
+   "LEVEL UP STORE"
   );
 
-  let msg = "✦ *LEVEL UP STORE*\n" +
-    "_G A M I N G   S T O R E_\n" +
-    "━━━━━━━━━━━━━━━━━━━━\n\n" +
-    "🎮 *طلب شراء جديد*\n" +
-    "_PREMIUM ORDER REQUEST_\n\n" +
-    "◈ *ORDER DETAILS*\n" +
-    "رقم الطلب: *"+orderId+"*\n" +
-    "التاريخ: "+dateText+"\n" +
-    "━━━━━━━━━━━━━━━━━━━━\n\n" +
-    "👤 *بيانات الزبون*\n" +
-    "الاسم: "+customerName+"\n" +
-    "الهاتف: "+customerPhone+"\n" +
-    (customerNote?"ملاحظات: "+customerNote+"\n":"") +
-    "━━━━━━━━━━━━━━━━━━━━\n\n" +
-    "✧ *تفاصيل المنتجات*\n\n";
+  const msg=lines.join("\n");
 
-  cart.forEach((p,i)=>{
-    msg += "*" +(i+1)+". "+p.name+"*\n" +
-      "الكمية: "+p.qty+"\n" +
-      "طريقة الشراء: "+
-      (p.purchaseMethod==="account"?"إضافة على حسابي":
-       p.purchaseMethod==="subscription"?"اشتراك":"حساب جديد")+"\n" +
-      (p.customerEmail?"إيميل Xbox: "+p.customerEmail+"\n":"") +
-      "السعر: "+money(p.price)+" JOD\n" +
-      "الإجمالي: "+money(Number(p.price)*Number(p.qty))+" JOD\n\n";
-  });
+  localStorage.removeItem(KEY);
+  cart=[];
+  render();
 
-  msg += "━━━━━━━━━━━━━━━━━━━━\n" +
-    "✦ *TOTAL AMOUNT*\n" +
-    "💎 *"+money(total)+" JOD*\n" +
-    "━━━━━━━━━━━━━━━━━━━━\n\n" +
-    "يرجى مراجعة الطلب وتأكيد توفر المنتجات وتفاصيل إتمام عملية الشراء.\n\n" +
-    "_YOUR NEXT LEVEL STARTS HERE._ 🚀\n" +
-    "*LEVEL UP STORE*";
+  const waUrl="https://wa.me/962790984231?text="+encodeURIComponent(msg);
 
-  window.open("https://wa.me/962790984231?text="+encodeURIComponent(msg),"_blank");
+  if(waWindow){
+   waWindow.location.href=waUrl;
+  }else{
+   window.location.href=waUrl;
+  }
+
+  alert("تم حفظ طلبك بنجاح. رقم الطلب: "+orderNumber);
 
  }catch(e){
-  console.error(e);
-  alert("حدث خطأ أثناء التحقق من المنتجات. حاول مرة ثانية.");
+  console.error("Checkout error:",e);
+  if(waWindow) waWindow.close();
+  alert("تعذر حفظ الطلب في قاعدة البيانات. لم يتم إرسال الطلب عبر واتساب.\n"+(e.message||"حاول مرة أخرى."));
  }finally{
   if(button){
-   button.disabled = false;
-   button.textContent = "إكمال الطلب عبر واتساب";
+   button.disabled=false;
+   button.textContent="إكمال الطلب عبر واتساب";
   }
  }
 }
+
 render();
 </script>
 </body>

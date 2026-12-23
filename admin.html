@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LEVEL UP | لوحة التحكم</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
@@ -543,73 +544,247 @@ async function deleteProduct(id){
  message("تم حذف المنتج");
  await loadProducts();
 }
+
 async function loadOrders(){
-  const box = document.getElementById("orders");
+ const box=document.getElementById("orders");
+ box.textContent="جاري تحميل الطلبات...";
 
-  box.textContent = "جاري تحميل الطلبات...";
+ const {data:orders,error}=await db
+  .from("orders")
+  .select("*")
+  .order("created_at",{ascending:false});
 
-  const {data: orders, error} = await db
-    .from("orders")
-    .select("*")
-    .order("created_at", {ascending:false});
+ if(error){
+  box.textContent="خطأ تحميل الطلبات: "+error.message;
+  return;
+ }
 
-  if(error){
-    box.textContent = "خطأ تحميل الطلبات: " + error.message;
-    return;
-  }
+ if(!orders||!orders.length){
+  box.textContent="لا توجد طلبات حالياً";
+  return;
+ }
 
-  if(!orders || !orders.length){
-    box.textContent = "لا توجد طلبات حالياً";
-    return;
-  }
+ box.innerHTML="";
 
-  box.innerHTML = "";
+ for(const order of orders){
+  const card=document.createElement("div");
+  card.className="card";
 
-  for(const order of orders){
+  const title=document.createElement("h3");
+  title.textContent="طلب رقم: "+order.order_number;
 
-    let proof = "لا يوجد إثبات دفع";
+  const details=document.createElement("pre");
 
-    
-if(order.payment_proof_path){
-  const {data, error} = await db.storage
+  const itemLines=(Array.isArray(order.items)?order.items:[]).map((p,i)=>[
+   (i+1)+". "+(p.name||"منتج"),
+   "الكمية: "+(p.qty||1),
+   "السعر: "+Number(p.price||0).toFixed(2)+" JOD",
+   p.customer_email?"الإيميل: "+p.customer_email:""
+  ].filter(Boolean).join(" | ")).join("\n");
+
+  details.textContent=[
+   "الزبون: "+(order.customer_name||"غير مسجل"),
+   "الهاتف: "+(order.customer_phone||"غير مسجل"),
+   "ملاحظات: "+(order.customer_note||"لا يوجد"),
+   "",
+   "المنتجات:",
+   itemLines,
+   "",
+   "الإجمالي: "+Number(order.total||0).toFixed(2)+" "+(order.currency||"JOD"),
+   "طريقة الدفع: "+(order.payment_method||"غير محددة"),
+   "الحالة: "+order.status,
+   "تاريخ الطلب: "+(order.created_at?new Date(order.created_at).toLocaleString("ar-JO",{timeZone:"Asia/Amman"}):"")
+  ].join("\n");
+
+  const proofBox=document.createElement("div");
+  proofBox.style.margin="10px 0";
+  proofBox.textContent="لا يوجد إثبات دفع";
+
+  if(order.payment_proof_path){
+   const {data,error}=await db.storage
     .from("payment-proofs")
-    .createSignedUrl(order.payment_proof_path, 3600);
+    .createSignedUrl(order.payment_proof_path,3600);
 
-  if(!error && data?.signedUrl){
-    proof = `<a href="${data.signedUrl}" target="_blank" rel="noopener noreferrer">
-      📷 مشاهدة إثبات الدفع
-    </a>`;
+   if(!error&&data?.signedUrl){
+    const link=document.createElement("a");
+    link.href=data.signedUrl;
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    link.textContent="📷 مشاهدة إثبات الدفع";
+    link.style.color="#65dcff";
+    proofBox.textContent="";
+    proofBox.appendChild(link);
+   }
   }
+
+  const invoiceButton=document.createElement("button");
+  invoiceButton.textContent=order.invoice_number?
+   "📄 مشاركة الفاتورة مرة أخرى":
+   "✅ تم التسليم وإصدار الفاتورة";
+  invoiceButton.style.background="#6544a8";
+  invoiceButton.onclick=()=>issueInvoice(order.id);
+
+  const deleteButton=document.createElement("button");
+  deleteButton.textContent="🗑️ حذف هذا الطلب";
+  deleteButton.style.background="#8b0000";
+  deleteButton.onclick=()=>deleteOrder(order.id,order.order_number);
+
+  card.append(title,details,proofBox,invoiceButton,deleteButton);
+  box.appendChild(card);
+ }
 }
-   
 
-    const card = document.createElement("div");
-    card.className = "card";
+function invoiceEscape(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[c]));
+}
 
-    const title = document.createElement("h3");
-    title.textContent = "طلب رقم: " + order.order_number;
+async function issueInvoice(orderId){
+ const {data:sessionData}=await db.auth.getSession();
+ if(!sessionData.session||!owner(sessionData.session.user)){
+  message("غير مصرح لك بإصدار الفواتير");
+  return;
+ }
 
-    const details = document.createElement("pre");
-    details.textContent =
-      "المنتجات: " + JSON.stringify(order.items) +
-      "\nالإجمالي: " + order.total + " " + order.currency +
-      "\nطريقة الدفع: " + order.payment_method +
-      "\nالحالة: " + order.status;
+ message("جاري تجهيز الفاتورة...");
 
-    const proofBox = document.createElement("div");
-    proofBox.innerHTML = proof;
+ const {data:current,error:readError}=await db
+  .from("orders").select("*").eq("id",orderId).single();
 
-    const deleteButton = document.createElement("button");
-deleteButton.textContent = "🗑️ حذف هذا الطلب";
-deleteButton.style.background = "#8b0000";
+ if(readError||!current){
+  message("تعذر قراءة الطلب: "+(readError?.message||""));
+  return;
+ }
 
-deleteButton.onclick = () => deleteOrder(order.id, order.order_number);
+ const invoiceNumber=current.invoice_number||
+  "LU-INV-"+String(current.order_number).padStart(6,"0");
+ const now=new Date().toISOString();
 
-card.append(title, details, proofBox, deleteButton);
-box.appendChild(card);
+ const {data:order,error:updateError}=await db
+  .from("orders")
+  .update({
+   status:"delivered",
+   delivered_at:current.delivered_at||now,
+   invoice_number:invoiceNumber,
+   invoice_issued_at:current.invoice_issued_at||now
+  })
+  .eq("id",orderId)
+  .select("*")
+  .single();
+
+ if(updateError||!order){
+  message("فشل تحديث الطلب: "+(updateError?.message||""));
+  return;
+ }
+
+ try{
+  if(typeof html2pdf==="undefined"){
+   throw new Error("مكتبة إنشاء PDF لم يتم تحميلها. تحقق من الإنترنت وأعد المحاولة.");
   }
+
+  const items=Array.isArray(order.items)?order.items:[];
+  const rows=items.map((p,i)=>`
+   <tr>
+    <td>${i+1}</td>
+    <td>${invoiceEscape(p.name||"منتج")}
+     <div style="font-size:12px;color:#555">
+      ${p.purchase_method==="account"?"إضافة على حسابي":p.purchase_method==="subscription"?"اشتراك":"حساب جديد"}
+      ${p.customer_email?" — "+invoiceEscape(p.customer_email):""}
+     </div>
+    </td>
+    <td>${Number(p.qty||1)}</td>
+    <td>${Number(p.price||0).toFixed(2)} JOD</td>
+    <td>${(Number(p.price||0)*Number(p.qty||1)).toFixed(2)} JOD</td>
+   </tr>`).join("");
+
+  const invoice=document.createElement("div");
+  invoice.dir="rtl";
+  invoice.style.cssText="width:760px;padding:42px;background:#fff;color:#171522;font-family:Arial,sans-serif;box-sizing:border-box;";
+
+  invoice.innerHTML=`
+   <div style="border-bottom:5px solid #7452bd;padding-bottom:22px;margin-bottom:25px">
+    <div style="font-size:32px;font-weight:900;color:#39245f;letter-spacing:1px">LEVEL UP STORE</div>
+    <div style="font-size:18px;color:#1599b7;margin-top:5px">ليفل أب ستور | فاتورة مبيعات</div>
+   </div>
+   <div style="display:flex;justify-content:space-between;gap:20px;margin-bottom:25px">
+    <div>
+     <div style="font-size:23px;font-weight:bold;color:#39245f">فاتورة رقم ${invoiceEscape(invoiceNumber)}</div>
+     <div style="margin-top:10px">رقم الطلب: ${invoiceEscape(order.order_number)}</div>
+     <div>تاريخ الطلب: ${new Date(order.created_at).toLocaleString("ar-JO",{timeZone:"Asia/Amman"})}</div>
+     <div>تاريخ التسليم: ${new Date(order.delivered_at).toLocaleString("ar-JO",{timeZone:"Asia/Amman"})}</div>
+    </div>
+    <div style="background:#f1ecfa;border:1px solid #d8c9f2;border-radius:12px;padding:16px;min-width:190px">
+     <div style="font-weight:bold;color:#39245f;margin-bottom:8px">بيانات العميل</div>
+     <div>${invoiceEscape(order.customer_name||"—")}</div>
+     <div>${invoiceEscape(order.customer_phone||"—")}</div>
+    </div>
+   </div>
+   <table style="width:100%;border-collapse:collapse;font-size:14px">
+    <thead><tr style="background:#29213b;color:white">
+     <th style="padding:12px">#</th><th style="padding:12px;text-align:right">المنتج</th>
+     <th style="padding:12px">الكمية</th><th style="padding:12px">السعر</th><th style="padding:12px">الإجمالي</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+   </table>
+   <div style="margin-top:25px;margin-right:auto;width:300px;background:#f3f0f8;padding:18px;border-radius:12px">
+    <div style="font-size:18px;font-weight:bold;color:#39245f">الإجمالي النهائي</div>
+    <div style="font-size:27px;font-weight:900;margin-top:8px">${Number(order.total).toFixed(2)} JOD</div>
+   </div>
+   <div style="margin-top:22px;padding:15px;border:2px solid #15976b;border-radius:10px;color:#08764e;font-size:19px;font-weight:bold;text-align:center">
+    حالة الدفع: مدفوع بالكامل ✓
+   </div>
+   <div style="margin-top:35px;border-top:1px solid #ddd;padding-top:18px;text-align:center;color:#555">
+    LEVEL UP STORE — YOUR NEXT LEVEL STARTS HERE
+   </div>`;
+
+  document.body.appendChild(invoice);
+
+  const pdfBlob=await html2pdf().set({
+   margin:8,
+   filename:invoiceNumber+".pdf",
+   image:{type:"jpeg",quality:0.98},
+   html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},
+   jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
+  }).from(invoice).outputPdf("blob");
+
+  invoice.remove();
+
+  const file=new File([pdfBlob],invoiceNumber+".pdf",{type:"application/pdf"});
+  const shareText="فاتورة LEVEL UP STORE رقم "+invoiceNumber+
+   " — مدفوع بالكامل. شكراً لثقتك بنا.";
+
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+   await navigator.share({files:[file],title:"فاتورة LEVEL UP STORE",text:shareText});
+   message("تم تجهيز الفاتورة وفتح قائمة المشاركة");
+  }else{
+   const url=URL.createObjectURL(pdfBlob);
+   const a=document.createElement("a");
+   a.href=url;
+   a.download=invoiceNumber+".pdf";
+   document.body.appendChild(a);
+   a.click();
+   a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+   const phone=(order.customer_phone||"").replace(/[^0-9]/g,"");
+   const jordanPhone=phone.startsWith("0")?"962"+phone.slice(1):phone;
+   if(jordanPhone){
+    window.open("https://wa.me/"+jordanPhone+"?text="+encodeURIComponent(shareText),"_blank");
+   }
+   message("تم تنزيل الفاتورة. أرفق ملف PDF في محادثة الزبون.");
+  }
+
+  await loadOrders();
+
+ }catch(e){
+  console.error("Invoice error:",e);
+  message("تم تحديث حالة الطلب، لكن تعذر تجهيز PDF: "+e.message);
+  await loadOrders();
+ }
 }
- 
+
+
 async function deleteOrder(id, number){
   if(!confirm("متأكد من حذف الطلب رقم " + number + "؟")) return;
 
