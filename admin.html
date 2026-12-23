@@ -700,7 +700,7 @@ async function issueInvoice(orderId){
 
   const invoice=document.createElement("div");
   invoice.dir="rtl";
-  invoice.style.cssText="width:760px;padding:42px;background:#fff;color:#171522;font-family:Arial,sans-serif;box-sizing:border-box;";
+  invoice.style.cssText="width:760px;padding:18px;background:#fff;color:#171522;font-family:Arial,sans-serif;box-sizing:border-box;";
 
   const orderDate=new Date(order.created_at).toLocaleString("ar-JO",{timeZone:"Asia/Amman"});
   const deliveryDate=new Date(order.delivered_at).toLocaleString("ar-JO",{timeZone:"Asia/Amman"});
@@ -711,7 +711,7 @@ async function issueInvoice(orderId){
   invoice.innerHTML=`
    <div style="direction:rtl;background:#fff;color:#202033;font-family:Arial,sans-serif;">
 
-    <div style="background:linear-gradient(120deg,#171329,#302052,#17445a);padding:34px 36px 28px;color:#fff;border-radius:0 0 18px 18px">
+    <div style="background:linear-gradient(120deg,#171329,#302052,#17445a);padding:20px 26px 17px;color:#fff;border-radius:0 0 18px 18px">
      <div style="display:flex;justify-content:space-between;align-items:center">
       <div>
        <div style="font-size:31px;font-weight:900;letter-spacing:1px">LEVEL UP</div>
@@ -722,27 +722,27 @@ async function issueInvoice(orderId){
        <div style="font-size:17px;font-weight:bold;margin-top:5px">SALES INVOICE</div>
       </div>
      </div>
-     <div style="height:3px;background:linear-gradient(90deg,#65e4ff,#a78bfa,#fff);margin-top:25px"></div>
-     <div style="font-size:22px;font-weight:bold;margin-top:22px">فاتورة مبيعات</div>
+     <div style="height:3px;background:linear-gradient(90deg,#65e4ff,#a78bfa,#fff);margin-top:14px"></div>
+     <div style="font-size:22px;font-weight:bold;margin-top:13px">فاتورة مبيعات</div>
      <div style="font-size:13px;color:#d8d5e9;margin-top:5px">شكراً لاختيارك LEVEL UP STORE</div>
     </div>
 
-    <div style="padding:28px 34px 34px">
+    <div style="padding:16px 24px 20px">
 
-     <div style="display:flex;justify-content:space-between;gap:15px;margin-bottom:25px">
-      <div style="flex:1;background:#f5f2fb;border:1px solid #e4dcf4;border-radius:13px;padding:16px">
+     <div style="display:flex;justify-content:space-between;gap:15px;margin-bottom:14px">
+      <div style="flex:1;background:#f5f2fb;border:1px solid #e4dcf4;border-radius:11px;padding:10px">
        <div style="font-size:12px;color:#77708d">رقم الفاتورة</div>
        <div style="font-size:19px;font-weight:900;color:#493477;margin-top:7px">${invoiceEscape(invoiceNumber)}</div>
        <div style="font-size:13px;margin-top:12px;color:#555">رقم الطلب: ${invoiceEscape(order.order_number)}</div>
       </div>
-      <div style="flex:1;background:#effaff;border:1px solid #d3eff8;border-radius:13px;padding:16px">
+      <div style="flex:1;background:#effaff;border:1px solid #d3eff8;border-radius:11px;padding:10px">
        <div style="font-size:13px;font-weight:bold;color:#147c99">بيانات العميل</div>
        <div style="font-size:17px;font-weight:bold;margin-top:9px">${invoiceEscape(order.customer_name||"—")}</div>
        <div style="font-size:14px;margin-top:6px;color:#52616b">${invoiceEscape(order.customer_phone||"—")}</div>
       </div>
      </div>
 
-     <div style="background:#fafafd;border:1px solid #e9e7ef;border-radius:12px;padding:16px;margin-bottom:24px">
+     <div style="background:#fafafd;border:1px solid #e9e7ef;border-radius:10px;padding:10px;margin-bottom:14px">
       <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:9px">
        <span style="color:#777">تاريخ الطلب</span><strong>${orderDate}</strong>
       </div>
@@ -757,27 +757,27 @@ async function issueInvoice(orderId){
      <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:center">
       <thead>
        <tr style="background:#29213f;color:#fff">
-        <th style="padding:13px 7px">#</th>
-        <th style="padding:13px 7px;text-align:right">المنتج</th>
-        <th style="padding:13px 7px">الكمية</th>
-        <th style="padding:13px 7px">السعر</th>
-        <th style="padding:13px 7px">الإجمالي</th>
+        <th style="padding:8px 6px">#</th>
+        <th style="padding:8px 6px;text-align:right">المنتج</th>
+        <th style="padding:8px 6px">الكمية</th>
+        <th style="padding:8px 6px">السعر</th>
+        <th style="padding:8px 6px">الإجمالي</th>
        </tr>
       </thead>
       <tbody>${rows}</tbody>
      </table>
 
-     <div style="margin-top:25px;margin-right:auto;width:290px;background:#f3f0f9;border:1px solid #e1d8f0;border-radius:14px;padding:19px">
+     <div style="margin-top:14px;margin-right:auto;width:290px;background:#f3f0f9;border:1px solid #e1d8f0;border-radius:11px;padding:12px">
       <div style="font-size:13px;color:#686078">الإجمالي النهائي</div>
       <div style="font-size:29px;font-weight:900;color:#493477;margin-top:8px">${Number(order.total||0).toFixed(2)} <span style="font-size:16px">JOD</span></div>
      </div>
 
-     <div style="margin-top:22px;border:2px solid #168b79;background:#effbf7;border-radius:13px;padding:17px;text-align:center">
+     <div style="margin-top:14px;border:2px solid #168b79;background:#effbf7;border-radius:11px;padding:10px;text-align:center">
       <div style="font-size:12px;color:#397a6e">حالة الدفع</div>
       <div style="font-size:21px;font-weight:900;color:#08775e;margin-top:7px">✓ مدفوع بالكامل</div>
      </div>
 
-     <div style="margin-top:28px;text-align:center;border-top:1px solid #e5e2ed;padding-top:19px">
+     <div style="margin-top:16px;text-align:center;border-top:1px solid #e5e2ed;padding-top:10px">
       <div style="font-size:16px;font-weight:900;color:#39265d">LEVEL UP STORE</div>
       <div style="font-size:12px;color:#1599b7;margin-top:6px">YOUR NEXT LEVEL STARTS HERE</div>
       <div style="font-size:11px;color:#999;margin-top:12px">هذه الفاتورة صادرة إلكترونياً من LEVEL UP STORE</div>
