@@ -787,6 +787,18 @@ async function issueInvoice(orderId){
    </div>`;
   document.body.appendChild(invoice);
 
+  const invoiceCheck={
+   items:items.length,
+   rows:rows.length,
+   height:invoice.scrollHeight,
+   width:invoice.scrollWidth,
+   text:invoice.innerText.slice(0,2500)
+  };
+  console.log("INVOICE CHECK:",invoiceCheck);
+  message("فحص الفاتورة: المنتجات "+invoiceCheck.items+
+   " | ارتفاع "+invoiceCheck.height+
+   " | عرض "+invoiceCheck.width);
+
   const pdfBlob=await html2pdf().set({
    margin:8,
    filename:"فاتورة LEVEL UP STORE.pdf",
