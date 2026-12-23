@@ -139,7 +139,7 @@ async function checkout(){
   button.textContent="جاري التحقق وحفظ الطلب...";
  }
 
- const waWindow=window.open("about:blank","_blank");
+
 
  try{
   const ids=[...new Set(cart.map(p=>p.id))];
@@ -159,7 +159,6 @@ async function checkout(){
   });
 
   if(unavailable.length){
-   if(waWindow) waWindow.close();
    alert("بعض المنتجات لم تعد متاحة:\n"+unavailable.map(p=>"• "+p.name).join("\n"));
    return;
   }
@@ -258,17 +257,10 @@ async function checkout(){
 
   const waUrl="https://wa.me/962790984231?text="+encodeURIComponent(msg);
 
-  if(waWindow){
-   waWindow.location.href=waUrl;
-  }else{
-   window.location.href=waUrl;
-  }
-
-  alert("تم حفظ طلبك بنجاح. رقم الطلب: "+orderNumber);
+  window.location.assign(waUrl);
 
  }catch(e){
   console.error("Checkout error:",e);
-  if(waWindow) waWindow.close();
   alert("تعذر حفظ الطلب في قاعدة البيانات. لم يتم إرسال الطلب عبر واتساب.\n"+(e.message||"حاول مرة أخرى."));
  }finally{
   if(button){
