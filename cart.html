@@ -176,7 +176,7 @@ async function checkout(){
    image_url:p.image_url||""
   }));
 
-  const {data:order,error:orderError}=await db
+  const {error:orderError}=await db
    .from("orders")
    .insert({
     items:orderItems,
@@ -186,14 +186,11 @@ async function checkout(){
     customer_name:customerName,
     customer_phone:customerPhone,
     customer_note:customerNote||null
-   })
-   .select("id,order_number,created_at")
-   .single();
+   });
 
   if(orderError) throw orderError;
 
-  const orderNumber=order.order_number;
-  const dateText=new Date(order.created_at).toLocaleString("en-GB",{
+  const dateText=new Date().toLocaleString("en-GB",{
    timeZone:"Asia/Amman",
    day:"2-digit",
    month:"short",
@@ -209,7 +206,7 @@ async function checkout(){
    "━━━━━━━━━━━━━━━━━━━━",
    "",
    "🎮 طلب شراء جديد",
-   "رقم الطلب: "+orderNumber,
+   "تم تسجيل طلبك بنجاح، وسيتم تأكيد رقمه من المتجر.",
    "التاريخ: "+dateText,
    "━━━━━━━━━━━━━━━━━━━━",
    "",
