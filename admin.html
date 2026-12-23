@@ -789,7 +789,7 @@ async function issueInvoice(orderId){
 
   const pdfBlob=await html2pdf().set({
    margin:8,
-   filename:invoiceNumber+".pdf",
+   filename:"فاتورة LEVEL UP STORE.pdf",
    image:{type:"jpeg",quality:0.98},
    html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},
    jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
@@ -797,7 +797,7 @@ async function issueInvoice(orderId){
 
   invoice.remove();
 
-  const file=new File([pdfBlob],invoiceNumber+".pdf",{type:"application/pdf"});
+  const file=new File([pdfBlob],"فاتورة LEVEL UP STORE.pdf",{type:"application/pdf"});
   const shareText="فاتورة LEVEL UP STORE رقم "+invoiceNumber+
    " — مدفوع بالكامل. شكراً لثقتك بنا.";
 
@@ -808,7 +808,7 @@ async function issueInvoice(orderId){
    const url=URL.createObjectURL(pdfBlob);
    const a=document.createElement("a");
    a.href=url;
-   a.download=invoiceNumber+".pdf";
+   a.download="فاتورة LEVEL UP STORE.pdf";
    document.body.appendChild(a);
    a.click();
    a.remove();
