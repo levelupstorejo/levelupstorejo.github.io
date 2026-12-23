@@ -700,7 +700,7 @@ async function issueInvoice(orderId){
 
   const invoice=document.createElement("div");
   invoice.dir="ltr";
-  invoice.style.cssText="width:794px;min-width:794px;max-width:794px;min-height:1123px;padding:18px;background:#fff;color:#171522;font-family:Arial,sans-serif;box-sizing:border-box;position:relative;margin:0;overflow:visible;";
+  invoice.style.cssText="width:720px;min-width:720px;max-width:720px;min-height:0;padding:18px;background:#fff;color:#171522;font-family:Arial,sans-serif;box-sizing:border-box;position:relative;margin:0;overflow:visible;";
 
   const orderDate=new Date(order.created_at).toLocaleString("ar-JO",{timeZone:"Asia/Amman"});
   const deliveryDate=new Date(order.delivered_at).toLocaleString("ar-JO",{timeZone:"Asia/Amman"});
@@ -797,8 +797,8 @@ async function issueInvoice(orderId){
    image:{type:"jpeg",quality:0.98},
    html2canvas:{
     scale:2,
-    width:794,
-    windowWidth:794,
+    width:720,
+    windowWidth:720,
     scrollX:0,
     scrollY:0,
     useCORS:true,
