@@ -700,7 +700,7 @@ async function issueInvoice(orderId){
 
   const invoice=document.createElement("div");
   invoice.dir="rtl";
-  invoice.style.cssText="width:760px;padding:18px;background:#fff;color:#171522;font-family:Arial,sans-serif;box-sizing:border-box;";
+  invoice.style.cssText="width:794px;min-width:794px;max-width:794px;padding:18px;background:#fff;color:#171522;font-family:Arial,sans-serif;box-sizing:border-box;position:fixed;left:0;top:0;overflow:visible;z-index:2147483647;";
 
   const orderDate=new Date(order.created_at).toLocaleString("ar-JO",{timeZone:"Asia/Amman"});
   const deliveryDate=new Date(order.delivered_at).toLocaleString("ar-JO",{timeZone:"Asia/Amman"});
@@ -787,23 +787,24 @@ async function issueInvoice(orderId){
    </div>`;
   document.body.appendChild(invoice);
 
-  const invoiceCheck={
-   items:items.length,
-   rows:rows.length,
-   height:invoice.scrollHeight,
-   width:invoice.scrollWidth,
-   text:invoice.innerText.slice(0,2500)
-  };
-  console.log("INVOICE CHECK:",invoiceCheck);
-  message("فحص الفاتورة: المنتجات "+invoiceCheck.items+
-   " | ارتفاع "+invoiceCheck.height+
-   " | عرض "+invoiceCheck.width);
+
+
+  await document.fonts.ready;
 
   const pdfBlob=await html2pdf().set({
-   margin:8,
+   margin:[6,6,6,6],
    filename:"فاتورة LEVEL UP STORE.pdf",
    image:{type:"jpeg",quality:0.98},
-   html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},
+   html2canvas:{
+    scale:2,
+    width:794,
+    windowWidth:794,
+    scrollX:0,
+    scrollY:0,
+    useCORS:true,
+    backgroundColor:"#ffffff"
+   },
+   pagebreak:{mode:["css","legacy"],avoid:["tr","thead",".invoice-no-break"]},
    jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
   }).from(invoice).outputPdf("blob");
 
