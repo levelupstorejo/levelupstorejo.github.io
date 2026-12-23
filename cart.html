@@ -123,16 +123,54 @@ async function checkout(){
    return;
   }
 
-  let msg="🎮 *LEVEL UP STORE*\\n🛒 *طلب شراء جديد*\\n\\n";
-  cart.forEach((p,i)=>{
-   msg+=(i+1)+". *"+p.name+"*\\nالكمية: "+p.qty+
-   "\\nطريقة الشراء: "+(p.purchaseMethod==="account"?"إضافة على حسابي":p.purchaseMethod==="subscription"?"اشتراك":"حساب جديد")+
-   "\\n"+(p.customerEmail?"إيميل Xbox: "+p.customerEmail+"\\n":"")+
-   "السعر: "+money(p.price)+" JOD\\n\\n";
+  const now = new Date();
+  const orderId = "LU-" +
+    now.getFullYear() +
+    String(now.getMonth()+1).padStart(2,"0") +
+    String(now.getDate()).padStart(2,"0") + "-" +
+    String(now.getHours()).padStart(2,"0") +
+    String(now.getMinutes()).padStart(2,"0") +
+    String(now.getSeconds()).padStart(2,"0");
+
+  const dateText = now.toLocaleString("en-GB",{
+    timeZone:"Asia/Amman",
+    day:"2-digit",month:"short",year:"numeric",
+    hour:"2-digit",minute:"2-digit",hour12:true
   });
 
-  msg+="المجموع: "+money(cart.reduce((sum,p)=>sum+Number(p.price)*Number(p.qty),0))+
-   " JOD\\nيرجى تأكيد توفر المنتجات وطريقة التفعيل.";
+  const total = cart.reduce(
+    (sum,p)=>sum+Number(p.price)*Number(p.qty),0
+  );
+
+  let msg = "✦ *LEVEL UP STORE*\n" +
+    "_G A M I N G   S T O R E_\n" +
+    "━━━━━━━━━━━━━━━━━━━━\n\n" +
+    "🎮 *طلب شراء جديد*\n" +
+    "_PREMIUM ORDER REQUEST_\n\n" +
+    "◈ *ORDER DETAILS*\n" +
+    "رقم الطلب: *"+orderId+"*\n" +
+    "التاريخ: "+dateText+"\n" +
+    "━━━━━━━━━━━━━━━━━━━━\n\n" +
+    "✧ *تفاصيل المنتجات*\n\n";
+
+  cart.forEach((p,i)=>{
+    msg += "*" +(i+1)+". "+p.name+"*\n" +
+      "الكمية: "+p.qty+"\n" +
+      "طريقة الشراء: "+
+      (p.purchaseMethod==="account"?"إضافة على حسابي":
+       p.purchaseMethod==="subscription"?"اشتراك":"حساب جديد")+"\n" +
+      (p.customerEmail?"إيميل Xbox: "+p.customerEmail+"\n":"") +
+      "السعر: "+money(p.price)+" JOD\n" +
+      "الإجمالي: "+money(Number(p.price)*Number(p.qty))+" JOD\n\n";
+  });
+
+  msg += "━━━━━━━━━━━━━━━━━━━━\n" +
+    "✦ *TOTAL AMOUNT*\n" +
+    "💎 *"+money(total)+" JOD*\n" +
+    "━━━━━━━━━━━━━━━━━━━━\n\n" +
+    "يرجى مراجعة الطلب وتأكيد توفر المنتجات وتفاصيل إتمام عملية الشراء.\n\n" +
+    "_YOUR NEXT LEVEL STARTS HERE._ 🚀\n" +
+    "*LEVEL UP STORE*";
 
   window.open("https://wa.me/962790984231?text="+encodeURIComponent(msg),"_blank");
 
