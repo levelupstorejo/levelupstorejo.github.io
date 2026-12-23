@@ -700,7 +700,7 @@ async function issueInvoice(orderId){
 
   const invoice=document.createElement("div");
   invoice.dir="rtl";
-  invoice.style.cssText="width:794px;min-width:794px;max-width:794px;padding:18px;background:#fff;color:#171522;font-family:Arial,sans-serif;box-sizing:border-box;position:relative;margin:0 auto;overflow:visible;";
+  invoice.style.cssText="width:794px;min-width:794px;max-width:794px;min-height:1123px;padding:18px;background:#fff;color:#171522;font-family:Arial,sans-serif;box-sizing:border-box;position:relative;margin:0 auto;overflow:visible;";
 
   const orderDate=new Date(order.created_at).toLocaleString("ar-JO",{timeZone:"Asia/Amman"});
   const deliveryDate=new Date(order.delivered_at).toLocaleString("ar-JO",{timeZone:"Asia/Amman"});
@@ -709,7 +709,7 @@ async function issueInvoice(orderId){
    `<div style="margin-top:12px;color:#596174;font-size:13px">ملاحظات: ${invoiceEscape(order.customer_note)}</div>`:"";
 
   invoice.innerHTML=`
-   <div style="direction:rtl;background:#fff;color:#202033;font-family:Arial,sans-serif;">
+   <div style="direction:rtl;background:#fff;color:#202033;font-family:Arial,sans-serif;min-height:1087px;display:flex;flex-direction:column;">
 
     <div style="background:linear-gradient(120deg,#171329,#302052,#17445a);padding:20px 26px 17px;color:#fff;border-radius:0 0 18px 18px">
      <div style="display:flex;justify-content:space-between;align-items:center">
@@ -727,7 +727,7 @@ async function issueInvoice(orderId){
      <div style="font-size:13px;color:#d8d5e9;margin-top:5px">شكراً لاختيارك LEVEL UP STORE</div>
     </div>
 
-    <div style="padding:16px 24px 20px">
+    <div style="padding:16px 24px 20px;flex:1;display:flex;flex-direction:column;">
 
      <div style="display:flex;justify-content:space-between;gap:15px;margin-bottom:14px">
       <div style="flex:1;background:#f5f2fb;border:1px solid #e4dcf4;border-radius:11px;padding:10px">
@@ -777,7 +777,7 @@ async function issueInvoice(orderId){
       <div style="font-size:21px;font-weight:900;color:#08775e;margin-top:7px">✓ مدفوع بالكامل</div>
      </div>
 
-     <div style="margin-top:16px;text-align:center;border-top:1px solid #e5e2ed;padding-top:10px">
+     <div style="margin-top:auto;padding-top:18px;text-align:center;border-top:1px solid #e5e2ed;">
       <div style="font-size:16px;font-weight:900;color:#39265d">LEVEL UP STORE</div>
       <div style="font-size:12px;color:#1599b7;margin-top:6px">YOUR NEXT LEVEL STARTS HERE</div>
       <div style="font-size:11px;color:#999;margin-top:12px">هذه الفاتورة صادرة إلكترونياً من LEVEL UP STORE</div>
