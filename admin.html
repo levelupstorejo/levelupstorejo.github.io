@@ -680,8 +680,9 @@ async function issueInvoice(orderId){
  }
 
  try{
-  if(typeof html2pdf==="undefined"){
-   throw new Error("مكتبة إنشاء PDF لم يتم تحميلها. تحقق من الإنترنت وأعد المحاولة.");
+  if(typeof html2canvas!=="function"||!window.jspdf||!window.jspdf.jsPDF){
+   message("مكتبات إنشاء الفاتورة لم يتم تحميلها. تحقق من الإنترنت.");
+   return;
   }
 
   const items=Array.isArray(order.items)?order.items:[];
