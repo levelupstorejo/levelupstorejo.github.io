@@ -5,7 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LEVEL UP | لوحة التحكم</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
@@ -709,7 +710,7 @@ async function issueInvoice(orderId){
    `<div style="margin-top:12px;color:#596174;font-size:13px">ملاحظات: ${invoiceEscape(order.customer_note)}</div>`:"";
 
   invoice.innerHTML=`
-   <div style="direction:rtl;background:#fff;color:#202033;font-family:Arial,sans-serif;min-height:1087px;display:flex;flex-direction:column;">
+   <div style="direction:rtl;background:#fff;color:#202033;font-family:Arial,sans-serif;min-height:964px;display:flex;flex-direction:column;">
 
     <div style="background:linear-gradient(120deg,#171329,#302052,#17445a);padding:20px 26px 17px;color:#fff;border-radius:0 0 18px 18px">
      <div style="display:flex;justify-content:space-between;align-items:center">
@@ -785,30 +786,69 @@ async function issueInvoice(orderId){
 
     </div>
    </div>`;
+  invoice.style.cssText+=";position:fixed;left:0;right:auto;top:0;margin:0;z-index:2147483647;display:block;visibility:visible;transform:none;";
   document.body.appendChild(invoice);
 
+  let pdfBlob;
+  try{
+   await document.fonts.ready;
 
+   if(typeof html2canvas!=="function")
+    throw new Error("مكتبة التقاط الفاتورة لم يتم تحميلها.");
 
-  await document.fonts.ready;
+   if(!window.jspdf||!window.jspdf.jsPDF)
+    throw new Error("مكتبة PDF لم يتم تحميلها.");
 
-  const pdfBlob=await html2pdf().set({
-   margin:[6,6,6,6],
-   filename:"فاتورة LEVEL UP STORE.pdf",
-   image:{type:"jpeg",quality:0.98},
-   html2canvas:{
+   const canvas=await html2canvas(invoice,{
     scale:2,
     width:720,
     windowWidth:720,
+    x:0,
+    y:0,
     scrollX:0,
     scrollY:0,
+    backgroundColor:"#ffffff",
     useCORS:true,
-    backgroundColor:"#ffffff"
-   },
-   pagebreak:{mode:["css","legacy"],avoid:["tr","thead",".invoice-no-break"]},
-   jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
-  }).from(invoice).outputPdf("blob");
+    logging:false
+   });
 
-  invoice.remove();
+   if(!canvas.width||!canvas.height)
+    throw new Error("تعذر التقاط محتوى الفاتورة.");
+
+   const {jsPDF}=window.jspdf;
+   const pdf=new jsPDF({
+    orientation:"portrait",
+    unit:"mm",
+    format:"a4",
+    compress:true
+   });
+
+   const pageWidth=210;
+   const pageHeight=297;
+   const margin=8;
+   const usableWidth=pageWidth-margin*2;
+   const usableHeight=pageHeight-margin*2;
+
+   const scale=Math.min(
+    usableWidth/canvas.width,
+    usableHeight/canvas.height
+   );
+
+   const imageWidth=canvas.width*scale;
+   const imageHeight=canvas.height*scale;
+   const x=(pageWidth-imageWidth)/2;
+   const y=(pageHeight-imageHeight)/2;
+
+   pdf.addImage(
+    canvas.toDataURL("image/jpeg",0.96),
+    "JPEG",x,y,imageWidth,imageHeight,undefined,"FAST"
+   );
+
+   pdfBlob=pdf.output("blob");
+
+  }finally{
+   invoice.remove();
+  }
 
   const file=new File([pdfBlob],"فاتورة LEVEL UP STORE.pdf",{type:"application/pdf"});
   const shareText="فاتورة LEVEL UP STORE رقم "+invoiceNumber+
