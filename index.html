@@ -404,15 +404,17 @@ footer{
     <button type="button" data-drawer-psplus-tier="deluxe">PS Plus Deluxe</button>
   </div>
 
-  <button type="button" class="drawer-item" data-store-category="games">
+  <button type="button" class="drawer-item" id="drawerXboxToggle"
+          aria-expanded="false" aria-controls="drawerXboxTiers">
     <span class="drawer-icon drawer-brand"><img class="drawer-brand-logo" src="assets/brand/xbox-icon-green.svg" alt="Xbox"></span>
     <span>إكس بوكس</span>
+    <span class="drawer-psplus-arrow">⌄</span>
   </button>
 
-  <button type="button" class="drawer-item" data-store-category="pass">
-    <span class="drawer-icon drawer-brand"><img class="drawer-brand-logo" src="assets/brand/game-pass.svg" alt="Xbox Game Pass"></span>
-    <span>Game Pass Ultimate</span>
-  </button>
+  <div class="drawer-psplus-tiers" id="drawerXboxTiers" hidden>
+    <button type="button" data-drawer-xbox-category="games">ألعاب Xbox</button>
+    <button type="button" data-drawer-xbox-category="pass">Game Pass Ultimate</button>
+  </div>
 
   <button type="button" class="drawer-item" data-store-category="shared">
     <span class="drawer-icon blue"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm10 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
@@ -1764,6 +1766,33 @@ document.addEventListener("visibilitychange",()=>{
   products.style.display = "block";
   products.scrollIntoView({behavior:"smooth", block:"start"});
   setTimeout(() => document.getElementById("search").focus(), 350);
+ });
+
+ const xboxToggle = document.getElementById("drawerXboxToggle");
+ const xboxTiers = document.getElementById("drawerXboxTiers");
+
+ xboxToggle.addEventListener("click", () => {
+  const expanded = xboxToggle.getAttribute("aria-expanded") === "true";
+  xboxToggle.setAttribute("aria-expanded", String(!expanded));
+  xboxTiers.hidden = expanded;
+  xboxToggle.classList.toggle("expanded", !expanded);
+ });
+
+ xboxTiers.querySelectorAll("[data-drawer-xbox-category]").forEach(button => {
+  button.addEventListener("click", () => {
+   const category = button.dataset.drawerXboxCategory;
+   selectedPSPlusTier = null;
+   document.getElementById("categoryFilter").value = category;
+   document.getElementById("search").value = "";
+   updateCatalogHeader(category);
+   close();
+   document.getElementById("products").style.display = "block";
+   renderProducts();
+   playLevelUpTransition();
+   document.getElementById("products").scrollIntoView({
+    behavior:"smooth", block:"start"
+   });
+  });
  });
 
  const psToggle = document.getElementById("drawerPSPlusToggle");
