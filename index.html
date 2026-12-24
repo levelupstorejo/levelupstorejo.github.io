@@ -1090,12 +1090,30 @@ function renderLatestOffers(){
 
 let selectedPSPlusTier = null;
 
+function playLevelUpTransition(){
+ const section = document.getElementById("products");
+ const grid = document.getElementById("productGrid");
+
+ section.classList.remove("lu-portal-enter");
+ grid.classList.remove("lu-portal-grid");
+
+ void section.offsetWidth;
+
+ section.classList.add("lu-portal-enter");
+ grid.classList.add("lu-portal-grid");
+
+ Array.from(grid.querySelectorAll(":scope > .product")).forEach((card,index)=>{
+  card.style.setProperty("--lu-index", Math.min(index,10));
+ });
+}
+
 function choosePSPlusTier(tier){
  selectedPSPlusTier = tier;
  document.querySelectorAll("#psplusTierPicker button").forEach(button=>{
   button.classList.toggle("active",button.dataset.psplusTier === tier);
  });
  renderProducts();
+ playLevelUpTransition();
 }
 
 document.getElementById("psplusTierPicker").addEventListener("click",event=>{
@@ -1641,6 +1659,7 @@ document.querySelectorAll(".category-card").forEach(button=>{
 
   button.classList.add("active");
   renderProducts();
+  playLevelUpTransition();
   document.getElementById("products").scrollIntoView({behavior:"smooth"});
  });
 });
@@ -1671,6 +1690,7 @@ document.querySelectorAll("[data-store-category]").forEach(button=>{
   });
 
   renderProducts();
+  playLevelUpTransition();
   productsSection.scrollIntoView({
    behavior:"smooth",
    block:"start"
