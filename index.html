@@ -541,6 +541,27 @@ footer{
   </select>
  </div>
 
+ <div id="psplusTierPicker" hidden dir="rtl">
+  <button type="button" data-psplus-tier="essential">PS Plus Essential</button>
+  <button type="button" data-psplus-tier="extra">PS Plus Extra</button>
+  <button type="button" data-psplus-tier="deluxe">PS Plus Deluxe</button>
+ </div>
+ <style>
+ #psplusTierPicker:not([hidden]){
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;margin:20px 0;
+ }
+ #psplusTierPicker button{
+  min-height:90px;padding:12px 5px;border-radius:14px;
+  border:1px solid #7655b8;background:#211a35;
+  color:white;font-weight:800;font-size:13px;
+ }
+ #psplusTierPicker button.active{
+  border-color:#28d7ff;background:#34305c;
+  box-shadow:0 0 14px #28d7ff55;
+ }
+ </style>
  <div class="products" id="productGrid">
   <div class="loading">جاري تحميل المنتجات...</div>
  </div>
@@ -1067,11 +1088,41 @@ function renderLatestOffers(){
  }
 }
 
+let selectedPSPlusTier = null;
+
+function choosePSPlusTier(tier){
+ selectedPSPlusTier = tier;
+ document.querySelectorAll("#psplusTierPicker button").forEach(button=>{
+  button.classList.toggle("active",button.dataset.psplusTier === tier);
+ });
+ renderProducts();
+}
+
+document.getElementById("psplusTierPicker").addEventListener("click",event=>{
+ const button = event.target.closest("[data-psplus-tier]");
+ if(button) choosePSPlusTier(button.dataset.psplusTier);
+});
+
 function renderProducts(){
  const grid = document.getElementById("productGrid");
  const search = document.getElementById("search").value.trim().toLowerCase();
  const category = document.getElementById("categoryFilter").value;
  const sort = document.getElementById("sort").value;
+ const picker = document.getElementById("psplusTierPicker");
+
+ if(category === "psplus"){
+  picker.hidden = false;
+  grid.style.display = selectedPSPlusTier ? "" : "none";
+  if(!selectedPSPlusTier){
+   document.getElementById("catalogCount").textContent =
+    "اختر نوع اشتراك PlayStation Plus";
+   return;
+  }
+ }else{
+  picker.hidden = true;
+  grid.style.display = "";
+  selectedPSPlusTier = null;
+ }
 
  let products = allProducts.filter(p=>{
   const text = (
@@ -1081,6 +1132,8 @@ function renderProducts(){
   ).toLowerCase();
 
   return text.includes(search) &&
+   (category !== "psplus" ||
+    String(p.psplus_tier || "").toLowerCase() === selectedPSPlusTier) &&
    (category === "all" ||
     (category === "subscriptions"
      ? ["pass","psplus","entertainment"].includes(getCategory(p))
@@ -1567,7 +1620,10 @@ document.getElementById("showAllSubscriptions")?.addEventListener("click",()=>{
 
 /* البحث والتصفية */
 document.getElementById("search").addEventListener("input",renderProducts);
-document.getElementById("categoryFilter").addEventListener("change",renderProducts);
+document.getElementById("categoryFilter").addEventListener("change",()=>{
+ selectedPSPlusTier = null;
+ renderProducts();
+});
 document.getElementById("sort").addEventListener("change",renderProducts);
 
 
@@ -1576,6 +1632,7 @@ document.querySelectorAll(".category-card").forEach(button=>{
 
   document.getElementById("products").style.display = "block";
   const category = button.dataset.category;
+  selectedPSPlusTier = null;
   document.getElementById("categoryFilter").value = category;
 
   document.querySelectorAll(".category-card").forEach(x=>{
@@ -1594,6 +1651,7 @@ document.querySelectorAll("[data-store-category]").forEach(button=>{
  button.addEventListener("click",()=>{
 
   const category = button.dataset.storeCategory;
+  selectedPSPlusTier = null;
   const productsSection = document.getElementById("products");
   const filter = document.getElementById("categoryFilter");
 
@@ -1628,6 +1686,7 @@ const catalogNames = {
  pass:["اشتراكات Game Pass","اختر مدة الاشتراك المناسبة"],
  cards:["البطاقات الرقمية","بطاقات الشحن والمنتجات الرقمية"],
  entertainment:["عالم الترفيه","Netflix وShahid وDisney+ والمزيد من الخدمات"],
+ psplus:["اشتراكات PlayStation Plus","اختر Essential أو Extra أو Deluxe"],
  all:["كل منتجات LEVEL UP","تصفح جميع المنتجات المتوفرة"]
 };
 
