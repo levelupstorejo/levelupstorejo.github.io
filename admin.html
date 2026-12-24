@@ -117,6 +117,17 @@ small{color:#bbb}
 <option value="gift_card">بطاقة رقمية</option>
 <option value="other">أخرى</option>
 </select>
+
+<div id="psplusTierField" hidden>
+<label>نوع اشتراك PlayStation Plus</label>
+<select id="psplusTier">
+<option value="">اختر نوع الاشتراك</option>
+<option value="essential">PS Plus Essential</option>
+<option value="extra">PS Plus Extra</option>
+<option value="deluxe">PS Plus Deluxe</option>
+</select>
+</div>
+
 <label>صورة المنتج</label>
 <input id="photo" type="file" accept="image/*">
 <label>شعار اللعبة الأصلي (PNG شفاف) — اختياري</label>
@@ -177,6 +188,14 @@ async function logout(){
  location.reload();
 }
 
+function togglePSPlusTier(){
+ const isPSPlus=document.getElementById("type").value==="psplus";
+ document.getElementById("psplusTierField").hidden=!isPSPlus;
+ if(!isPSPlus) document.getElementById("psplusTier").value="";
+}
+
+document.getElementById("type").addEventListener("change",togglePSPlusTier);
+
 async function addProduct(){
  const name=document.getElementById("name").value.trim();
  const price=Number(document.getElementById("price").value);
@@ -211,6 +230,9 @@ async function addProduct(){
   price,
   category:document.getElementById("category").value||"Xbox Games",
   product_type:document.getElementById("type").value,
+  psplus_tier:document.getElementById("type").value==="psplus"
+    ? document.getElementById("psplusTier").value || null
+    : null,
   image_url,
   game_logo_url,
   is_active:true
@@ -388,6 +410,20 @@ async function editProduct(p){
   );
   if(productType===null)return;
 
+  let psplusTier=null;
+  if(productType==="psplus"){
+    psplusTier=prompt(
+      "نوع الاشتراك:\nessential\nextra\ndeluxe",
+      p.psplus_tier||"essential"
+    );
+    if(psplusTier===null)return;
+    psplusTier=psplusTier.trim().toLowerCase();
+    if(!["essential","extra","deluxe"].includes(psplusTier)){
+      message("نوع PlayStation Plus غير صحيح");
+      return;
+    }
+  }
+
   if(!name.trim()||!Number.isFinite(Number(price))||Number(price)<0){
     message("تأكد من اسم المنتج والسعر");
     return;
@@ -456,6 +492,7 @@ const file=await new Promise(resolve=>{
     price:Number(price),
     category:category.trim(),
     product_type:productType,
+    psplus_tier:psplusTier,
     image_url:image_url,
     game_logo_url:game_logo_url||null
   }).eq("id",p.id);
