@@ -131,8 +131,394 @@ footer{text-align:center;padding:25px;color:#8586a5;font-size:11px}
  .recommend-price{font-size:11px}
 }
 
+
+/* LEVEL UP GALAXY — Product Page Redesign */
+.product {
+  border: 1px solid rgba(151,112,255,.42);
+  border-radius: 25px;
+  background:
+    radial-gradient(ellipse at 15% 10%,rgba(105,65,190,.16),transparent 45%),
+    linear-gradient(145deg,#151329,#0d0d20 75%);
+  box-shadow: 0 18px 55px rgba(0,0,0,.28),
+              0 0 28px rgba(125,75,255,.08);
+}
+.product-content {
+  gap: 30px;
+  padding: 25px;
+}
+.cover {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border: 1px solid rgba(101,220,255,.28);
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.35),
+              0 0 22px rgba(101,220,255,.08);
+}
+.logo {
+  max-width: 155px;
+  max-height: 58px;
+  filter: drop-shadow(0 0 10px rgba(155,114,255,.2));
+}
+.eyebrow {
+  display: inline-flex;
+  padding: 7px 12px;
+  border: 1px solid rgba(101,220,255,.22);
+  border-radius: 30px;
+  background: rgba(101,220,255,.07);
+  font-weight: 700;
+}
+.info h1 {
+  letter-spacing: -.4px;
+  text-shadow: 0 3px 18px rgba(155,114,255,.12);
+}
+.description {
+  color: #c8c7df;
+  line-height: 2.05;
+}
+.price-row {
+  padding: 15px 16px;
+  border: 1px solid rgba(101,220,255,.2);
+  border-radius: 16px;
+  background: linear-gradient(110deg,rgba(101,220,255,.07),rgba(155,114,255,.09));
+}
+.price {
+  color: #65dcff;
+  text-shadow: 0 0 18px rgba(101,220,255,.2);
+}
+.discount {
+  border: 1px solid rgba(155,114,255,.3);
+  background: rgba(155,114,255,.15);
+}
+.methods {
+  gap: 11px;
+}
+.method {
+  min-height: 82px;
+  align-items: center;
+  padding: 15px;
+  border: 1px solid rgba(151,112,255,.32);
+  border-radius: 16px;
+  background: linear-gradient(120deg,rgba(155,114,255,.08),rgba(20,21,43,.88));
+  transition: border-color .2s ease,background .2s ease;
+}
+.method:has(input:checked) {
+  border-color: #9b72ff;
+  background: linear-gradient(120deg,rgba(155,114,255,.17),rgba(101,220,255,.06));
+  box-shadow: inset 0 0 18px rgba(155,114,255,.05);
+}
+.method input {
+  width: 18px;
+  height: 18px;
+  accent-color: #9b72ff;
+}
+.method strong {
+  font-size: 15px;
+}
+.method small {
+  font-size: 12px;
+}
+.actions {
+  gap: 12px;
+}
+.actions button {
+  min-height: 54px;
+  border-radius: 15px;
+  font-size: 14px;
+  transition: filter .2s ease,transform .2s ease;
+}
+.actions button:active {
+  transform: scale(.98);
+}
+.actions .btn-primary {
+  background: linear-gradient(110deg,#16c9ed,#8270ff);
+  box-shadow: 0 8px 24px rgba(75,150,255,.18);
+}
+.actions .btn:not(.btn-primary) {
+  border-color: rgba(155,114,255,.55);
+  background: rgba(155,114,255,.07);
+}
+.section {
+  border-color: rgba(151,112,255,.32);
+  background: linear-gradient(145deg,#121326,#0e0e20);
+}
+.section h2,
+.recommendations h2 {
+  color: #e6ddff;
+}
+.recommendations-list {
+  gap: 13px;
+  padding: 8px 2px 16px;
+}
+.recommend-card {
+  flex-basis: 185px;
+  border-color: rgba(151,112,255,.35);
+  border-radius: 15px;
+  background: linear-gradient(145deg,#19182e,#101123);
+  transition: border-color .2s ease,transform .2s ease;
+}
+.recommend-card:active {
+  transform: scale(.98);
+}
+.recommend-card img {
+  aspect-ratio: 16/10;
+  object-fit: cover;
+}
+.recommend-info {
+  padding: 11px;
+}
+.recommend-name {
+  color: #f1efff;
+}
+.recommend-price {
+  color: #65dcff;
+}
+
+@media(max-width:720px) {
+  .product {
+    border-radius: 20px;
+  }
+  .product-content {
+    padding: 13px;
+    gap: 15px;
+  }
+  .cover {
+    aspect-ratio: 16/9;
+    border-radius: 15px;
+  }
+  .info h1 {
+    font-size: 23px;
+    margin: 10px 0;
+  }
+  .description {
+    font-size: 13px;
+    line-height: 1.95;
+  }
+  .price-row {
+    padding: 12px;
+    margin: 15px 0;
+  }
+  .price {
+    font-size: 25px;
+  }
+  .method {
+    min-height: 76px;
+    padding: 12px;
+  }
+  .method strong {
+    font-size: 14px;
+  }
+  .method small {
+    font-size: 11px;
+  }
+  .actions button {
+    min-height: 51px;
+    font-size: 13px;
+  }
+  .recommend-card {
+    flex-basis: 155px;
+  }
+}
+
+
+/* LEVEL UP — Compact product buying experience */
+.product-content {
+  align-items: start;
+  gap: 20px;
+}
+.cover-wrap {
+  align-self: start;
+}
+.info {
+  min-width: 0;
+}
+.product-description-toggle {
+  margin-top: 12px;
+  border: 1px solid rgba(155,114,255,.25);
+  border-radius: 13px;
+  background: rgba(10,11,28,.45);
+  overflow: hidden;
+}
+.product-description-toggle summary {
+  padding: 12px 14px;
+  color: #dcd2ff;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  list-style: none;
+}
+.product-description-toggle summary::-webkit-details-marker {
+  display: none;
+}
+.product-description-toggle summary::after {
+  content: "+";
+  float: left;
+  color: #65dcff;
+  font-size: 19px;
+}
+.product-description-toggle[open] summary::after {
+  content: "−";
+}
+.product-description-toggle .description {
+  padding: 0 14px 13px;
+  font-size: 13px;
+  line-height: 1.85;
+}
+.price-row {
+  margin-top: 15px;
+}
+@media(max-width:720px) {
+  .product-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+  }
+  .cover-wrap {
+    width: 100%;
+  }
+  .cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+  }
+  .logo {
+    display: none;
+  }
+  .info {
+    width: 100%;
+    padding: 0 2px;
+  }
+  .info h1 {
+    margin: 8px 0 10px;
+    font-size: 22px;
+    line-height: 1.35;
+  }
+  .eyebrow {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+  .price-row {
+    margin: 13px 0;
+    padding: 13px;
+  }
+  .product-description-toggle {
+    margin-top: 10px;
+  }
+  .methods {
+    margin: 12px 0;
+  }
+  .actions {
+    margin-top: 12px;
+  }
+}
+
+
+/* LEVEL UP — Final price and purchase polish */
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 15px;
+  border: 1px solid rgba(101,220,255,.3);
+  border-radius: 15px;
+  background: linear-gradient(115deg,rgba(101,220,255,.09),rgba(155,114,255,.12));
+}
+.price {
+  display: inline-block;
+  font-size: 30px;
+  font-weight: 1000;
+  color: #65e5ff;
+  text-shadow: 0 0 16px rgba(101,220,255,.35);
+  direction: ltr;
+}
+.old-price {
+  display: inline-block;
+  color: #aaa9bd;
+  font-size: 14px;
+  text-decoration: line-through;
+  direction: ltr;
+}
+.discount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border: 1px solid rgba(255,105,150,.35);
+  border-radius: 30px;
+  background: rgba(255,65,120,.13);
+  color: #ff9abb;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.method {
+  min-height: 68px;
+  padding: 11px 13px;
+}
+.method strong {
+  font-size: 14px;
+}
+.method small {
+  font-size: 11px;
+}
+.actions button {
+  min-height: 55px;
+  font-size: 15px;
+  font-weight: 900;
+}
+.actions .btn-primary {
+  box-shadow: 0 8px 25px rgba(65,190,255,.24);
+}
+@media(max-width:720px) {
+  .price-row {
+    gap: 10px;
+    padding: 13px;
+    justify-content: flex-start;
+  }
+  .price {
+    font-size: 28px;
+  }
+  .old-price {
+    font-size: 13px;
+  }
+  .discount {
+    padding: 5px 9px;
+  }
+  .method {
+    min-height: 65px;
+    padding: 10px 12px;
+  }
+  .actions button {
+    min-height: 54px;
+    font-size: 14px;
+  }
+}
+
+
+/* LEVEL UP — White old price */
+.old-price {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  text-decoration: line-through;
+  text-decoration-color: #ffffff;
+}
+
 </style>
 <link rel="stylesheet" href="premium.css?v=63">
+
+<style id="levelup-white-old-price">
+.price-row .old-price {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  text-decoration: line-through !important;
+  text-decoration-color: #ffffff !important;
+}
+</style>
+
 </head>
 <body>
 <div class="topline">
@@ -263,7 +649,10 @@ function renderProduct(p){
  <div class="info">
  <div class="eyebrow">${esc(categoryName(p))}</div>
  <h1>${esc(p.name)}</h1>
- <div class="description">${esc(p.description||"متوفر الآن من LEVEL UP STORE.")}</div>
+ <details class="product-description-toggle">
+  <summary>عن اللعبة وتفاصيلها</summary>
+  <div class="description">${esc(p.description||"متوفر الآن من LEVEL UP STORE.")}</div>
+ </details>
  <div class="price-row"><span class="price">${price.toFixed(2)} JOD</span>${discount?`<span class="old-price">${Number(p.price).toFixed(2)} JOD</span><span class="discount">خصم</span>`:""}</div>
  ${["Game Pass","PlayStation Plus"].includes(categoryName(p)) ? "" : `
  <div class="methods">
