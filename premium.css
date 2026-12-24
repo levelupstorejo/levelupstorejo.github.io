@@ -12425,3 +12425,45 @@ footer .wrap {
   transition: none !important;
  }
 }
+
+
+
+/* PS PLUS — expandable drawer tiers */
+.header-drawer .drawer-psplus-arrow {
+  margin-right: auto;
+  transition: transform .25s ease;
+  color: #28d7ff;
+  font-size: 20px;
+}
+.header-drawer #drawerPSPlusToggle.expanded .drawer-psplus-arrow {
+  transform: rotate(180deg);
+}
+.header-drawer .drawer-psplus-tiers {
+  display: grid;
+  gap: 8px;
+  padding: 0 12px 8px 12px;
+  overflow: hidden;
+  animation: drawerPSPlusReveal .3s ease both;
+}
+.header-drawer .drawer-psplus-tiers[hidden] {
+  display: none !important;
+}
+.header-drawer .drawer-psplus-tiers button {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 11px;
+  border: 1px solid rgba(40,215,255,.3);
+  background: linear-gradient(110deg,#211a35,#171923);
+  color: #eeeaff;
+  text-align: right;
+  font-weight: 800;
+  font-size: 14px;
+}
+.header-drawer .drawer-psplus-tiers button:active {
+  background: #34305c;
+  border-color: #28d7ff;
+}
+@keyframes drawerPSPlusReveal {
+  from { opacity: 0; transform: translateY(-7px); }
+  to { opacity: 1; transform: translateY(0); }
+}

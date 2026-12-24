@@ -391,10 +391,18 @@ footer{
     <span>البطاقات الرقمية</span>
   </button>
 
-  <button type="button" class="drawer-item" data-store-category="psplus">
+  <button type="button" class="drawer-item" id="drawerPSPlusToggle"
+          aria-expanded="false" aria-controls="drawerPSPlusTiers">
     <span class="drawer-icon drawer-brand"><img class="drawer-brand-logo" src="assets/brand/playstation-plus.svg" alt="PlayStation Plus"></span>
     <span>بلايستيشن بلس</span>
+    <span class="drawer-psplus-arrow">⌄</span>
   </button>
+
+  <div class="drawer-psplus-tiers" id="drawerPSPlusTiers" hidden>
+    <button type="button" data-drawer-psplus-tier="essential">PS Plus Essential</button>
+    <button type="button" data-drawer-psplus-tier="extra">PS Plus Extra</button>
+    <button type="button" data-drawer-psplus-tier="deluxe">PS Plus Deluxe</button>
+  </div>
 
   <button type="button" class="drawer-item" data-store-category="games">
     <span class="drawer-icon drawer-brand"><img class="drawer-brand-logo" src="assets/brand/xbox-icon-green.svg" alt="Xbox"></span>
@@ -1128,8 +1136,9 @@ function renderProducts(){
  const sort = document.getElementById("sort").value;
  const picker = document.getElementById("psplusTierPicker");
 
+ picker.hidden = true;
+
  if(category === "psplus"){
-  picker.hidden = false;
   grid.style.display = selectedPSPlusTier ? "" : "none";
   if(!selectedPSPlusTier){
    document.getElementById("catalogCount").textContent =
@@ -1757,7 +1766,33 @@ document.addEventListener("visibilitychange",()=>{
   setTimeout(() => document.getElementById("search").focus(), 350);
  });
 
- drawer.querySelectorAll("[data-store-category]").forEach(button => {
+ const psToggle = document.getElementById("drawerPSPlusToggle");
+ const psTiers = document.getElementById("drawerPSPlusTiers");
+
+ psToggle.addEventListener("click", () => {
+  const expanded = psToggle.getAttribute("aria-expanded") === "true";
+  psToggle.setAttribute("aria-expanded", String(!expanded));
+  psTiers.hidden = expanded;
+  psToggle.classList.toggle("expanded", !expanded);
+ });
+
+ psTiers.querySelectorAll("[data-drawer-psplus-tier]").forEach(button => {
+  button.addEventListener("click", () => {
+   selectedPSPlusTier = button.dataset.drawerPsplusTier;
+   document.getElementById("categoryFilter").value = "psplus";
+   document.getElementById("search").value = "";
+   updateCatalogHeader("psplus");
+   close();
+   document.getElementById("products").style.display = "block";
+   renderProducts();
+   playLevelUpTransition();
+   document.getElementById("products").scrollIntoView({
+    behavior:"smooth", block:"start"
+   });
+  });
+ });
+
+ drawer.querySelectorAll('[data-store-category]:not([data-store-category="psplus"])').forEach(button => {
   button.addEventListener("click", close);
  });
 
