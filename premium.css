@@ -12548,3 +12548,273 @@ main {
 .lu-premium-footer {
   border-top: 0 !important;
 }
+
+/* LEVEL UP — Premium Mobile Footer Final Layout */
+@media (max-width:700px) {
+  .lu-premium-footer {
+    padding: 25px 16px 14px !important;
+    background: #080810 !important;
+  }
+
+  .lu-footer-inner {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .lu-footer-intro {
+    text-align: center;
+    margin-bottom: 25px !important;
+  }
+
+  .lu-footer-brand {
+    font-size: 25px !important;
+    letter-spacing: 1px;
+  }
+
+  .lu-footer-intro > p {
+    font-size: 13px !important;
+    line-height: 1.8;
+    margin: 8px 0 12px !important;
+  }
+
+  .lu-footer-delivery {
+    display: inline-block;
+    margin-bottom: 15px !important;
+    font-size: 11px !important;
+  }
+
+  .lu-footer-whatsapp {
+    width: 100%;
+    min-height: 52px !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px !important;
+    border-radius: 13px !important;
+  }
+
+  .lu-footer-links {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px !important;
+    margin: 0 0 25px !important;
+    padding: 18px 12px;
+    border: 1px solid rgba(151, 91, 255, .24);
+    border-radius: 15px;
+    background: rgba(20, 17, 39, .55);
+  }
+
+  .lu-footer-link-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 11px !important;
+  }
+
+  .lu-footer-link-column h3 {
+    color: #c5a4ff;
+    font-size: 15px !important;
+    margin-bottom: 5px !important;
+  }
+
+  .lu-footer-link-column a {
+    font-size: 12px !important;
+    line-height: 1.7;
+  }
+
+  .lu-footer-payments {
+    margin-bottom: 20px !important;
+  }
+
+  .lu-footer-payments h3 {
+    font-size: 16px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .lu-footer-payment-card {
+    min-height: 82px !important;
+    padding: 10px 12px !important;
+    margin-bottom: 9px !important;
+    display: flex;
+    align-items: center;
+    gap: 13px !important;
+    border-radius: 13px !important;
+  }
+
+  .lu-footer-payment-card img {
+    width: 66px !important;
+    height: 55px !important;
+    object-fit: contain;
+    flex: 0 0 66px;
+  }
+
+  .lu-footer-payment-card div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px !important;
+  }
+
+  .lu-footer-payment-card strong {
+    font-size: 14px !important;
+  }
+
+  .lu-footer-payment-card small {
+    font-size: 11px !important;
+    line-height: 1.5;
+  }
+
+  .lu-footer-bottom {
+    text-align: center;
+    padding-top: 14px !important;
+    font-size: 11px !important;
+    line-height: 2;
+  }
+
+  .lu-footer-bottom span {
+    display: block;
+    font-size: 11px !important;
+  }
+}
+
+
+/* LEVEL UP — Compact Mobile Footer */
+@media (max-width:700px) {
+  .lu-premium-footer {
+    padding: 17px 12px 10px !important;
+  }
+
+  .lu-footer-intro {
+    margin-bottom: 17px !important;
+  }
+
+  .lu-footer-brand {
+    font-size: 20px !important;
+  }
+
+  .lu-footer-intro > p {
+    font-size: 11px !important;
+    margin: 5px 0 8px !important;
+  }
+
+  .lu-footer-delivery {
+    font-size: 9px !important;
+    padding: 4px 8px !important;
+    margin-bottom: 9px !important;
+  }
+
+  .lu-footer-whatsapp {
+    min-height: 41px !important;
+    font-size: 13px !important;
+    border-radius: 10px !important;
+  }
+
+  .lu-footer-links {
+    padding: 12px 10px !important;
+    gap: 10px !important;
+    margin-bottom: 16px !important;
+    border-radius: 11px !important;
+  }
+
+  .lu-footer-link-column {
+    gap: 7px !important;
+  }
+
+  .lu-footer-link-column h3,
+  .lu-footer-payments h3 {
+    font-size: 12px !important;
+    margin-bottom: 3px !important;
+  }
+
+  .lu-footer-link-column a {
+    font-size: 10px !important;
+  }
+
+  .lu-footer-payments {
+    margin-bottom: 12px !important;
+  }
+
+  .lu-footer-payment-card {
+    min-height: 58px !important;
+    padding: 6px 8px !important;
+    margin-bottom: 6px !important;
+    gap: 9px !important;
+    border-radius: 9px !important;
+  }
+
+  .lu-footer-payment-card img {
+    width: 46px !important;
+    height: 38px !important;
+    flex-basis: 46px !important;
+  }
+
+  .lu-footer-payment-card strong {
+    font-size: 11px !important;
+  }
+
+  .lu-footer-payment-card small {
+    font-size: 9px !important;
+  }
+
+  .lu-footer-bottom {
+    padding-top: 9px !important;
+    font-size: 9px !important;
+  }
+
+  .lu-footer-bottom span {
+    font-size: 9px !important;
+  }
+}
+
+
+/* LEVEL UP — Footer Tight Spacing */
+@media (max-width:700px) {
+  .lu-footer-intro {
+    margin-bottom: 12px !important;
+  }
+
+  .lu-footer-brand {
+    font-size: 18px !important;
+  }
+
+  .lu-footer-whatsapp {
+    min-height: 36px !important;
+    font-size: 12px !important;
+  }
+
+  .lu-footer-links {
+    padding: 9px 10px !important;
+    margin-bottom: 12px !important;
+    align-items: start !important;
+  }
+
+  .lu-footer-link-column {
+    gap: 5px !important;
+  }
+
+  .lu-footer-link-column a {
+    line-height: 1.4 !important;
+  }
+
+  .lu-footer-payments h3 {
+    margin-bottom: 7px !important;
+  }
+
+  .lu-footer-payment-card {
+    min-height: 48px !important;
+    padding: 5px 7px !important;
+    margin-bottom: 5px !important;
+  }
+
+  .lu-footer-payment-card img {
+    width: 40px !important;
+    height: 32px !important;
+    flex-basis: 40px !important;
+  }
+
+  .lu-footer-bottom {
+    padding-top: 7px !important;
+  }
+}
+
