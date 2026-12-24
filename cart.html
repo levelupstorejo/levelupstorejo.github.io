@@ -44,6 +44,183 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#30205c,transparent 4
 .cart-product-info strong{overflow-wrap:anywhere;line-height:1.6}
 @media(max-width:600px){.cart-product-image,.cart-product-placeholder{width:76px;height:76px;flex-basis:76px}}
 @media(max-width:600px){.cart-page{margin-top:15px}.cart-box{padding:15px}.cart-title{font-size:20px}.cart-row strong{font-size:13px}.total{font-size:18px}}
+
+/* LEVEL UP GALAXY — Conversion focused cart */
+.cart-page {
+  width: min(760px,calc(100% - 24px));
+  margin: 22px auto 45px;
+}
+.cart-title {
+  font-size: 27px;
+  font-weight: 900;
+  margin: 25px 0 7px;
+}
+.cart-sub {
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+.cart-box {
+  padding: 19px;
+  border: 1px solid rgba(155,114,255,.38);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(125,75,255,.12),transparent 48%),
+    linear-gradient(145deg,#15152b,#101123);
+  box-shadow: 0 16px 45px rgba(0,0,0,.22);
+}
+.cart-row {
+  padding: 19px 0;
+  border-bottom: 1px solid rgba(155,114,255,.2);
+}
+.cart-product-image,
+.cart-product-placeholder {
+  width: 92px;
+  height: 92px;
+  flex-basis: 92px;
+  border-radius: 15px;
+  border-color: rgba(101,220,255,.3);
+}
+.cart-product-info strong {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #f3f0ff;
+}
+.cart-price {
+  display: inline-block;
+  margin-top: 7px;
+  font-size: 17px;
+  color: #65dcff;
+  direction: ltr;
+}
+.cart-options {
+  color: #bcbad5;
+  font-size: 12px;
+}
+.controls {
+  gap: 11px;
+  margin-top: 14px;
+}
+.controls button {
+  min-width: 43px;
+  min-height: 42px;
+  border-radius: 12px;
+  border-color: rgba(155,114,255,.35);
+  background: #20213c;
+  font-size: 17px;
+  font-weight: 800;
+}
+.controls .remove {
+  min-width: 75px;
+  color: #ff9aab;
+  font-size: 13px;
+}
+.total {
+  margin-top: 18px;
+  padding: 19px 15px;
+  border: 1px solid rgba(101,220,255,.3);
+  border-radius: 16px;
+  background: linear-gradient(110deg,rgba(101,220,255,.09),rgba(155,114,255,.12));
+  color: #65dcff;
+  font-size: 23px;
+  font-weight: 900;
+}
+.customer-fields {
+  margin-top: 20px;
+  padding: 19px;
+  border: 1px solid rgba(155,114,255,.3);
+  border-radius: 18px;
+  background: rgba(18,19,38,.8);
+}
+.customer-heading {
+  font-size: 19px;
+  margin-bottom: 19px;
+}
+.customer-fields label {
+  font-size: 13px;
+  margin: 16px 0 8px;
+}
+.customer-fields input,
+.customer-fields textarea {
+  min-height: 53px;
+  padding: 14px;
+  border-radius: 13px;
+  border-color: rgba(155,114,255,.45);
+  background: #0d0d20;
+  font-size: 14px;
+}
+.customer-fields textarea {
+  min-height: 90px;
+}
+.customer-fields input:focus,
+.customer-fields textarea:focus {
+  border-color: #65dcff;
+  box-shadow: 0 0 0 3px rgba(101,220,255,.08);
+}
+.customer-hint {
+  line-height: 1.8;
+}
+.actions {
+  gap: 12px;
+  margin-top: 20px;
+}
+.actions button,
+.actions a {
+  min-height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  font-size: 16px;
+}
+.actions .buy {
+  background: linear-gradient(110deg,#a477ff,#16c9ed);
+  box-shadow: 0 9px 25px rgba(80,150,255,.2);
+  color: #080817;
+}
+.actions .buy:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+.actions .back {
+  background: #20213c;
+  border: 1px solid rgba(155,114,255,.25);
+}
+@media(max-width:600px) {
+  .cart-page {
+    width: calc(100% - 22px);
+    margin-top: 16px;
+  }
+  .cart-title {
+    font-size: 23px;
+  }
+  .cart-box {
+    padding: 14px;
+    border-radius: 18px;
+  }
+  .cart-product-image,
+  .cart-product-placeholder {
+    width: 78px;
+    height: 78px;
+    flex-basis: 78px;
+  }
+  .cart-product-info strong {
+    font-size: 13px;
+  }
+  .cart-price {
+    font-size: 16px;
+  }
+  .total {
+    font-size: 21px;
+  }
+  .customer-fields {
+    padding: 14px;
+  }
+  .actions button,
+  .actions a {
+    min-height: 56px;
+    font-size: 15px;
+  }
+}
+
 </style>
 </head>
 <body>
