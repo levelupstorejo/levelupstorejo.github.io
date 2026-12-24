@@ -12390,13 +12390,25 @@ footer .wrap {
  }
 }
 
+/* LEVEL UP — Smooth premium category transition */
+@keyframes luSmoothCategoryEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 #products.lu-portal-enter {
- animation: luPortalEnter .48s cubic-bezier(.2,.75,.25,1) both;
+  animation: luSmoothCategoryEnter .28s ease-out both;
 }
 
 #productGrid.lu-portal-grid > .product {
- animation: luPortalEnter .48s cubic-bezier(.2,.75,.25,1) both;
- animation-delay: calc(var(--lu-index, 0) * 35ms);
+  animation: luSmoothCategoryEnter .28s ease-out both;
+  animation-delay: 0ms;
 }
 
 #psplusTierPicker button {
