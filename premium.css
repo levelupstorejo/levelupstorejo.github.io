@@ -12330,3 +12330,39 @@ footer .wrap {
   font-size:13px!important;
   font-weight:900!important;
 }
+
+
+/* LEVEL UP - Entertainment Galaxy Section */
+#entertainmentShowcase .lu-entertainment-track{
+ display:flex; flex-direction:row; direction:rtl; flex-wrap:nowrap;
+ gap:14px; overflow-x:auto; overflow-y:hidden; padding:14px 4px 22px;
+ scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+ scrollbar-width:thin; scrollbar-color:#19d4ed transparent;
+}
+#entertainmentShowcase .lu-entertainment-card{
+ flex:0 0 210px; min-width:210px; display:flex; flex-direction:column;
+ gap:10px; padding:10px; color:#fff; text-align:right; cursor:pointer;
+ border:1px solid rgba(155,92,255,.4); border-radius:20px;
+ background:linear-gradient(145deg,#151027,#091521);
+ box-shadow:0 8px 28px rgba(105,55,220,.14); scroll-snap-align:start;
+}
+#entertainmentShowcase .lu-entertainment-image{
+ display:flex; align-items:center; justify-content:center; width:100%;
+ height:135px; overflow:hidden; border-radius:14px;
+ background:radial-gradient(circle at 50% 40%,rgba(25,212,237,.16),transparent 70%),#080b18;
+}
+#entertainmentShowcase .lu-entertainment-image img{
+ width:100%; height:100%; object-fit:cover;
+}
+#entertainmentShowcase .lu-entertainment-fallback{font-size:42px}
+#entertainmentShowcase .lu-entertainment-name{font-weight:800;line-height:1.4}
+#entertainmentShowcase .lu-entertainment-price{color:#48dff2;font-weight:900}
+#entertainmentShowcase .lu-entertainment-footer{
+ display:flex; justify-content:center; margin-top:12px;
+}
+#entertainmentShowcase .lu-entertainment-footer button{
+ padding:11px 22px; border:1px solid rgba(25,212,237,.45);
+ border-radius:30px; color:#fff;
+ background:linear-gradient(100deg,rgba(115,65,210,.25),rgba(25,212,237,.13));
+ font-weight:800;
+}

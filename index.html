@@ -381,6 +381,11 @@ footer{
     <span>الرئيسية</span>
   </button>
 
+  <button type="button" class="drawer-item" data-store-category="entertainment">
+    <span class="drawer-icon cyan">🍿</span>
+    <span>عالم الترفيه</span>
+  </button>
+
   <button type="button" class="drawer-item" data-store-category="cards">
     <span class="drawer-icon cyan"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 15h5"/></svg></span>
     <span>البطاقات الرقمية</span>
@@ -478,6 +483,20 @@ footer{
  </div>
 </section>
 
+<section class="wrap section lu-entertainment-showcase" id="entertainmentShowcase">
+ <div class="section-head">
+  <h2 class="section-title">🍿 عالم الترفيه</h2>
+  <p class="section-sub">اشتراكاتك المفضلة للأفلام والموسيقى والخدمات الرقمية</p>
+  <div class="gold-line"></div>
+ </div>
+ <div class="lu-entertainment-track" id="entertainmentProductTrack">
+  <div class="loading">جاري تحميل خدمات الترفيه...</div>
+ </div>
+ <div class="lu-entertainment-footer">
+  <button type="button" id="showAllEntertainment">اكتشف كل خدمات الترفيه ←</button>
+ </div>
+</section>
+
 <section class="wrap section lu-mixed-showcase" id="mixedShowcase">
  <div class="section-head">
   <h2 class="section-title">تسوّق منتجات LEVEL UP ✨</h2>
@@ -513,6 +532,7 @@ footer{
    <option value="cards">بطاقات رقمية</option>
    <option value="shared">حسابات مشتركة</option>
    <option value="psplus">PlayStation Plus — حسابات جاهزة</option>
+   <option value="entertainment">عالم الترفيه</option>
   </select>
   <select id="sort" class="filter">
    <option value="default">الترتيب الافتراضي</option>
@@ -766,6 +786,21 @@ function getCategory(p){
  ) return "psplus";
 
  if(
+  category.includes("entertainment") ||
+  category.includes("ترفيه") ||
+  name.includes("netflix") ||
+  name.includes("shahid") ||
+  name.includes("شاهد") ||
+  name.includes("disney") ||
+  name.includes("ديزني") ||
+  name.includes("spotify") ||
+  name.includes("سبوتيفاي") ||
+  name.includes("youtube premium") ||
+  name.includes("يوتيوب بريميوم") ||
+  name.includes("chatgpt plus")
+ ) return "entertainment";
+
+ if(
   type === "subscription" ||
   category.includes("pass") ||
   category.includes("اشتراك") ||
@@ -786,7 +821,8 @@ function categoryName(cat){
   pass:"Game Pass",
   cards:"بطاقات رقمية",
   shared:"حسابات مشتركة",
-  psplus:"PlayStation Plus — حسابات جاهزة"
+  psplus:"PlayStation Plus — حسابات جاهزة",
+  entertainment:"عالم الترفيه"
  };
  return names[cat] || "منتجات رقمية";
 }
@@ -838,6 +874,7 @@ async function loadProducts(){
   allProducts = data || [];
   renderLatestOffers();
   renderSubscriptionShowcase();
+  renderEntertainmentShowcase();
   renderMixedShowcase();
   renderProducts();
   openProductFromUrl();
@@ -1046,7 +1083,7 @@ function renderProducts(){
   return text.includes(search) &&
    (category === "all" ||
     (category === "subscriptions"
-     ? ["pass","psplus"].includes(getCategory(p))
+     ? ["pass","psplus","entertainment"].includes(getCategory(p))
      : getCategory(p) === category));
  });
 
@@ -1072,13 +1109,13 @@ function renderProducts(){
    ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
    : "";
 
-  const platformLogo = cat === "cards"
+  const platformLogo = ["cards","entertainment"].includes(cat)
    ? ""
    : cat === "psplus"
     ? "assets/brand/playstation-plus.svg"
     : "assets/brand/xbox-icon-green.svg";
 
-  const platformName = cat === "psplus" ? "PlayStation Plus" : "Xbox";
+  const platformName = cat === "psplus" ? "PlayStation Plus" : cat === "entertainment" ? "عالم الترفيه" : "Xbox";
 
   return `
    <article class="product fgg-product-card levelup-showcase-card"
@@ -1145,7 +1182,7 @@ function confirmProductPurchase(){
  }
 
  const product = selectedDetailProduct;
- const method = ["pass","psplus"].includes(getCategory(product)) ? "subscription" : selectedPurchaseMethod;
+ const method = ["pass","psplus","entertainment"].includes(getCategory(product)) ? "subscription" : selectedPurchaseMethod;
  closeProductDetails();
  addToCart(product.id,{method,email});
 }
@@ -1155,7 +1192,7 @@ function openProductDetails(id, updateUrl=true){
  if(!product)return;
 
  selectedDetailProduct = product;
- selectedPurchaseMethod = ["pass","psplus"].includes(getCategory(product)) ? "subscription" : "new";
+ selectedPurchaseMethod = ["pass","psplus","entertainment"].includes(getCategory(product)) ? "subscription" : "new";
 
  const panel = document.querySelector(".product-details-panel");
  panel.style.setProperty(
@@ -1187,7 +1224,7 @@ function openProductDetails(id, updateUrl=true){
    ${discounted ? `<div class="details-saving">وفّرت ${saving.toFixed(2)} JOD على هذا المنتج</div>` : ""}
   </div>
 
-  ${["pass","psplus"].includes(getCategory(product)) ? "" : `
+  ${["pass","psplus","entertainment"].includes(getCategory(product)) ? "" : `
   <div class="purchase-methods">
    <button type="button" class="purchase-method-card selected" data-method="new" onclick="selectPurchaseMethod('new')">
     <strong>🎮 حساب جديد</strong>
@@ -1214,7 +1251,7 @@ function openProductDetails(id, updateUrl=true){
   purchaseButton.disabled = product.in_stock === false;
   purchaseButton.textContent = product.in_stock === false
    ? "SOLD OUT"
-   : (["pass","psplus"].includes(getCategory(product)) ? "أضف إلى السلة" : "تأكيد طريقة الشراء");
+   : (["pass","psplus","entertainment"].includes(getCategory(product)) ? "أضف إلى السلة" : "تأكيد طريقة الشراء");
  }
 
  document.getElementById("productDetailsOverlay").classList.add("open");
@@ -1392,7 +1429,7 @@ function renderSubscriptionShowcase(){
  if(!track) return;
 
  const subscriptions = allProducts.filter(p =>
-  getCategory(p) === "pass" || getCategory(p) === "psplus"
+  ["pass","psplus"].includes(getCategory(p))
  ).slice(0,12);
 
  if(!subscriptions.length){
@@ -1417,12 +1454,44 @@ function renderSubscriptionShowcase(){
  }).join("");
 }
 
+/* LEVEL UP - Entertainment Showcase */
+function renderEntertainmentShowcase(){
+ const track = document.getElementById("entertainmentProductTrack");
+ if(!track) return;
+ const products = allProducts.filter(p => getCategory(p) === "entertainment").slice(0,12);
+ if(!products.length){
+  track.innerHTML = '<div class="empty-state">خدمات الترفيه ستتوفر قريباً 🍿</div>';
+  return;
+ }
+ track.innerHTML = products.map(p=>{
+  const price = currentPrice(p);
+  const image = p.image_url
+   ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" loading="lazy">`
+   : '<span class="lu-entertainment-fallback">🍿</span>';
+  return `
+   <button type="button" class="lu-entertainment-card" data-open-product="${escapeHTML(String(p.id))}">
+    <span class="lu-entertainment-image">${image}</span>
+    <span class="lu-entertainment-name">${escapeHTML(p.name)}</span>
+    <span class="lu-entertainment-price">${price.toFixed(2)} JOD</span>
+   </button>`;
+ }).join("");
+}
+document.getElementById("showAllEntertainment")?.addEventListener("click",()=>{
+ const section = document.getElementById("products");
+ section.style.display = "block";
+ document.getElementById("search").value = "";
+ document.getElementById("categoryFilter").value = "entertainment";
+ updateCatalogHeader("entertainment");
+ renderProducts();
+ section.scrollIntoView({behavior:"smooth",block:"start"});
+});
+
 /* LEVEL UP - Mixed Products Showcase */
 function renderMixedShowcase(){
  const track = document.getElementById("mixedProductTrack");
  if(!track) return;
 
- const categories = ["games","pass","cards","shared","psplus"];
+ const categories = ["games","pass","cards","shared","psplus","entertainment"];
  const pools = categories.map(category =>
   allProducts.filter(p => getCategory(p) === category)
  );
@@ -1558,6 +1627,7 @@ const catalogNames = {
  shared:["حسابات Xbox المشتركة","تصفح الحسابات المشتركة المتوفرة"],
  pass:["اشتراكات Game Pass","اختر مدة الاشتراك المناسبة"],
  cards:["البطاقات الرقمية","بطاقات الشحن والمنتجات الرقمية"],
+ entertainment:["عالم الترفيه","Netflix وShahid وDisney+ والمزيد من الخدمات"],
  all:["كل منتجات LEVEL UP","تصفح جميع المنتجات المتوفرة"]
 };
 
