@@ -12479,3 +12479,72 @@ footer .wrap {
   from { opacity: 0; transform: translateY(-7px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* LEVEL UP — Bilingual language switch */
+.language-switch {
+  height: 39px !important;
+  min-width: 48px !important;
+  padding: 0 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  border-radius: 20px !important;
+  background: #171321 !important;
+  border: 1px solid rgba(139,108,255,.7) !important;
+  color: #28d7ff !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  cursor: pointer !important;
+  box-shadow: 0 0 10px rgba(139,108,255,.15) !important;
+}
+
+@media(max-width:700px) {
+  .language-switch {
+    height: 34px !important;
+    min-width: 42px !important;
+    padding: 0 7px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* Compact language button */
+header .header-actions .language-switch {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+  letter-spacing: -.4px !important;
+  background: #111116 !important;
+  border: 1px solid rgba(163,106,255,.65) !important;
+  box-shadow: 0 2px 9px rgba(0,0,0,.3) !important;
+}
+
+
+/* LEVEL UP — Unified Galaxy Store Background */
+html,
+body,
+main {
+  background: #080810 !important;
+}
+
+.levelup-intro,
+.latest-offers,
+.lu-subscriptions,
+.lu-entertainment-showcase,
+.lu-mixed-showcase,
+#payments,
+.lu-premium-footer {
+  background: #080810 !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+.lu-premium-footer {
+  border-top: 0 !important;
+}
