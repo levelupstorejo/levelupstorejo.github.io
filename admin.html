@@ -927,18 +927,28 @@ async function issueInvoice(orderId){
 async function deleteOrder(id, number){
   if(!confirm("متأكد من حذف الطلب رقم " + number + "؟")) return;
 
-  const {error} = await db
-    .from("orders")
-    .delete()
-    .eq("id", id);
+  try {
+    const {data, error} = await db
+      .from("orders")
+      .delete()
+      .eq("id", id)
+      .select("id");
 
-  if(error){
-    message("فشل الحذف: " + error.message);
-    return;
+    if(error){
+      message("فشل الحذف: " + error.message);
+      return;
+    }
+
+    if(!data || data.length === 0){
+      message("لم يتم حذف الطلب. تحقق من صلاحيات الحذف في Supabase.");
+      return;
+    }
+
+    message("تم حذف الطلب بنجاح");
+    await loadOrders();
+  } catch(err) {
+    message("تعذر تنفيذ الحذف: " + (err.message || err));
   }
-
-  message("تم حذف الطلب بنجاح");
-  await loadOrders();
 }
 
 async function deleteAllOrders(){
