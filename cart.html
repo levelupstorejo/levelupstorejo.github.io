@@ -385,7 +385,38 @@ body{
  .cliq-logo{width:80px;max-height:43px}
 }
 
-</style>
+
+
+.cliq-copy-toast{
+ position:fixed;
+ z-index:999999;
+ left:50%;
+ bottom:24px;
+ transform:translateX(-50%);
+ background:linear-gradient(110deg,#211447,#102d50);
+ color:#dffaff;
+ border:1px solid rgba(112,228,255,.65);
+ box-shadow:0 0 16px rgba(112,228,255,.16);
+ padding:9px 14px;
+ border-radius:11px;
+ font-size:12px;
+ font-weight:700;
+ text-align:center;
+ width:max-content;
+ max-width:calc(100% - 40px);
+ opacity:1;
+ transition:opacity .25s,transform .25s;
+}
+.cliq-copy-toast.error{
+ background:#291c45;
+ border-color:#b58aff;
+}
+.cliq-copy-toast.hide{
+ opacity:0;
+ transform:translate(-50%,8px);
+}
+
+\n</style>
 </head>
 <body>
 <div class="cart-page">
@@ -494,8 +525,34 @@ function closeCliq(){
 }
 
 async function copyCliqId(){
- try{await navigator.clipboard.writeText("LEVELUP2");alert("تم نسخ LEVELUP2");}
- catch(e){alert("معرّف CliQ: LEVELUP2");}
+ let copied = false;
+ try {
+  await navigator.clipboard.writeText("LEVELUP2");
+  copied = true;
+ } catch(e) {
+  const input = document.createElement("textarea");
+  input.value = "LEVELUP2";
+  input.style.position = "fixed";
+  input.style.opacity = "0";
+  document.body.appendChild(input);
+  input.select();
+  try { copied = document.execCommand("copy"); } catch(err) {}
+  input.remove();
+ }
+
+ let toast = document.getElementById("cliqCopyToast");
+ if (toast) toast.remove();
+
+ toast = document.createElement("div");
+ toast.id = "cliqCopyToast";
+ toast.className = copied ? "cliq-copy-toast" : "cliq-copy-toast error";
+ toast.textContent = copied ? "✓ تم نسخ LEVELUP2 بنجاح" : "تعذّر النسخ، حاول مرة ثانية";
+ document.body.appendChild(toast);
+
+ setTimeout(() => {
+  toast.classList.add("hide");
+  setTimeout(() => toast.remove(), 250);
+ }, 2000);
 }
 
 document.getElementById("paymentProof").addEventListener("change",function(){
