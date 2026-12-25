@@ -87,6 +87,12 @@ small{color:#bbb}
 <div id="dashboard" hidden>
  <section class="card" id="ordersSection">
   <h2>📦 إدارة الطلبات</h2>
+  <button type="button" id="enableOrderNotifications" style="background:linear-gradient(110deg,#713cff,#16cfee)">
+    🔔 تفعيل إشعارات الطلبات
+  </button>
+  <div id="notificationStatus" style="color:#aaa;font-size:13px;margin:5px 0">
+    الإشعارات غير مفعّلة
+  </div>
   <button class="secondary" onclick="loadOrders()">
     🔄 تحديث الطلبات
   </button>
@@ -169,6 +175,103 @@ async function login(){
  await showDashboard();
 }
 
+
+let orderNotificationChannel = null;
+const notifiedOrderIds = new Set();
+let orderSoundContext = null;
+
+async function enableOrderNotifications(){
+  if (!("Notification" in window)) {
+    message("المتصفح لا يدعم إشعارات الهاتف");
+    return;
+  }
+
+  const permission = await Notification.requestPermission();
+  const status = document.getElementById("notificationStatus");
+
+  if(permission !== "granted"){
+    status.textContent = "لم يتم السماح بالإشعارات. افحص إعدادات المتصفح.";
+    return;
+  }
+
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if(AudioContextClass){
+      orderSoundContext = new AudioContextClass();
+      await orderSoundContext.resume();
+    }
+  } catch(e) {}
+
+  status.textContent = "✅ الإشعارات مفعّلة — بانتظار الطلبات الجديدة";
+  document.getElementById("enableOrderNotifications").textContent =
+    "🔔 الإشعارات مفعّلة";
+
+  startOrderRealtime();
+}
+
+function playOrderAlert(){
+  if(!orderSoundContext) return;
+  try {
+    const oscillator = orderSoundContext.createOscillator();
+    const gain = orderSoundContext.createGain();
+    oscillator.connect(gain);
+    gain.connect(orderSoundContext.destination);
+    oscillator.frequency.value = 880;
+    gain.gain.value = 0.12;
+    oscillator.start();
+    oscillator.stop(orderSoundContext.currentTime + 0.22);
+  } catch(e) {}
+}
+
+function startOrderRealtime(){
+  if(orderNotificationChannel) return;
+
+  orderNotificationChannel = db
+    .channel("levelup-admin-new-orders")
+    .on(
+      "postgres_changes",
+      {event:"INSERT", schema:"public", table:"orders"},
+      payload => {
+        const order = payload.new;
+        if(!order || !order.id || notifiedOrderIds.has(order.id)) return;
+
+        notifiedOrderIds.add(order.id);
+
+        const number = order.order_number || order.id;
+        const total = Number(order.total || 0).toFixed(2);
+
+        if(Notification.permission === "granted"){
+          const notification = new Notification("🔔 طلب جديد — LEVEL UP", {
+            body: "طلب رقم: " + number + "\nالإجمالي: " + total + " " + (order.currency || "JOD"),
+            tag: "levelup-order-" + order.id,
+            icon: "assets/level-up-store-logo-transparent.png"
+          });
+
+          notification.onclick = () => {
+            window.focus();
+            notification.close();
+          };
+        }
+
+        playOrderAlert();
+        loadOrders();
+      }
+    )
+    .subscribe(status => {
+      const node = document.getElementById("notificationStatus");
+      if(!node) return;
+
+      if(status === "SUBSCRIBED"){
+        node.textContent = "🟢 متصل — بانتظار الطلبات الجديدة";
+      } else if(status === "CHANNEL_ERROR" || status === "TIMED_OUT"){
+        node.textContent = "⚠️ تعذر الاتصال بإشعارات الطلبات. افحص Realtime في Supabase.";
+      }
+    });
+}
+
+document.getElementById("enableOrderNotifications")
+  .addEventListener("click", enableOrderNotifications);
+
 async function showDashboard(){
  const {data}=await db.auth.getSession();
  if(!data.session || !owner(data.session.user)){
@@ -184,6 +287,10 @@ async function showDashboard(){
 }
 
 async function logout(){
+ if(orderNotificationChannel){
+  await db.removeChannel(orderNotificationChannel);
+  orderNotificationChannel = null;
+ }
  await db.auth.signOut();
  location.reload();
 }
