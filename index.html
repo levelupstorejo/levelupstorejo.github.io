@@ -1122,7 +1122,7 @@ function renderLatestOffers(){
   thumbs = document.createElement("div");
   thumbs.id = "latestOfferThumbs";
   thumbs.className = "latest-offer-thumbs";
-  controls.insertAdjacentElement("afterend", thumbs);
+  section.querySelector(".latest-offer-stage").insertAdjacentElement("afterend", thumbs);
  }
 
  latestOfferIndex = 0;
