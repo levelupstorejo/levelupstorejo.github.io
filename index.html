@@ -291,7 +291,7 @@ footer{
  .section-title{font-size:21px}
 }
 </style>
-<link rel="stylesheet" href="premium.css?v=64">
+<link rel="stylesheet" href="premium.css?v=67">
 
 <style>
 .lu-about-overlay{
@@ -644,6 +644,157 @@ footer{
   <img src="galaxy-x-footer.png" alt="LEVEL UP STORE - GALAXY X وطرق الدفع">
 </section>
 
+
+<nav class="lu-mobile-nav" id="luMobileNav" dir="rtl" aria-label="التنقل الرئيسي">
+ <a href="#levelupIntro" class="lu-mobile-nav-item active" data-mobile-nav="home">
+  <span>⌂</span><small>الرئيسية</small>
+ </a>
+ <button type="button" class="lu-mobile-nav-item" data-mobile-nav="categories">
+  <span>▦</span><small>الأقسام</small>
+ </button>
+ <a href="#latestOffers" class="lu-mobile-nav-item" data-mobile-nav="offers">
+  <span>✦</span><small>العروض</small>
+ </a>
+ <button type="button" class="lu-mobile-nav-item" data-mobile-nav="cart">
+  <span>🛒</span><small>السلة</small>
+ </button>
+</nav>
+
+
+
+<section class="lu-reviews-gallery" id="customerReviews" dir="rtl">
+  <div class="lu-reviews-gallery-heading">
+    <span>REAL CUSTOMER FEEDBACK</span>
+    <h2>آراء زبائننا</h2>
+    <p>تجارب حقيقية وثقة نعتز فيها ❤️</p>
+  </div>
+
+  <div class="lu-gallery-viewer">
+    <button type="button" id="luGalleryPrev" aria-label="التقييم السابق">‹</button>
+    <img id="luGalleryImage" src="assets/customer-reviews/review-01.jpg"
+         alt="تقييم زبون من LEVEL UP" loading="lazy">
+    <button type="button" id="luGalleryNext" aria-label="التقييم التالي">›</button>
+  </div>
+
+  <div class="lu-gallery-count" id="luGalleryCount">1 / 25</div>
+
+  <div class="lu-gallery-lightbox" id="luGalleryLightbox" aria-hidden="true">
+    <button type="button" id="luGalleryClose" aria-label="إغلاق">×</button>
+    <img id="luGalleryZoom" alt="صورة تقييم الزبون">
+  </div>
+</section>
+
+<script id="luReviewsGalleryScript">
+(() => {
+ const images = [
+  "assets/customer-reviews/review-01.jpg",
+  "assets/customer-reviews/review-02.jpg",
+  "assets/customer-reviews/review-03.jpg",
+  "assets/customer-reviews/review-04.jpg",
+  "assets/customer-reviews/review-05.jpg",
+  "assets/customer-reviews/review-06.jpg",
+  "assets/customer-reviews/review-07.jpg",
+  "assets/customer-reviews/review-08.jpg",
+  "assets/customer-reviews/review-09.jpg",
+  "assets/customer-reviews/review-10.jpg",
+  "assets/customer-reviews/review-11.jpg",
+  "assets/customer-reviews/review-12.jpg",
+  "assets/customer-reviews/review-13.jpg",
+  "assets/customer-reviews/review-14.jpg",
+  "assets/customer-reviews/review-15.jpg",
+  "assets/customer-reviews/review-16.jpg",
+  "assets/customer-reviews/review-17.jpg",
+  "assets/customer-reviews/review-18.jpg",
+  "assets/customer-reviews/review-19.jpg",
+  "assets/customer-reviews/review-20.jpg",
+  "assets/customer-reviews/review-21.jpg",
+  "assets/customer-reviews/review-22.jpg",
+  "assets/customer-reviews/review-23.jpg",
+  "assets/customer-reviews/review-24.jpg",
+  "assets/customer-reviews/review-25.jpg"
+ ];
+ const image = document.getElementById("luGalleryImage");
+ const count = document.getElementById("luGalleryCount");
+ const lightbox = document.getElementById("luGalleryLightbox");
+ const zoom = document.getElementById("luGalleryZoom");
+ if (!image || image.dataset.ready) return;
+ image.dataset.ready = "1";
+
+ let current = 0;
+ let touchStart = 0;
+
+ function show(index) {
+   current = (index + images.length) % images.length;
+   image.src = images[current];
+   count.textContent = (current + 1) + " / " + images.length;
+ }
+
+ document.getElementById("luGalleryPrev").addEventListener("click", () => show(current - 1));
+ document.getElementById("luGalleryNext").addEventListener("click", () => show(current + 1));
+
+ image.addEventListener("click", () => {
+   zoom.src = images[current];
+   lightbox.classList.add("is-open");
+   lightbox.setAttribute("aria-hidden", "false");
+ });
+
+ function closeZoom() {
+   lightbox.classList.remove("is-open");
+   lightbox.setAttribute("aria-hidden", "true");
+ }
+ document.getElementById("luGalleryClose").addEventListener("click", closeZoom);
+ lightbox.addEventListener("click", e => {
+   if (e.target === lightbox) closeZoom();
+ });
+
+ image.addEventListener("touchstart", e => {
+   touchStart = e.changedTouches[0].screenX;
+ }, {passive:true});
+
+ image.addEventListener("touchend", e => {
+   const delta = e.changedTouches[0].screenX - touchStart;
+   if (Math.abs(delta) > 45) show(current + (delta < 0 ? 1 : -1));
+ }, {passive:true});
+
+
+ let autoTimer = null;
+
+ function startAutoPlay() {
+   clearInterval(autoTimer);
+   if (document.hidden || lightbox.classList.contains("is-open")) return;
+   autoTimer = setInterval(() => show(current + 1), 4000);
+ }
+
+ function stopAutoPlay() {
+   clearInterval(autoTimer);
+   autoTimer = null;
+ }
+
+ document.getElementById("luGalleryPrev").addEventListener("click", startAutoPlay);
+ document.getElementById("luGalleryNext").addEventListener("click", startAutoPlay);
+
+ document.addEventListener("visibilitychange", startAutoPlay);
+
+ const originalCloseZoom = closeZoom;
+ closeZoom = function() {
+   originalCloseZoom();
+   startAutoPlay();
+ };
+
+ stopAutoPlay();
+ startAutoPlay();
+
+ document.addEventListener("keydown", e => {
+   if (lightbox.classList.contains("is-open")) {
+     if (e.key === "Escape") closeZoom();
+     return;
+   }
+   if (e.key === "ArrowLeft") show(current + 1);
+   if (e.key === "ArrowRight") show(current - 1);
+ });
+})();
+</script>
+
 <footer class="lu-premium-footer" id="storeFooter">
  <div class="lu-footer-inner">
 
@@ -953,7 +1104,13 @@ function renderLatestOffers(){
  const dots = document.getElementById("offerDots");
  const controls = document.querySelector("#latestOffers .latest-offer-controls");
 
- const offers = [...allProducts].filter(p => currentPrice(p) < Number(p.price || 0));
+ const discountedOffers = [...allProducts].filter(
+  p => currentPrice(p) < Number(p.price || 0)
+ );
+ const hasDiscountedOffers = discountedOffers.length > 0;
+ const offers = hasDiscountedOffers
+  ? discountedOffers
+  : [...allProducts].slice(0, 8);
 
  if(!offers.length){
   section.style.display = "none";
@@ -963,6 +1120,19 @@ function renderLatestOffers(){
  }
 
  section.style.display = "";
+ const sectionTitle = section.querySelector(".section-title");
+ const sectionSub = section.querySelector(".section-sub");
+
+ if(sectionTitle){
+  sectionTitle.textContent = hasDiscountedOffers
+   ? "🔥 عروض LEVEL UP"
+   : "✨ مختارات LEVEL UP";
+ }
+ if(sectionSub){
+  sectionSub.textContent = hasDiscountedOffers
+   ? "LEVEL UP EXCLUSIVE OFFERS"
+   : "أحدث الألعاب والاشتراكات المختارة إلك";
+ }
 
  let thumbs = document.getElementById("latestOfferThumbs");
  if(!thumbs){
@@ -1949,6 +2119,29 @@ if ("serviceWorker" in navigator) {
 
   output.textContent = jokes[next];
   button.textContent = "😂 سر ثاني";
+ });
+})();
+</script>
+
+
+<script>
+(() => {
+ const nav = document.getElementById("luMobileNav");
+ if (!nav) return;
+
+ nav.querySelector('[data-mobile-nav="categories"]').addEventListener("click", () => {
+  document.getElementById("headerMenuBtn").click();
+ });
+
+ nav.querySelector('[data-mobile-nav="cart"]').addEventListener("click", () => {
+  openCart();
+ });
+
+ nav.querySelectorAll('a[data-mobile-nav]').forEach(link => {
+  link.addEventListener("click", () => {
+   nav.querySelectorAll(".lu-mobile-nav-item").forEach(item => item.classList.remove("active"));
+   link.classList.add("active");
+  });
  });
 })();
 </script>

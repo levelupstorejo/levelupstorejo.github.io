@@ -12818,3 +12818,552 @@ main {
   }
 }
 
+
+/* LEVEL UP — MOBILE BOTTOM NAV */
+.lu-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  body {
+    padding-bottom: 78px !important;
+  }
+
+  .lu-mobile-nav {
+    position: fixed !important;
+    z-index: 9998 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    align-items: center !important;
+    min-height: 66px !important;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom)) !important;
+    background: rgba(8, 7, 19, .96) !important;
+    border-top: 1px solid rgba(151, 103, 255, .48) !important;
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, .48) !important;
+    backdrop-filter: blur(18px) !important;
+  }
+
+  .lu-mobile-nav-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    padding: 4px 2px !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #a8a2bd !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .lu-mobile-nav-item > span {
+    font-size: 22px !important;
+    line-height: 1.15 !important;
+  }
+
+  .lu-mobile-nav-item small {
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+  }
+
+  .lu-mobile-nav-item.active {
+    color: #20dfff !important;
+    text-shadow: 0 0 12px rgba(32, 223, 255, .4);
+  }
+
+  .lu-mobile-nav-item.active > span {
+    color: #a987ff !important;
+  }
+}
+
+/* LEVEL UP — FIX MOBILE OFFER SPACING */
+@media (max-width:700px) {
+  #latestOffers .offer-info {
+    margin-top: -32px !important;
+    padding: 4px 16px 14px !important;
+    gap: 4px !important;
+  }
+
+  #latestOffers .offer-info .offer-game-title {
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 auto 5px !important;
+    padding: 0 !important;
+  }
+
+  #latestOffers .offer-info .offer-game-title img {
+    max-height: 58px !important;
+  }
+
+  #latestOffers .offer-info h3 {
+    margin: 0 0 5px !important;
+  }
+
+  #latestOffers .offer-prices {
+    margin: 2px 0 5px !important;
+  }
+
+  #latestOffers .offer-hero-actions {
+    margin-top: 2px !important;
+  }
+}
+
+/* LEVEL UP — PREMIUM SUBSCRIPTION SHOWCASE */
+#subscriptionShowcase {
+  padding-top: 22px !important;
+}
+
+#subscriptionShowcase .section-head {
+  text-align: center !important;
+  margin-bottom: 18px !important;
+}
+
+#subscriptionShowcase .section-title {
+  font-size: clamp(19px, 4vw, 27px) !important;
+  line-height: 1.35 !important;
+}
+
+#subscriptionShowcase .section-sub {
+  font-size: 13px !important;
+  color: #aaa5bc !important;
+}
+
+#subscriptionShowcase .lu-subscription-track {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  direction: rtl !important;
+  overflow: visible !important;
+  padding: 12px 2px 18px !important;
+}
+
+#subscriptionShowcase .lu-square-subscription {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 0 10px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(151, 111, 255, .55) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(160deg, #17142a, #080b18 75%) !important;
+  box-shadow: 0 5px 18px rgba(90, 55, 180, .16) !important;
+  color: #fff !important;
+  text-align: center !important;
+}
+
+#subscriptionShowcase .lu-square-image {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 105px !important;
+  padding: 8px !important;
+  background: #10152b !important;
+  overflow: hidden !important;
+}
+
+#subscriptionShowcase .lu-square-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+#subscriptionShowcase .lu-square-name {
+  display: -webkit-box !important;
+  min-height: 42px !important;
+  margin: 8px 5px 3px !important;
+  overflow: hidden !important;
+  color: #f7f4ff !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1.5 !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+}
+
+#subscriptionShowcase .lu-square-price {
+  display: block !important;
+  margin-top: auto !important;
+  color: #20dfff !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  direction: ltr !important;
+}
+
+#subscriptionShowcase #showAllSubscriptions {
+  padding: 10px 20px !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
+  background: linear-gradient(110deg, #7a3fff, #16c9ed) !important;
+}
+
+@media (max-width: 700px) {
+  #subscriptionShowcase .lu-subscription-track {
+    gap: 8px !important;
+  }
+
+  #subscriptionShowcase .lu-square-image {
+    height: 82px !important;
+  }
+
+  #subscriptionShowcase .lu-square-name {
+    font-size: 10px !important;
+    min-height: 36px !important;
+    margin: 6px 3px 2px !important;
+  }
+
+  #subscriptionShowcase .lu-square-price {
+    font-size: 11px !important;
+  }
+}
+
+
+/* LEVEL UP CUSTOMER REVIEWS GALAXY */
+.lu-reviews-section{
+ direction:rtl;
+ width:min(1120px,calc(100% - 32px));
+ margin:34px auto 30px;
+ padding:25px 18px 22px;
+ border:1px solid rgba(145,120,255,.25);
+ border-radius:22px;
+ background:radial-gradient(ellipse at 50% 0%,rgba(105,70,190,.16),transparent 65%),#0c0b18;
+ box-shadow:0 12px 35px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.035);
+ color:#fff;
+}
+.lu-reviews-heading{text-align:center;margin-bottom:20px}
+.lu-reviews-kicker{font-size:10px;letter-spacing:2px;color:#70e4ff;font-weight:800}
+.lu-reviews-heading h2{margin:7px 0;color:#fff;font-size:25px;font-weight:900}
+.lu-reviews-heading p{margin:0;color:#aeb0c8;font-size:13px}
+.lu-reviews-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;color:#c9c8e0;font-size:12px}
+.lu-reviews-controls{display:flex;gap:7px}
+.lu-reviews-controls button,
+.lu-review-lightbox-prev,.lu-review-lightbox-next,.lu-review-close{
+ display:grid;place-items:center;border:1px solid rgba(112,228,255,.4);
+ background:#17152a;color:#83eaff;border-radius:10px;width:34px;height:34px;
+ font-size:23px;cursor:pointer;
+}
+.lu-reviews-track{display:flex;gap:13px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#7255c9 #17152a;padding:3px 2px 13px}
+.lu-review-card{flex:0 0 245px;height:190px;padding:7px;overflow:hidden;scroll-snap-align:start;border-radius:15px;border:1px solid rgba(145,120,255,.35);background:linear-gradient(145deg,#21183c,#101426);cursor:zoom-in;transition:transform .2s,border-color .2s}
+.lu-review-card:hover{transform:translateY(-3px);border-color:#70e4ff}
+.lu-review-card img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px;background:#fff}
+.lu-review-lightbox{display:none;position:fixed;inset:0;z-index:999999;background:rgba(4,4,12,.94);align-items:center;justify-content:center;padding:55px 55px 65px}
+.lu-review-lightbox.is-open{display:flex}
+.lu-review-lightbox>img{max-width:min(900px,100%);max-height:82vh;object-fit:contain;border-radius:12px;background:#fff;box-shadow:0 0 35px rgba(112,228,255,.12)}
+.lu-review-close{position:absolute;top:15px;right:15px;font-size:28px}
+.lu-review-lightbox-prev,.lu-review-lightbox-next{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:44px;font-size:29px}
+.lu-review-lightbox-prev{left:10px}.lu-review-lightbox-next{right:10px}
+.lu-review-counter{position:absolute;bottom:18px;color:#c9c8e0;font-size:12px}
+@media(max-width:700px){
+ .lu-reviews-section{width:calc(100% - 22px);margin:24px auto;padding:20px 12px 16px;border-radius:17px}
+ .lu-reviews-heading h2{font-size:21px}
+ .lu-review-card{flex-basis:205px;height:165px}
+ .lu-review-lightbox{padding:55px 38px}
+ .lu-review-lightbox>img{max-height:78vh}
+ .lu-review-lightbox-prev,.lu-review-lightbox-next{width:32px;height:38px}
+}
+
+/* LEVEL UP — Compact Customer Reviews */
+.lu-reviews-section {
+  margin: 16px auto 18px !important;
+  padding: 14px 12px !important;
+  border-radius: 16px !important;
+}
+
+.lu-reviews-heading {
+  margin-bottom: 10px !important;
+}
+
+.lu-reviews-kicker {
+  font-size: 8px !important;
+}
+
+.lu-reviews-heading h2 {
+  font-size: 19px !important;
+  margin: 4px 0 !important;
+}
+
+.lu-reviews-heading p {
+  font-size: 11px !important;
+}
+
+.lu-reviews-toolbar {
+  margin-bottom: 7px !important;
+  font-size: 10px !important;
+}
+
+.lu-reviews-controls button {
+  width: 29px !important;
+  height: 29px !important;
+  font-size: 19px !important;
+}
+
+.lu-reviews-track {
+  gap: 9px !important;
+  padding-bottom: 8px !important;
+}
+
+.lu-review-card {
+  flex: 0 0 235px !important;
+  height: 105px !important;
+  padding: 4px !important;
+  border-radius: 11px !important;
+}
+
+.lu-review-card img {
+  border-radius: 7px !important;
+  object-fit: contain !important;
+}
+
+@media(max-width:700px) {
+  .lu-reviews-section {
+    width: calc(100% - 24px) !important;
+    margin: 14px auto 16px !important;
+    padding: 12px 10px !important;
+  }
+
+  .lu-reviews-heading h2 {
+    font-size: 18px !important;
+  }
+
+  .lu-review-card {
+    flex-basis: 220px !important;
+    height: 98px !important;
+  }
+}
+
+/* LEVEL UP — Reviews Single Clean Slider */
+.lu-reviews-section {
+  width: calc(100% - 28px) !important;
+  max-width: 620px !important;
+  margin: 14px auto 20px !important;
+  padding: 15px 12px !important;
+  border-radius: 17px !important;
+}
+
+.lu-reviews-heading {
+  margin-bottom: 12px !important;
+}
+
+.lu-reviews-heading h2 {
+  font-size: 20px !important;
+  margin: 4px 0 !important;
+}
+
+.lu-reviews-heading p {
+  font-size: 11px !important;
+}
+
+.lu-reviews-toolbar {
+  margin-bottom: 9px !important;
+}
+
+.lu-reviews-track {
+  direction: ltr !important;
+  display: flex !important;
+  gap: 10px !important;
+  overflow-x: auto !important;
+  scroll-snap-type: x mandatory !important;
+  scroll-padding: 0 !important;
+  padding: 3px 0 9px !important;
+}
+
+.lu-review-card {
+  direction: rtl !important;
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 3 / 1 !important;
+  padding: 5px !important;
+  scroll-snap-align: center !important;
+  border-radius: 13px !important;
+  background: #111020 !important;
+}
+
+.lu-review-card img {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  object-fit: contain !important;
+  background: #fff !important;
+  border-radius: 8px !important;
+}
+
+@media(max-width:700px) {
+  .lu-reviews-section {
+    width: calc(100% - 24px) !important;
+    padding: 13px 10px !important;
+  }
+
+  .lu-review-card {
+    flex-basis: 100% !important;
+    aspect-ratio: 2.8 / 1 !important;
+  }
+}
+
+
+/* LEVEL UP — Frameless Customer Reviews Gallery */
+.lu-reviews-gallery {
+  direction: rtl;
+  width: min(760px, calc(100% - 30px));
+  margin: 24px auto 28px;
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #fff;
+  text-align: center;
+}
+
+.lu-reviews-gallery-heading {
+  margin: 0 0 15px;
+}
+
+.lu-reviews-gallery-heading span {
+  color: #70e4ff;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.lu-reviews-gallery-heading h2 {
+  color: #fff;
+  font-size: 21px;
+  font-weight: 900;
+  margin: 5px 0;
+}
+
+.lu-reviews-gallery-heading p {
+  color: #b9bad2;
+  font-size: 12px;
+  margin: 0;
+}
+
+.lu-gallery-viewer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 100px;
+}
+
+.lu-gallery-viewer > img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 90px);
+  max-height: 36vh;
+  object-fit: contain;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  cursor: zoom-in;
+}
+
+.lu-gallery-viewer > button {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 36px;
+  border: 1px solid rgba(112,228,255,.45);
+  border-radius: 10px;
+  background: transparent;
+  color: #70e4ff;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.lu-gallery-count {
+  margin-top: 9px;
+  color: #a9a4c7;
+  font-size: 11px;
+  direction: ltr;
+}
+
+.lu-gallery-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(3,3,10,.97);
+  align-items: center;
+  justify-content: center;
+  padding: 48px 14px;
+}
+
+.lu-gallery-lightbox.is-open {
+  display: flex;
+}
+
+.lu-gallery-lightbox img {
+  max-width: 100%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: transparent;
+}
+
+.lu-gallery-lightbox button {
+  position: absolute;
+  top: 14px;
+  right: 17px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(112,228,255,.5);
+  border-radius: 50%;
+  background: #151326;
+  color: #70e4ff;
+  font-size: 25px;
+}
+
+@media(max-width:700px) {
+  .lu-reviews-gallery {
+    width: calc(100% - 24px);
+    margin: 20px auto 23px;
+  }
+
+  .lu-reviews-gallery-heading h2 {
+    font-size: 19px;
+  }
+
+  .lu-gallery-viewer {
+    gap: 7px;
+  }
+
+  .lu-gallery-viewer > img {
+    max-width: calc(100% - 76px);
+    max-height: 32vh;
+  }
+
+  .lu-gallery-viewer > button {
+    flex-basis: 29px;
+    width: 29px;
+    height: 33px;
+  }
+}
+
+/* LEVEL UP — Premium Frame Around Review Image */
+.lu-gallery-viewer > img {
+  padding: 5px !important;
+  border: 2px solid transparent !important;
+  border-radius: 15px !important;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, #9b55ff, #27d9ff, #9b55ff) border-box !important;
+  box-shadow:
+    0 0 0 1px rgba(150,100,255,.16),
+    0 0 14px rgba(119,75,255,.22) !important;
+  box-sizing: border-box !important;
+}
+
