@@ -645,23 +645,6 @@ footer{
 </section>
 
 
-<nav class="lu-mobile-nav" id="luMobileNav" dir="rtl" aria-label="التنقل الرئيسي">
- <a href="#levelupIntro" class="lu-mobile-nav-item active" data-mobile-nav="home">
-  <span>⌂</span><small>الرئيسية</small>
- </a>
- <button type="button" class="lu-mobile-nav-item" data-mobile-nav="categories">
-  <span>▦</span><small>الأقسام</small>
- </button>
- <a href="#latestOffers" class="lu-mobile-nav-item" data-mobile-nav="offers">
-  <span>✦</span><small>العروض</small>
- </a>
- <button type="button" class="lu-mobile-nav-item" data-mobile-nav="cart">
-  <span>🛒</span><small>السلة</small>
- </button>
-</nav>
-
-
-
 <section class="lu-reviews-gallery" id="customerReviews" dir="rtl">
   <div class="lu-reviews-gallery-heading">
     <span>REAL CUSTOMER FEEDBACK</span>
@@ -2124,27 +2107,7 @@ if ("serviceWorker" in navigator) {
 </script>
 
 
-<script>
-(() => {
- const nav = document.getElementById("luMobileNav");
- if (!nav) return;
 
- nav.querySelector('[data-mobile-nav="categories"]').addEventListener("click", () => {
-  document.getElementById("headerMenuBtn").click();
- });
-
- nav.querySelector('[data-mobile-nav="cart"]').addEventListener("click", () => {
-  openCart();
- });
-
- nav.querySelectorAll('a[data-mobile-nav]').forEach(link => {
-  link.addEventListener("click", () => {
-   nav.querySelectorAll(".lu-mobile-nav-item").forEach(item => item.classList.remove("active"));
-   link.classList.add("active");
-  });
- });
-})();
-</script>
 
 </body>
 </html>
