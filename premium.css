@@ -13303,3 +13303,106 @@ main {
   box-sizing: border-box !important;
 }
 
+
+
+/* LEVEL UP — Cinematic offer transitions */
+#latestOffers .latest-offer-card {
+  animation: none !important;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+#latestOffers .latest-offer-card.offer-slide-enter {
+  z-index: 2 !important;
+  animation: luOfferCinematicIn .68s cubic-bezier(.16,1,.3,1) both !important;
+}
+
+#latestOffers .latest-offer-card.offer-slide-enter-prev {
+  --lu-offer-start-x: -48px;
+}
+
+#latestOffers .latest-offer-card.offer-slide-enter-next {
+  --lu-offer-start-x: 48px;
+}
+
+#latestOffers .latest-offer-card.offer-slide-exit {
+  z-index: 1 !important;
+  pointer-events: none !important;
+  animation: luOfferCinematicOut .58s cubic-bezier(.4,0,.2,1) both !important;
+}
+
+#latestOffers .offer-slide-enter .offer-image img {
+  animation: luOfferImageReveal .9s cubic-bezier(.16,1,.3,1) both !important;
+}
+
+#latestOffers .offer-slide-enter .offer-info {
+  animation: luOfferInfoReveal .65s .08s cubic-bezier(.16,1,.3,1) both !important;
+}
+
+@keyframes luOfferCinematicIn {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--lu-offer-start-x, 48px), 0, 0) scale(.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes luOfferCinematicOut {
+  from { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+  to { opacity: 0; transform: translate3d(-24px,0,0) scale(.99); }
+}
+
+@keyframes luOfferImageReveal {
+  from { transform: scale(1.07); filter: brightness(.72); }
+  to { transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes luOfferInfoReveal {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #latestOffers .latest-offer-card,
+  #latestOffers .offer-slide-enter,
+  #latestOffers .offer-slide-exit,
+  #latestOffers .offer-slide-enter .offer-image img,
+  #latestOffers .offer-slide-enter .offer-info {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* LEVEL UP — True overlapping cinematic slides */
+#latestOffers .latest-offer-stage {
+  display: grid !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+#latestOffers #latestOfferSlides {
+  display: grid !important;
+  position: relative !important;
+  width: 100% !important;
+  overflow: hidden !important;
+}
+
+#latestOffers .latest-offer-card {
+  grid-area: 1 / 1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  align-self: stretch !important;
+  animation: none !important;
+}
+
+#latestOffers .latest-offer-card.offer-slide-enter {
+  z-index: 3 !important;
+}
+
+#latestOffers .latest-offer-card.offer-slide-exit {
+  z-index: 2 !important;
+}
+

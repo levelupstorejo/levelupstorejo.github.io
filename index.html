@@ -1188,20 +1188,60 @@ function renderLatestOffers(){
    </button>`;
  }).join("");
 
- function show(index){
-  latestOfferIndex = (index + offers.length) % offers.length;
 
-  slides.querySelectorAll("[data-offer-slide]").forEach((el,i) => {
-   if(i === latestOfferIndex){
-    el.style.setProperty("display", "block", "important");
-    el.classList.remove("offer-slide-enter");
-    void el.offsetWidth;
-    el.classList.add("offer-slide-enter");
-   }else{
-    el.classList.remove("offer-slide-enter");
-    el.style.setProperty("display", "none", "important");
+ let offerTransitionTimer = null;
+
+ function show(index, direction = 1){
+  const previousIndex = latestOfferIndex;
+  const nextIndex = (index + offers.length) % offers.length;
+  const cards = [...slides.querySelectorAll("[data-offer-slide]")];
+  const previousCard = cards[previousIndex];
+  const nextCard = cards[nextIndex];
+
+  clearTimeout(offerTransitionTimer);
+
+  cards.forEach(card => {
+   card.classList.remove(
+    "offer-slide-enter",
+    "offer-slide-exit",
+    "offer-slide-enter-next",
+    "offer-slide-enter-prev"
+   );
+  });
+
+  if(previousIndex !== nextIndex && previousCard){
+   previousCard.classList.add("offer-slide-exit");
+  }
+
+  latestOfferIndex = nextIndex;
+
+  cards.forEach((card, i) => {
+   if(i !== previousIndex && i !== nextIndex){
+    card.style.setProperty("display", "none", "important");
    }
   });
+
+  if(nextCard){
+   nextCard.style.setProperty("display", "block", "important");
+   nextCard.classList.add(
+    "offer-slide-enter",
+    direction < 0 ? "offer-slide-enter-prev" : "offer-slide-enter-next"
+   );
+  }
+
+  offerTransitionTimer = setTimeout(() => {
+   cards.forEach((card, i) => {
+    if(i !== latestOfferIndex){
+     card.style.setProperty("display", "none", "important");
+    }
+    card.classList.remove(
+     "offer-slide-enter",
+     "offer-slide-exit",
+     "offer-slide-enter-next",
+     "offer-slide-enter-prev"
+    );
+   });
+  }, 680);
 
   dots.querySelectorAll("button").forEach((el,i) => {
    el.classList.toggle("active", i === latestOfferIndex);
@@ -1212,8 +1252,8 @@ function renderLatestOffers(){
   });
  }
 
- document.getElementById("offerPrev").onclick = () => show(latestOfferIndex - 1);
- document.getElementById("offerNext").onclick = () => show(latestOfferIndex + 1);
+ document.getElementById("offerPrev").onclick = () => show(latestOfferIndex - 1, -1);
+ document.getElementById("offerNext").onclick = () => show(latestOfferIndex + 1, 1);
 
  dots.querySelectorAll("button").forEach(btn => {
   btn.onclick = () => show(Number(btn.dataset.offerDot));
