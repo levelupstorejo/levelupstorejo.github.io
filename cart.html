@@ -221,6 +221,170 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#30205c,transparent 4
   }
 }
 
+
+/* CliQ payment window */
+.cliq-overlay{display:none;position:fixed;inset:0;z-index:99999;background:#050510eF;align-items:center;justify-content:center;padding:16px}
+.cliq-overlay.show{display:flex}
+.cliq-modal{width:100%;max-width:440px;max-height:90vh;overflow:auto;background:#14142b;color:white;padding:22px;border:1px solid #8068e8;border-radius:20px}
+.cliq-modal h2{color:#70e4ff}
+.cliq-modal p{line-height:1.7;color:#ccc}
+.cliq-id{padding:15px;background:#252044;border-radius:12px;font-size:22px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
+.cliq-modal input{width:100%;margin:12px 0;padding:12px;background:#22223a;color:white;border-radius:10px}
+.cliq-total{font-size:23px;color:#70e4ff;font-weight:bold;margin:18px 0}
+.cliq-preview{display:none;width:100%;max-height:200px;object-fit:contain;margin-top:10px}
+.cliq-buttons{display:flex;gap:10px;margin-top:15px}
+.cliq-buttons button{flex:1;padding:14px;border:0;border-radius:10px;font-weight:bold}
+.cliq-send{background:linear-gradient(90deg,#7655ed,#28bde8);color:white}
+.cliq-cancel{background:#30304a;color:white}
+
+/* LEVEL UP GALAXY PREMIUM */
+body{
+ background:
+ radial-gradient(ellipse at 50% -12%,rgba(123,76,255,.28),transparent 48%),
+ radial-gradient(ellipse at 100% 45%,rgba(0,195,255,.08),transparent 40%),
+ #070711;
+ background-attachment:fixed;
+}
+.cart-page{max-width:790px}
+.cart-title{font-size:29px;font-weight:900;text-shadow:0 0 24px rgba(130,95,255,.28)}
+.cart-box{
+ background:linear-gradient(145deg,rgba(24,23,48,.97),rgba(10,12,27,.98));
+ border:1px solid rgba(153,125,255,.38);
+ border-radius:25px;
+ box-shadow:0 22px 65px #0006;
+}
+.cart-row{padding:20px 0;border-color:#9781ff29}
+.cart-product-head{
+ padding:10px;border:1px solid #8b77ff29;border-radius:17px;
+ background:linear-gradient(110deg,#845eff17,#2dbfff09);
+}
+.cart-product-image,.cart-product-placeholder{
+ width:100px;height:100px;flex-basis:100px;border-radius:15px;
+ border:1px solid #6adfff55;
+}
+.cart-product-info strong{font-size:16px}
+.cart-price{font-size:18px}
+.total{
+ border:1px solid #5bd2ff55;
+ background:linear-gradient(115deg,#32c3ff20,#8b5bff25);
+ border-radius:17px;padding:20px 15px;
+ box-shadow:0 8px 25px #0003;
+}
+.customer-fields{
+ background:linear-gradient(145deg,#1e1b39dd,#0d0f1ff2);
+ border-color:#9778ff55;box-shadow:inset 0 1px #ffffff09;
+}
+.customer-heading{color:#80e6ff}
+.customer-fields input:focus,.customer-fields textarea:focus{
+ border-color:#6bdfff;
+ box-shadow:0 0 0 3px #4ccfff1a;
+}
+.actions .buy{
+ background:linear-gradient(105deg,#a17aff,#65bfff 52%,#54e5ef);
+ box-shadow:0 9px 28px #5b8bff38;
+}
+.actions .back{background:#23223e;border-color:#9b72ff55}
+.cliq-overlay{
+ background:#03040de0;backdrop-filter:blur(16px);padding:15px;
+}
+.cliq-modal{
+ width:min(100%,450px);padding:25px 21px;border-radius:25px;
+ border:1px solid #9677ff70;
+ background:radial-gradient(ellipse at 50% 0%,#7952ff33,transparent 48%),linear-gradient(150deg,#19182f,#0b0d1c 80%);
+ box-shadow:0 25px 90px #000a,0 0 40px #7053ff22;
+}
+.cliq-modal h2{text-align:center;font-size:23px;font-weight:900;color:#91eaff}
+.cliq-modal p{text-align:center;font-size:13px;color:#b9bad2}
+.cliq-id{
+ margin-top:17px;padding:17px;border:1px solid #64daff66;
+ border-radius:17px;background:linear-gradient(110deg,#694cd238,#23a7d121);
+ color:white;font-size:23px;letter-spacing:1px;
+}
+.cliq-id button{
+ padding:9px 14px;border:1px solid #6fddff66;border-radius:10px;
+ background:#48b7dc20;color:#8deaff;font-weight:bold;
+}
+.cliq-total{
+ margin:17px 0;padding:17px 12px;text-align:center;
+ border-radius:15px;border:1px solid #9677ff55;
+ background:#7553d21c;color:#8deaff;font-size:23px;
+}
+.cliq-modal label{display:block;margin:18px 0 9px;color:#e4e1ff;font-weight:bold}
+.cliq-modal input[type=file]{
+ display:block;width:100%;padding:15px;border:1px dashed #6dd6ff77;
+ border-radius:15px;background:#2f365844;color:#ddd;font-size:13px;
+}
+.cliq-preview{
+ width:100%;max-height:230px;object-fit:contain;margin-top:13px;
+ padding:7px;border-radius:15px;border:1px solid #69dcff40;background:#080a16;
+}
+.cliq-buttons{gap:11px;margin-top:20px}
+.cliq-buttons button{min-height:52px;border-radius:14px;font-size:14px}
+.cliq-send{background:linear-gradient(105deg,#9d72ff,#39c8ed);color:#080817}
+.cliq-cancel{border:1px solid #9780ff40!important;background:#22223b;color:#e5e2ff}
+@media(max-width:600px){
+ .cart-title{font-size:24px}
+ .cart-box{border-radius:20px}
+ .cart-product-image,.cart-product-placeholder{width:84px;height:84px;flex-basis:84px}
+ .cart-product-info strong{font-size:14px}
+ .cliq-modal{padding:22px 17px;border-radius:21px}
+ .cliq-id{font-size:20px}
+ .cliq-total{font-size:21px}
+}
+
+
+/* CliQ compact bank payment */
+.cliq-modal{
+ max-width:390px;
+ padding:18px 16px;
+ border-radius:19px;
+}
+.cliq-logo{
+ display:block;
+ width:88px;
+ max-height:48px;
+ object-fit:contain;
+ margin:0 auto 9px;
+}
+.cliq-modal h2{
+ font-size:20px;
+ margin:5px 0 10px;
+}
+.cliq-bank{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:8px;
+ margin:0 auto 12px;
+ padding:9px 12px;
+ border:1px solid rgba(145,234,255,.25);
+ border-radius:11px;
+ background:rgba(112,228,255,.07);
+ color:#fff;
+ font-size:14px;
+ font-weight:800;
+}
+.cliq-bank-en{
+ color:#91eaff;
+ font-size:12px;
+}
+.cliq-modal p{font-size:12px;line-height:1.5}
+.cliq-id{padding:11px 12px;font-size:19px}
+.cliq-total{margin:12px 0;padding:11px;font-size:20px}
+.cliq-modal label{margin:13px 0 7px;font-size:13px}
+.cliq-modal input[type=file]{padding:9px;margin:8px 0}
+.cliq-buttons{gap:8px;margin-top:13px}
+.cliq-buttons button{
+ min-height:44px;
+ padding:9px 7px;
+ border-radius:11px;
+ font-size:12px;
+}
+@media(max-width:420px){
+ .cliq-modal{width:calc(100% - 28px);padding:16px 13px}
+ .cliq-logo{width:80px;max-height:43px}
+}
+
 </style>
 </head>
 <body>
@@ -248,6 +412,29 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#30205c,transparent 4
 </div>
 </div>
 </div>
+
+<div class="cliq-overlay" id="cliqOverlay">
+ <div class="cliq-modal">
+  <img class="cliq-logo" src="assets/cliq-official-original.png" alt="CliQ">
+  <h2>الدفع عبر CliQ</h2>
+  <div class="cliq-bank">
+   <span>البنك العربي</span>
+   <span class="cliq-bank-en">Arab Bank</span>
+  </div>
+  <p>حوّل المبلغ إلى معرّف CliQ التالي:</p>
+  <div class="cliq-id"><span>LEVELUP2</span><button type="button" onclick="copyCliqId()">نسخ</button></div>
+  <div class="cliq-total" id="cliqTotal"></div>
+  <label for="paymentProof">صورة إثبات الدفع *</label>
+  <input type="file" id="paymentProof" accept="image/*">
+  <img id="paymentPreview" class="cliq-preview" alt="معاينة الإثبات">
+  <p>صورة فقط، الحد الأقصى 5MB.</p>
+  <div class="cliq-buttons">
+   <button class="cliq-cancel" type="button" onclick="closeCliq()">رجوع</button>
+   <button class="cliq-send" id="confirmPayment" type="button" onclick="sendCliqOrder()">تأكيد الدفع وإرسال الطلب</button>
+  </div>
+ </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://miiuhfafabjwtiirirpk.supabase.co";
@@ -287,160 +474,121 @@ function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function quantity(i,n){if(!cart[i])return;cart[i].qty=(Number(cart[i].qty)||1)+n;if(cart[i].qty<=0)cart.splice(i,1);save()}
 function removeItem(i){cart.splice(i,1);save()}
 
-async function checkout(){
- if(!cart.length){
-  alert("السلة فارغة");
-  return;
- }
 
+function checkout(){
+ if(!cart.length){alert("السلة فارغة");return;}
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ if(!name){alert("يرجى كتابة الاسم الكامل.");return;}
+ if(!/^[0-9]{7,15}$/.test(phone.replace(/[^0-9]/g,""))){
+  alert("يرجى إدخال رقم هاتف صحيح.");return;
+ }
+ const total=cart.reduce((sum,p)=>sum+Number(p.price)*Number(p.qty),0);
+ document.getElementById("cliqTotal").textContent="المبلغ المطلوب: "+money(total)+" JOD";
+ document.getElementById("cliqOverlay").classList.add("show");
+}
+
+function closeCliq(){
+ const b=document.getElementById("confirmPayment");
+ if(!b.disabled)document.getElementById("cliqOverlay").classList.remove("show");
+}
+
+async function copyCliqId(){
+ try{await navigator.clipboard.writeText("LEVELUP2");alert("تم نسخ LEVELUP2");}
+ catch(e){alert("معرّف CliQ: LEVELUP2");}
+}
+
+document.getElementById("paymentProof").addEventListener("change",function(){
+ const f=this.files&&this.files[0], img=document.getElementById("paymentPreview");
+ if(!f){img.style.display="none";return;}
+ if(!f.type.startsWith("image/")||f.size>5*1024*1024){
+  alert("اختر صورة لا يتجاوز حجمها 5MB.");this.value="";img.style.display="none";return;
+ }
+ img.src=URL.createObjectURL(f);img.style.display="block";
+});
+
+async function sendCliqOrder(){
+ if(!cart.length){alert("السلة فارغة.");return;}
  const customerName=document.getElementById("customerName").value.trim();
  const customerPhone=document.getElementById("customerPhone").value.trim();
  const customerNote=document.getElementById("customerNote").value.trim();
- const phoneDigits=customerPhone.replace(/[^0-9]/g,"");
-
- if(!customerName){
-  alert("يرجى كتابة الاسم الكامل.");
-  document.getElementById("customerName").focus();
-  return;
+ const file=document.getElementById("paymentProof").files[0];
+ if(!customerName||!/^[0-9]{7,15}$/.test(customerPhone.replace(/[^0-9]/g,""))){
+  alert("تحقق من الاسم ورقم الهاتف.");return;
+ }
+ if(!file||!file.type.startsWith("image/")||file.size>5*1024*1024){
+  alert("يرجى اختيار صورة صحيحة لا تتجاوز 5MB.");return;
  }
 
- if(!/^[0-9]{7,15}$/.test(phoneDigits)){
-  alert("يرجى إدخال رقم هاتف صحيح.");
-  document.getElementById("customerPhone").focus();
-  return;
- }
-
- const button=document.querySelector(".buy");
- if(button){
-  button.disabled=true;
-  button.textContent="جاري التحقق وحفظ الطلب...";
- }
-
-
+ const button=document.getElementById("confirmPayment");
+ button.disabled=true;button.textContent="جاري حفظ الطلب...";
+ let uploadedPath=null;
 
  try{
   const ids=[...new Set(cart.map(p=>p.id))];
-
-  const {data:productsData,error:productsError}=await db
-   .from("products")
-   .select("id,name,in_stock,price")
-   .in("id",ids);
-
-  if(productsError) throw productsError;
-
+  const {data:productsData,error:productsError}=await db.from("products")
+   .select("id,name,in_stock,price").in("id",ids);
+  if(productsError)throw productsError;
   const products=new Map((productsData||[]).map(p=>[String(p.id),p]));
-
-  const unavailable=cart.filter(p=>{
-   const current=products.get(String(p.id));
-   return !current || current.in_stock===false;
-  });
-
-  if(unavailable.length){
-   alert("بعض المنتجات لم تعد متاحة:\n"+unavailable.map(p=>"• "+p.name).join("\n"));
-   return;
-  }
+  const unavailable=cart.filter(p=>!products.get(String(p.id))||products.get(String(p.id)).in_stock===false);
+  if(unavailable.length)throw new Error("منتجات غير متاحة: "+unavailable.map(p=>p.name).join("، "));
 
   const total=cart.reduce((sum,p)=>sum+Number(p.price)*Number(p.qty),0);
-
   const orderItems=cart.map(p=>({
-   product_id:p.id,
-   name:String(p.name||""),
-   price:Number(p.price),
-   qty:Number(p.qty)||1,
-   line_total:Number(p.price)*(Number(p.qty)||1),
-   purchase_method:p.purchaseMethod||"new",
-   customer_email:p.customerEmail||"",
+   product_id:p.id,name:String(p.name||""),price:Number(p.price),
+   qty:Number(p.qty)||1,line_total:Number(p.price)*(Number(p.qty)||1),
+   purchase_method:p.purchaseMethod||"new",customer_email:p.customerEmail||"",
    image_url:p.image_url||""
   }));
 
-  const {error:orderError}=await db
-   .from("orders")
-   .insert({
-    items:orderItems,
-    total:Number(total.toFixed(2)),
-    currency:"JOD",
-    status:"pending",
-    customer_name:customerName,
-    customer_phone:customerPhone,
-    customer_note:customerNote||null
-   });
+  const ext=(file.name.split(".").pop()||"jpg").toLowerCase();
+  const safeExt=["jpg","jpeg","png","webp"].includes(ext)?ext:"jpg";
+  uploadedPath="proofs/"+crypto.randomUUID()+"."+safeExt;
 
-  if(orderError) throw orderError;
+  const {error:uploadError}=await db.storage.from("payment-proofs").upload(
+   uploadedPath,file,{cacheControl:"3600",contentType:file.type,upsert:false}
+  );
+  if(uploadError)throw uploadError;
+
+  const {error:orderError}=await db.from("orders").insert({
+   items:orderItems,total:Number(total.toFixed(2)),currency:"JOD",status:"pending",
+   customer_name:customerName,customer_phone:customerPhone,
+   customer_note:customerNote||null,payment_method:"CliQ",
+   payment_alias:"LEVELUP2",payment_proof_path:uploadedPath
+  });
+  if(orderError)throw orderError;
 
   const dateText=new Date().toLocaleString("en-GB",{
-   timeZone:"Asia/Amman",
-   day:"2-digit",
-   month:"short",
-   year:"numeric",
-   hour:"2-digit",
-   minute:"2-digit",
-   hour12:true
+   timeZone:"Asia/Amman",day:"2-digit",month:"short",year:"numeric",
+   hour:"2-digit",minute:"2-digit",hour12:true
   });
-
   const lines=[
-   "✦ LEVEL UP STORE",
-   "G A M I N G   S T O R E",
-   "━━━━━━━━━━━━━━━━━━━━",
-   "",
-   "🎮 طلب شراء جديد",
-   "تم تسجيل طلبك بنجاح، وسيتم تأكيد رقمه من المتجر.",
-   "التاريخ: "+dateText,
-   "━━━━━━━━━━━━━━━━━━━━",
-   "",
-   "👤 بيانات الزبون",
-   "الاسم: "+customerName,
-   "الهاتف: "+customerPhone
+   "✦ LEVEL UP STORE","🎮 طلب شراء جديد - دفع CliQ",
+   "التاريخ: "+dateText,"الاسم: "+customerName,"الهاتف: "+customerPhone
   ];
-
-  if(customerNote) lines.push("ملاحظات: "+customerNote);
-
-  lines.push("━━━━━━━━━━━━━━━━━━━━","","✧ تفاصيل المنتجات","");
-
+  if(customerNote)lines.push("ملاحظات: "+customerNote);
+  lines.push("معرّف CliQ: LEVELUP2","تم رفع إثبات الدفع وحفظه في النظام.","━━━━━━━━━━━━");
   orderItems.forEach((p,i)=>{
-   lines.push(
-    (i+1)+". "+p.name,
-    "الكمية: "+p.qty,
-    "طريقة الشراء: "+
-     (p.purchase_method==="account"?"إضافة على حسابي":
-      p.purchase_method==="subscription"?"اشتراك":"حساب جديد")
-   );
-
-   if(p.customer_email) lines.push("إيميل Xbox: "+p.customer_email);
-
-   lines.push(
-    "السعر: "+Number(p.price).toFixed(2)+" JOD",
-    "الإجمالي: "+Number(p.line_total).toFixed(2)+" JOD",
-    ""
-   );
+   lines.push((i+1)+". "+p.name,"الكمية: "+p.qty,
+    "طريقة الشراء: "+(p.purchase_method==="account"?"إضافة على حسابي":p.purchase_method==="subscription"?"اشتراك":"حساب جديد"));
+   if(p.customer_email)lines.push("إيميل Xbox: "+p.customer_email);
+   lines.push("السعر: "+p.price.toFixed(2)+" JOD","الإجمالي: "+p.line_total.toFixed(2)+" JOD","");
   });
+  lines.push("المجموع: "+total.toFixed(2)+" JOD","يرجى مراجعة الطلب وإثبات الدفع.","LEVEL UP STORE");
 
-  lines.push(
-   "━━━━━━━━━━━━━━━━━━━━",
-   "💎 المجموع: "+Number(total).toFixed(2)+" JOD",
-   "━━━━━━━━━━━━━━━━━━━━",
-   "",
-   "يرجى مراجعة الطلب وتأكيد تفاصيل إتمام عملية الشراء.",
-   "LEVEL UP STORE"
-  );
-
-  const msg=lines.join("\n");
-
-  localStorage.removeItem(KEY);
-  cart=[];
-  render();
-
-  const waUrl="https://wa.me/962790984231?text="+encodeURIComponent(msg);
-
-  window.location.assign(waUrl);
+  localStorage.removeItem(KEY);cart=[];render();
+  document.getElementById("cliqOverlay").classList.remove("show");
+  window.location.assign("https://wa.me/962790984231?text="+encodeURIComponent(lines.join("\n")));
 
  }catch(e){
-  console.error("Checkout error:",e);
-  alert("تعذر حفظ الطلب في قاعدة البيانات. لم يتم إرسال الطلب عبر واتساب.\n"+(e.message||"حاول مرة أخرى."));
- }finally{
-  if(button){
-   button.disabled=false;
-   button.textContent="إكمال الطلب عبر واتساب";
+  console.error("CliQ error:",e);
+  if(uploadedPath){
+   const {error}=await db.storage.from("payment-proofs").remove([uploadedPath]);
+   if(error)console.error("Cleanup error:",error);
   }
+  alert("تعذر إكمال الطلب. لم يتم فتح واتساب.\n"+(e.message||"حاول مرة أخرى."));
+ }finally{
+  button.disabled=false;button.textContent="تأكيد الدفع وإرسال الطلب";
  }
 }
 
