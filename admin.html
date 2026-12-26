@@ -180,33 +180,76 @@ let orderNotificationChannel = null;
 const notifiedOrderIds = new Set();
 let orderSoundContext = null;
 
-async function enableOrderNotifications(){
-  if (!("Notification" in window)) {
-    message("المتصفح لا يدعم إشعارات الهاتف");
-    return;
-  }
+function vapidKeyBytes(base64String) {
+  const padding = "=".repeat((4 - base64String.length % 4) % 4);
+  const base64 = (base64String + padding)
+    .replace(/-/g, "+")
+    .replace(/_/g, "/");
+  return Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+}
 
-  const permission = await Notification.requestPermission();
+async function enableOrderNotifications(){
   const status = document.getElementById("notificationStatus");
 
-  if(permission !== "granted"){
-    status.textContent = "لم يتم السماح بالإشعارات. افحص إعدادات المتصفح.";
-    return;
-  }
-
   try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if(AudioContextClass){
-      orderSoundContext = new AudioContextClass();
-      await orderSoundContext.resume();
+    if (!("serviceWorker" in navigator) ||
+        !("PushManager" in window) ||
+        !("Notification" in window)) {
+      status.textContent = "المتصفح لا يدعم Push Notifications";
+      return;
     }
-  } catch(e) {}
 
-  status.textContent = "✅ الإشعارات مفعّلة — بانتظار الطلبات الجديدة";
-  document.getElementById("enableOrderNotifications").textContent =
-    "🔔 الإشعارات مفعّلة";
+    const permission = await Notification.requestPermission();
 
-  startOrderRealtime();
+    if(permission !== "granted"){
+      status.textContent = "يرجى السماح بالإشعارات من إعدادات المتصفح";
+      return;
+    }
+
+    status.textContent = "جاري تسجيل هاتفك...";
+
+    const registration = await navigator.serviceWorker.register("./sw.js");
+    await navigator.serviceWorker.ready;
+
+    let subscription = await registration.pushManager.getSubscription();
+
+    if (!subscription) {
+      subscription = await registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: vapidKeyBytes(
+          "BFSPkdtw2p0mXBe-At0ojPeITfdeLjCmnoEVjyAYNpR45k1V6mZBmWSZ2cXBfxIJbiHQoSrMWvuBtjDQBtd0LUY"
+        )
+      });
+    }
+
+    const { error } = await db
+      .from("admin_push_subscriptions")
+      .upsert({
+        endpoint: subscription.endpoint,
+        subscription: subscription.toJSON()
+      }, { onConflict: "endpoint" });
+
+    if (error) throw error;
+
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if(AudioContextClass){
+        orderSoundContext = new AudioContextClass();
+        await orderSoundContext.resume();
+      }
+    } catch(e) {}
+
+    document.getElementById("enableOrderNotifications").textContent =
+      "🔔 الإشعارات مفعّلة";
+
+    status.textContent = "✅ تم تسجيل هاتفك لاستقبال الإشعارات";
+
+    startOrderRealtime();
+
+  } catch(error) {
+    console.error("Push registration error:", error);
+    status.textContent = "تعذر التسجيل: " + (error.message || error);
+  }
 }
 
 function playOrderAlert(){
