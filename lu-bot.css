@@ -1350,3 +1350,38 @@
   height: 100% !important;
   object-fit: contain !important;
 }
+
+/* FINAL LU-BOT FLOATING CHARACTER OVERRIDE */
+#luBotLauncher:not(.lu-hidden) {
+  display: flex !important;
+  position: fixed !important;
+  right: 8px !important;
+  bottom: 12px !important;
+  top: auto !important;
+  left: auto !important;
+  width: 92px !important;
+  height: 92px !important;
+  min-width: 92px !important;
+  min-height: 92px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  z-index: 999999 !important;
+}
+
+#luBotLauncher .lu-support-image {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+#luBotLauncher.lu-hidden {
+  display: none !important;
+}
