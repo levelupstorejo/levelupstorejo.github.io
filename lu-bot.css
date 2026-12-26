@@ -1419,3 +1419,45 @@
 #luBotLauncher.lu-hidden {
   display: none !important;
 }
+
+/* FINAL LU-BOT PANEL SIZE - KEEP ORIGINAL IMAGE */
+#luBotLauncher:not(.lu-hidden) {
+  width: 118px !important;
+  height: 118px !important;
+  min-width: 118px !important;
+  min-height: 118px !important;
+  max-width: 118px !important;
+  max-height: 118px !important;
+  right: 0 !important;
+  bottom: 12px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+#luBotLauncher .lu-support-image {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+#luBotChat {
+  width: min(310px, calc(100vw - 28px)) !important;
+  height: min(420px, 62dvh) !important;
+  max-height: 420px !important;
+  right: 14px !important;
+  bottom: 78px !important;
+}
+
+@media(max-width:480px) {
+  #luBotLauncher:not(.lu-hidden) {
+    width: 110px !important;
+    height: 110px !important;
+    min-width: 110px !important;
+    min-height: 110px !important;
+  }
+}
