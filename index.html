@@ -337,6 +337,31 @@ footer{
 </style>
 
 <link rel="stylesheet" href="lu-bot.css?v=24">
+<style>
+.details-video{
+ margin:18px 0;
+ text-align:right;
+}
+.details-video h3{
+ margin:0 0 10px;
+ font-size:17px;
+}
+.details-video-frame{
+ position:relative;
+ width:100%;
+ aspect-ratio:16/9;
+ overflow:hidden;
+ border-radius:14px;
+ background:#080812;
+}
+.details-video-frame iframe{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ border:0;
+}
+</style>
 </head>
 
 <body>
@@ -1462,6 +1487,21 @@ function confirmProductPurchase(){
  addToCart(product.id,{method,email});
 }
 
+
+function getYouTubeVideoId(value){
+ try{
+  const url=new URL(String(value||"").trim());
+  const host=url.hostname.toLowerCase().replace(/^www\./,"");
+  let id="";
+  if(host==="youtu.be") id=url.pathname.split("/").filter(Boolean)[0]||"";
+  else if(["youtube.com","m.youtube.com","music.youtube.com"].includes(host)){
+   if(url.pathname==="/watch") id=url.searchParams.get("v")||"";
+   else if(/^\/(embed|shorts)\//.test(url.pathname)) id=url.pathname.split("/")[2]||"";
+  }
+  return /^[A-Za-z0-9_-]{11}$/.test(id)?id:null;
+ }catch(e){return null}
+}
+
 function openProductDetails(id, updateUrl=true){
  const product = allProducts.find(p=>String(p.id)===String(id));
  if(!product)return;
@@ -1479,6 +1519,20 @@ function openProductDetails(id, updateUrl=true){
   ? `<img class="details-image" src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.name)}">`
   : "";
 
+ const videoId = getYouTubeVideoId(product.video_url);
+ const video = videoId ? `
+  <section class="details-video">
+   <h3>🎬 شاهد عرض اللعبة</h3>
+   <div class="details-video-frame">
+    <iframe
+     src="https://www.youtube.com/embed/${videoId}"
+     title="عرض ${escapeHTML(product.name)}"
+     loading="lazy"
+     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+     allowfullscreen></iframe>
+   </div>
+  </section>` : "";
+
  const price = currentPrice(product);
  const originalPrice = Number(product.price || 0);
  const discounted = price < originalPrice;
@@ -1489,6 +1543,7 @@ function openProductDetails(id, updateUrl=true){
   <div class="prod-category">${escapeHTML(categoryName(getCategory(product)))}</div>
   <h2>${escapeHTML(product.name)}</h2>
   <p class="details-description">${escapeHTML(product.description || "متوفر الآن من LEVEL UP")}</p>
+  ${video}
 
   <div class="details-price-box">
    <div class="details-price-heading">سعر المنتج</div>

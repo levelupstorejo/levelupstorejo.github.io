@@ -105,6 +105,8 @@ small{color:#bbb}
 <h2>إضافة لعبة أو منتج</h2>
 <input id="name" placeholder="اسم اللعبة أو المنتج">
 <textarea id="description" placeholder="وصف المنتج"></textarea>
+<label>رابط فيديو YouTube — اختياري</label>
+<input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=XXXXXXXXXXX">
 <input id="price" type="number" step="0.01" placeholder="السعر بالدينار">
 <input id="category" list="categoryOptions" placeholder="اختر التصنيف أو اكتبه">
 <datalist id="categoryOptions">
@@ -346,11 +348,31 @@ function togglePSPlusTier(){
 
 document.getElementById("type").addEventListener("change",togglePSPlusTier);
 
+
+function getYouTubeVideoId(value){
+ try{
+  const url=new URL(String(value||"").trim());
+  const host=url.hostname.toLowerCase().replace(/^www\./,"");
+  let id="";
+  if(host==="youtu.be") id=url.pathname.split("/").filter(Boolean)[0]||"";
+  else if(["youtube.com","m.youtube.com","music.youtube.com"].includes(host)){
+   if(url.pathname==="/watch") id=url.searchParams.get("v")||"";
+   else if(/^\/(embed|shorts)\//.test(url.pathname)) id=url.pathname.split("/")[2]||"";
+  }
+  return /^[A-Za-z0-9_-]{11}$/.test(id)?id:null;
+ }catch(e){return null}
+}
+
 async function addProduct(){
  const name=document.getElementById("name").value.trim();
  const price=Number(document.getElementById("price").value);
  if(!name || !Number.isFinite(price) || price<0){
   message("أدخل اسم المنتج وسعراً صحيحاً");
+  return;
+ }
+ const videoUrl=document.getElementById("videoUrl").value.trim();
+ if(videoUrl && !getYouTubeVideoId(videoUrl)){
+  message("رابط YouTube غير صحيح");
   return;
  }
  const file=document.getElementById("photo").files[0];
@@ -385,11 +407,12 @@ async function addProduct(){
     : null,
   image_url,
   game_logo_url,
+  video_url:videoUrl||null,
   is_active:true
  });
  if(error){message("خطأ إضافة المنتج: "+error.message);return}
  message("تمت إضافة المنتج بنجاح");
- ["name","description","price","category","photo","gameLogo"].forEach(id=>{
+ ["name","description","price","category","photo","gameLogo","videoUrl"].forEach(id=>{
   document.getElementById(id).value="";
  });
  await loadProducts();
@@ -554,6 +577,13 @@ async function editProduct(p){
   const category=prompt("القسم:",p.category||"");
   if(category===null)return;
 
+  const videoUrl=prompt("رابط YouTube (اتركه فارغاً لإزالة الفيديو):",p.video_url||"");
+  if(videoUrl===null)return;
+  if(videoUrl.trim() && !getYouTubeVideoId(videoUrl)){
+    message("رابط YouTube غير صحيح");
+    return;
+  }
+
   const productType=prompt(
     "نوع المنتج:\nshared_account\npersonal_account\nsubscription\npsplus\ngift_card\nother",
     p.product_type||"other"
@@ -644,7 +674,8 @@ const file=await new Promise(resolve=>{
     product_type:productType,
     psplus_tier:psplusTier,
     image_url:image_url,
-    game_logo_url:game_logo_url||null
+    game_logo_url:game_logo_url||null,
+    video_url:videoUrl.trim()||null
   }).eq("id",p.id);
 
   if(error){
