@@ -1385,3 +1385,37 @@
 #luBotLauncher.lu-hidden {
   display: none !important;
 }
+
+/* LU-BOT OFFICIAL SUPPORT PANEL */
+#luBotLauncher:not(.lu-hidden) {
+  display: flex !important;
+  position: fixed !important;
+  right: 0 !important;
+  bottom: 85px !important;
+  top: auto !important;
+  left: auto !important;
+  width: 155px !important;
+  height: 155px !important;
+  min-width: 155px !important;
+  min-height: 155px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  z-index: 999999 !important;
+}
+#luBotLauncher .lu-support-image {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  pointer-events: none !important;
+}
+#luBotLauncher.lu-hidden {
+  display: none !important;
+}

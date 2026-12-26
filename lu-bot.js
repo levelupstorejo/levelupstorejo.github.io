@@ -5,7 +5,7 @@
   launcher.id = "luBotLauncher";
   launcher.type = "button";
   launcher.setAttribute("aria-label", "افتح مساعد LEVEL UP");
-  launcher.innerHTML = '<img class="lu-support-image" src="lu-bot-edge.png?v=4" alt="LU-BOT">';
+  launcher.innerHTML = '<img class="lu-support-image" src="lu-support-panel.png?v=1" alt="LU-BOT">';
 
   const chat = document.createElement("section");
   chat.id = "luBotChat";
