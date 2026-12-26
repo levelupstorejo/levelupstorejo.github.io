@@ -5,7 +5,7 @@
   launcher.id = "luBotLauncher";
   launcher.type = "button";
   launcher.setAttribute("aria-label", "افتح مساعد LEVEL UP");
-  launcher.innerHTML = '<img class="lu-support-image" src="lu-support-panel.png?v=1" alt="LU-BOT">';
+  launcher.innerHTML = '<img class="lu-support-image" src="lu-support-panel.png?v=2" alt="LU-BOT">';
 
   const chat = document.createElement("section");
   chat.id = "luBotChat";
@@ -19,14 +19,14 @@
         <small><i class="lu-online"></i> مساعد المتجر الذكي</small>
       </div>
       <div class="lu-avatar lu-hero-avatar">
-        <img src="lu-bot-avatar.png?v=4" alt="LU-BOT">
+        <img src="lu-support-panel.png?v=2" alt="LU-BOT">
       </div>
     </header>
 
     <div class="lu-messages" id="luMessages" aria-live="polite">
       <div class="lu-welcome">
         <div class="lu-welcome-avatar">
-          <img src="lu-bot-avatar.png?v=4" alt="LU-BOT">
+          <img src="lu-support-panel.png?v=2" alt="LU-BOT">
         </div>
         <div class="lu-message bot">
           💜 مرحباً بك في LEVEL UP
