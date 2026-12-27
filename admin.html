@@ -70,6 +70,23 @@ small{color:#bbb}
   font-size: 12px;
   line-height: 1.8;
 } 
+
+.category-picker{position:relative;margin:7px 0}
+.category-picker input{width:100%;margin:0}
+.category-suggestions{
+ position:absolute;top:calc(100% + 5px);right:0;left:0;
+ z-index:9999;max-height:260px;overflow-y:auto;
+ background:#202020;border:1px solid #555;border-radius:10px;
+ box-shadow:0 12px 30px #000b;padding:6px
+}
+.category-suggestions button{
+ display:block;width:100%;text-align:right;background:transparent;
+ color:#fff;border:0;border-bottom:1px solid #383838;
+ border-radius:6px;padding:12px;margin:0;font-weight:normal
+}
+.category-suggestions button:active,
+.category-suggestions button:hover{background:#34304a}
+
 </style>
 </head>
 <body>
@@ -108,17 +125,11 @@ small{color:#bbb}
 <label>رابط فيديو YouTube — اختياري</label>
 <input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=XXXXXXXXXXX">
 <input id="price" type="number" step="0.01" placeholder="السعر بالدينار">
-<input id="category" list="categoryOptions" placeholder="اختر التصنيف أو اكتبه">
-<datalist id="categoryOptions">
-<option value="Xbox Games">
-<option value="Xbox Shared">
-<option value="Game Pass">
-<option value="PlayStation Plus">
-<option value="Entertainment - عالم الترفيه">
-<option value="Fortnite - Skins & Bundles">
-<option value="Fortnite Crew">
-<option value="Gift Cards">
-</datalist>
+<div class="category-picker">
+  <input id="category" type="text" autocomplete="off"
+         placeholder="اختر التصنيف أو اكتب تصنيفاً جديداً">
+  <div id="categorySuggestions" class="category-suggestions" hidden></div>
+</div>
 <select id="type">
 <option value="shared_account">حساب مشترك</option>
 <option value="personal_account">حساب شخصي</option>
@@ -1179,5 +1190,60 @@ db.auth.getSession().then(({data})=>{
  else message("سجّل الدخول للمتابعة");
 });
 </script>
+
+<script>
+(() => {
+ const input = document.getElementById("category");
+ const menu = document.getElementById("categorySuggestions");
+ if (!input || !menu) return;
+
+ const categories = [
+  "Xbox Games",
+  "Xbox Shared",
+  "Game Pass",
+  "PlayStation Plus",
+  "Entertainment - عالم الترفيه",
+  "Fortnite - Skins & Bundles",
+  "Fortnite Crew",
+  "Gift Cards"
+ ];
+
+ function renderCategories() {
+  const query = input.value.trim().toLowerCase();
+  const matches = categories.filter(item =>
+   item.toLowerCase().includes(query)
+  );
+
+  menu.replaceChildren();
+
+  matches.forEach(category => {
+   const option = document.createElement("button");
+   option.type = "button";
+   option.textContent = category;
+   option.addEventListener("click", () => {
+    input.value = category;
+    menu.hidden = true;
+    input.dispatchEvent(new Event("change", {bubbles:true}));
+   });
+   menu.appendChild(option);
+  });
+
+  menu.hidden = matches.length === 0;
+ }
+
+ input.addEventListener("focus", renderCategories);
+ input.addEventListener("click", renderCategories);
+ input.addEventListener("input", renderCategories);
+
+ document.addEventListener("click", event => {
+  if (!event.target.closest(".category-picker")) menu.hidden = true;
+ });
+
+ input.addEventListener("keydown", event => {
+  if (event.key === "Escape") menu.hidden = true;
+ });
+})();
+</script>
+
 </body>
 </html>
