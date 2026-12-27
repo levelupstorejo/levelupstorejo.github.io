@@ -1,0 +1,371 @@
+/* LEVEL UP — CLEAN GALAXY DRAWER
+   Reference-inspired layout; preserves existing drawer controls and behavior. */
+#headerDrawer,
+#headerDrawer * { box-sizing: border-box; }
+
+#headerDrawer {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  width: min(340px, 88vw) !important;
+  height: 100dvh !important;
+  padding: 0 0 22px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  direction: rtl !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(126,83,220,.13),transparent 43%),
+    linear-gradient(180deg,#080914 0%,#090b17 100%) !important;
+  border-left: 1px solid rgba(143,111,224,.28) !important;
+  box-shadow: -16px 0 42px rgba(0,0,0,.48) !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(139,111,215,.35) transparent !important;
+}
+
+#headerDrawer .drawer-head {
+  flex: 0 0 auto !important;
+  min-height: 91px !important;
+  width: 100% !important;
+  margin: 0 0 12px !important;
+  padding: 15px 20px 14px 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(151,128,214,.16) !important;
+  border-radius: 0 !important;
+  background: rgba(5,7,17,.55) !important;
+  box-shadow: none !important;
+}
+
+#headerDrawer .drawer-head::after { display:none !important; }
+
+#headerDrawer #headerDrawerClose {
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  padding: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(154,132,225,.24) !important;
+  background: rgba(112,89,190,.11) !important;
+  color: #dcd5ff !important;
+  font-size: 23px !important;
+  line-height: 1 !important;
+  box-shadow: none !important;
+}
+
+#headerDrawer .drawer-item {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  width: calc(100% - 28px) !important;
+  min-height: 59px !important;
+  margin: 0 14px 3px !important;
+  padding: 7px 4px 7px 9px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  border: 1px solid transparent !important;
+  border-radius: 11px !important;
+  background: transparent !important;
+  color: #eef0ff !important;
+  text-align: right !important;
+  font-size: 15px !important;
+  line-height: 1.3 !important;
+  font-weight: 750 !important;
+  box-shadow: none !important;
+  transition: background .18s ease,border-color .18s ease !important;
+}
+
+#headerDrawer .drawer-item > span:not(.drawer-icon):not(.drawer-psplus-arrow) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  text-align: right !important;
+}
+
+#headerDrawer .drawer-item:hover,
+#headerDrawer .drawer-item:focus-visible {
+  outline: none !important;
+  background: linear-gradient(90deg,rgba(125,88,220,.15),rgba(0,196,235,.07)) !important;
+  border-color: rgba(146,119,224,.18) !important;
+}
+
+#headerDrawer .drawer-item:active,
+#headerDrawer .drawer-item.active {
+  background: linear-gradient(90deg,rgba(125,88,220,.2),rgba(0,196,235,.09)) !important;
+  border-color: rgba(146,119,224,.25) !important;
+}
+
+#headerDrawer .drawer-icon {
+  flex: 0 0 43px !important;
+  width: 43px !important;
+  height: 43px !important;
+  min-width: 43px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 11px !important;
+  border: 1px solid rgba(143,126,212,.19) !important;
+  background: linear-gradient(145deg,rgba(126,89,207,.16),rgba(0,180,220,.10)) !important;
+  color: #83e6ff !important;
+  box-shadow: none !important;
+}
+
+#headerDrawer .drawer-icon svg {
+  width: 21px !important;
+  height: 21px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+#headerDrawer .drawer-icon.cyan {
+  color: #72e5ff !important;
+  background: rgba(0,190,225,.10) !important;
+}
+#headerDrawer .drawer-icon.blue {
+  color: #a9b8ff !important;
+  background: rgba(112,120,235,.12) !important;
+}
+#headerDrawer .drawer-icon.neutral {
+  color: #c8b2ff !important;
+  background: rgba(135,95,220,.13) !important;
+}
+#headerDrawer .drawer-icon.drawer-brand {
+  background: rgba(125,100,190,.12) !important;
+}
+#headerDrawer .drawer-brand-logo {
+  display: block !important;
+  width: 27px !important;
+  height: 27px !important;
+  object-fit: contain !important;
+}
+
+#headerDrawer .drawer-psplus-arrow {
+  flex: 0 0 auto !important;
+  margin-right: auto !important;
+  color: #69ddf5 !important;
+  font-size: 19px !important;
+  transition: transform .2s ease !important;
+}
+#headerDrawer #drawerPSPlusToggle.expanded .drawer-psplus-arrow,
+#headerDrawer #drawerXboxToggle.expanded .drawer-psplus-arrow,
+#headerDrawer #drawerFortniteToggle.expanded .drawer-psplus-arrow {
+  transform: rotate(180deg) !important;
+}
+
+#headerDrawer .drawer-psplus-tiers {
+  flex: 0 0 auto !important;
+  display: grid !important;
+  gap: 5px !important;
+  margin: 0 23px 8px 14px !important;
+  padding: 5px 10px 7px !important;
+  border: 0 !important;
+  border-right: 2px solid rgba(143,111,224,.5) !important;
+  border-radius: 0 9px 9px 0 !important;
+  background: rgba(115,88,190,.07) !important;
+}
+#headerDrawer .drawer-psplus-tiers[hidden] { display:none !important; }
+#headerDrawer .drawer-psplus-tiers button {
+  width: 100% !important;
+  min-height: 39px !important;
+  padding: 8px 10px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(143,111,224,.16) !important;
+  background: rgba(120,94,195,.09) !important;
+  color: #e9e6fb !important;
+  text-align: right !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+#headerDrawerBackdrop {
+  background: rgba(2,3,10,.72) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+
+body:has(#headerDrawer.open) #luBotLauncher,
+body:has(#headerDrawer.open) #luBotChat {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+@media(max-width:700px) {
+  #headerDrawer {
+    width: min(340px,88vw) !important;
+    padding-bottom: 18px !important;
+  }
+  #headerDrawer .drawer-head {
+    min-height: 83px !important;
+    padding: 13px 17px 12px 15px !important;
+  }
+  #headerDrawer .drawer-title-en { font-size: 25px !important; }
+  #headerDrawer .drawer-item {
+    min-height: 57px !important;
+    font-size: 14px !important;
+    gap: 12px !important;
+  }
+  #headerDrawer .drawer-icon {
+    flex-basis: 41px !important;
+    width: 41px !important;
+    height: 41px !important;
+    min-width: 41px !important;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #headerDrawer * { transition:none !important; }
+}
+
+/* Mobile drawer width adjustment */
+@media (max-width: 768px) {
+  .header-drawer {
+    width: 72vw !important;
+    max-width: 420px !important;
+    box-sizing: border-box;
+  }
+}
+
+/* FORCE compact mobile drawer */
+@media screen and (max-width: 768px) {
+  html body .header-drawer {
+    width: 72vw !important;
+    max-width: 72vw !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* LEVEL UP — premium metallic drawer title */
+#headerDrawer .drawer-head {
+  min-height: 82px !important;
+  padding: 10px 14px !important;
+  gap: 12px !important;
+  align-items: center !important;
+}
+
+#headerDrawer #headerDrawerClose {
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  height: 38px !important;
+}
+
+
+/* LEVEL UP — Titanium Chrome identity */
+
+
+/* LEVEL UP — Unified Premium Wordmark */
+#headerDrawer .drawer-title {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-end !important;
+  gap:3px !important;
+}
+#headerDrawer .drawer-title-en {
+  display:inline-block !important;
+  direction:ltr !important;
+  font-family:Arial,sans-serif !important;
+  font-size:23px !important;
+  font-weight:900 !important;
+  letter-spacing:2px !important;
+  line-height:1.2 !important;
+  background:linear-gradient(180deg,#fff 0%,#dfe3ed 18%,#737b8d 38%,#fff 52%,#a9a0c9 68%,#eefaff 82%,#747b8c 100%) !important;
+  background-size:100% 100% !important;
+  background-clip:text !important;
+  -webkit-background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+  filter:drop-shadow(0 1px 1px #000) drop-shadow(0 0 8px rgba(150,115,255,.3)) !important;
+}
+#headerDrawer .drawer-title-ar {
+  font-size:11px !important;
+  font-weight:700 !important;
+  color:#c5c8d5 !important;
+  letter-spacing:.3px !important;
+  text-shadow:0 0 8px rgba(120,190,255,.14) !important;
+}
+
+/* LEVEL UP — GALAXY PURPLE / CYAN IDENTITY */
+#headerDrawer .drawer-title-en {
+  background: linear-gradient(
+    100deg,
+    #a77aff 0%,
+    #eee5ff 18%,
+    #ffffff 30%,
+    #a98aff 43%,
+    #e8faff 57%,
+    #62dcff 73%,
+    #ffffff 84%,
+    #9b78f5 100%
+  ) !important;
+  background-size: 220% 100% !important;
+  background-position: 0% 50% !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter:
+    drop-shadow(0 0 3px rgba(174,105,255,.8))
+    drop-shadow(0 0 9px rgba(133,70,255,.55))
+    drop-shadow(0 0 15px rgba(48,202,255,.32)) !important;
+  animation: levelUpGalaxyColor 4s ease-in-out infinite alternate !important;
+}
+
+@keyframes levelUpGalaxyColor {
+  from {
+    background-position: 0% 50%;
+    filter:
+      drop-shadow(0 0 4px rgba(174,105,255,.8))
+      drop-shadow(0 0 9px rgba(133,70,255,.45));
+  }
+  to {
+    background-position: 100% 50%;
+    filter:
+      drop-shadow(0 0 5px rgba(48,202,255,.8))
+      drop-shadow(0 0 13px rgba(133,70,255,.55));
+  }
+}
+
+#headerDrawer .drawer-title-ar {
+  color: #d9ccff !important;
+  text-shadow:
+    0 0 5px rgba(163,105,255,.65),
+    0 0 11px rgba(65,196,255,.3) !important;
+}
+
+/* Fortnite — signature F mark */
+#headerDrawer .drawer-icon.fortnite-mark {
+  direction: ltr !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: Impact, "Arial Black", sans-serif !important;
+  font-size: 35px !important;
+  font-style: italic !important;
+  font-weight: 1000 !important;
+  line-height: 1 !important;
+  letter-spacing: -3px !important;
+  color: transparent !important;
+  background: linear-gradient(
+    145deg,
+    #ffffff 5%,
+    #c9a7ff 30%,
+    #9854ff 55%,
+    #54ddff 90%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter:
+    drop-shadow(0 0 4px rgba(157,85,255,.8))
+    drop-shadow(0 0 9px rgba(55,207,255,.4)) !important;
+}

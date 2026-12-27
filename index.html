@@ -292,6 +292,7 @@ footer{
 }
 </style>
 <link rel="stylesheet" href="premium.css?v=67">
+<link rel="stylesheet" href="galaxy-drawer.css?v=1">
 
 <style>
 .lu-about-overlay{
@@ -397,8 +398,11 @@ footer{
 
  <div class="header-drawer-backdrop" id="headerDrawerBackdrop"></div>
  <aside class="header-drawer" id="headerDrawer" aria-label="أقسام المتجر">
-  <div class="drawer-head">
-    <strong>استكشف LEVEL UP</strong>
+<div class="drawer-head">
+    <div class="drawer-title" aria-label="LEVEL UP ليفل أب ستور">
+      <span class="drawer-title-en">LEVEL UP</span>
+      <span class="drawer-title-ar">ليفل أب ستور</span>
+    </div>
     <button type="button" id="headerDrawerClose" aria-label="إغلاق">×</button>
   </div>
 
@@ -432,11 +436,10 @@ footer{
 
   <button type="button" class="drawer-item" id="drawerFortniteToggle"
           aria-expanded="false" aria-controls="drawerFortniteTiers">
-    <span class="drawer-icon cyan">🎮</span>
+    <span class="drawer-icon cyan fortnite-mark" aria-label="Fortnite">F</span>
     <span>Fortnite</span>
     <span class="drawer-psplus-arrow">⌄</span>
   </button>
-
   <div class="drawer-psplus-tiers" id="drawerFortniteTiers" hidden>
     <button type="button" data-drawer-fortnite-category="fortnite_skins">حزم وسكنات Fortnite</button>
     <button type="button" data-drawer-fortnite-category="fortnite_crew">Fortnite Crew</button>
