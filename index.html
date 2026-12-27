@@ -430,6 +430,18 @@ footer{
     <button type="button" data-drawer-psplus-tier="deluxe">PS Plus Deluxe</button>
   </div>
 
+  <button type="button" class="drawer-item" id="drawerFortniteToggle"
+          aria-expanded="false" aria-controls="drawerFortniteTiers">
+    <span class="drawer-icon cyan">🎮</span>
+    <span>Fortnite</span>
+    <span class="drawer-psplus-arrow">⌄</span>
+  </button>
+
+  <div class="drawer-psplus-tiers" id="drawerFortniteTiers" hidden>
+    <button type="button" data-drawer-fortnite-category="fortnite_skins">حزم وسكنات Fortnite</button>
+    <button type="button" data-drawer-fortnite-category="fortnite_crew">Fortnite Crew</button>
+  </div>
+
   <button type="button" class="drawer-item" id="drawerXboxToggle"
           aria-expanded="false" aria-controls="drawerXboxTiers">
     <span class="drawer-icon drawer-brand"><img class="drawer-brand-logo" src="assets/brand/xbox-icon-green.svg" alt="Xbox"></span>
@@ -569,6 +581,8 @@ footer{
    <option value="shared">حسابات مشتركة</option>
    <option value="psplus">PlayStation Plus — حسابات جاهزة</option>
    <option value="entertainment">عالم الترفيه</option>
+   <option value="fortnite_skins">حزم وسكنات Fortnite</option>
+   <option value="fortnite_crew">Fortnite Crew</option>
   </select>
   <select id="sort" class="filter">
    <option value="default">الترتيب الافتراضي</option>
@@ -960,6 +974,17 @@ function getCategory(p){
  const name = String(p.name || "").toLowerCase();
 
  if(
+  type === "fortnite_crew" ||
+  category.includes("fortnite crew") ||
+  name.includes("fortnite crew")
+ ) return "fortnite_crew";
+
+ if(
+  category.includes("fortnite") ||
+  name.includes("fortnite")
+ ) return "fortnite_skins";
+
+ if(
   type === "gift_card" ||
   category.includes("card") ||
   category.includes("بطاق") ||
@@ -1012,7 +1037,9 @@ function categoryName(cat){
   cards:"بطاقات رقمية",
   shared:"حسابات مشتركة",
   psplus:"PlayStation Plus — حسابات جاهزة",
-  entertainment:"عالم الترفيه"
+  entertainment:"عالم الترفيه",
+  fortnite_skins:"حزم وسكنات Fortnite",
+  fortnite_crew:"Fortnite Crew"
  };
  return names[cat] || "منتجات رقمية";
 }
@@ -1383,7 +1410,7 @@ function renderProducts(){
     String(p.psplus_tier || "").toLowerCase() === selectedPSPlusTier) &&
    (category === "all" ||
     (category === "subscriptions"
-     ? ["pass","psplus","entertainment"].includes(getCategory(p))
+     ? ["pass","psplus","entertainment","fortnite_crew"].includes(getCategory(p))
      : getCategory(p) === category));
  });
 
@@ -1409,13 +1436,13 @@ function renderProducts(){
    ? `<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
    : "";
 
-  const platformLogo = ["cards","entertainment"].includes(cat)
+  const platformLogo = ["cards","entertainment","fortnite_skins","fortnite_crew"].includes(cat)
    ? ""
    : cat === "psplus"
     ? "assets/brand/playstation-plus.svg"
     : "assets/brand/xbox-icon-green.svg";
 
-  const platformName = cat === "psplus" ? "PlayStation Plus" : cat === "entertainment" ? "عالم الترفيه" : "Xbox";
+  const platformName = cat === "psplus" ? "PlayStation Plus" : cat === "entertainment" ? "عالم الترفيه" : cat.startsWith("fortnite") ? "Fortnite" : "Xbox";
 
   return `
    <article class="product fgg-product-card levelup-showcase-card"
@@ -1482,7 +1509,7 @@ function confirmProductPurchase(){
  }
 
  const product = selectedDetailProduct;
- const method = ["pass","psplus","entertainment"].includes(getCategory(product)) ? "subscription" : selectedPurchaseMethod;
+ const method = ["pass","psplus","entertainment","fortnite_crew"].includes(getCategory(product)) ? "subscription" : selectedPurchaseMethod;
  closeProductDetails();
  addToCart(product.id,{method,email});
 }
@@ -1507,7 +1534,7 @@ function openProductDetails(id, updateUrl=true){
  if(!product)return;
 
  selectedDetailProduct = product;
- selectedPurchaseMethod = ["pass","psplus","entertainment"].includes(getCategory(product)) ? "subscription" : "new";
+ selectedPurchaseMethod = ["pass","psplus","entertainment","fortnite_crew"].includes(getCategory(product)) ? "subscription" : "new";
 
  const panel = document.querySelector(".product-details-panel");
  panel.style.setProperty(
@@ -1554,7 +1581,7 @@ function openProductDetails(id, updateUrl=true){
    ${discounted ? `<div class="details-saving">وفّرت ${saving.toFixed(2)} JOD على هذا المنتج</div>` : ""}
   </div>
 
-  ${["pass","psplus","entertainment"].includes(getCategory(product)) ? "" : `
+  ${["pass","psplus","entertainment","fortnite_crew"].includes(getCategory(product)) ? "" : `
   <div class="purchase-methods">
    <button type="button" class="purchase-method-card selected" data-method="new" onclick="selectPurchaseMethod('new')">
     <strong>🎮 حساب جديد</strong>
@@ -1581,7 +1608,7 @@ function openProductDetails(id, updateUrl=true){
   purchaseButton.disabled = product.in_stock === false;
   purchaseButton.textContent = product.in_stock === false
    ? "SOLD OUT"
-   : (["pass","psplus","entertainment"].includes(getCategory(product)) ? "أضف إلى السلة" : "تأكيد طريقة الشراء");
+   : (["pass","psplus","entertainment","fortnite_crew"].includes(getCategory(product)) ? "أضف إلى السلة" : "تأكيد طريقة الشراء");
  }
 
  document.getElementById("productDetailsOverlay").classList.add("open");
@@ -1759,7 +1786,7 @@ function renderSubscriptionShowcase(){
  if(!track) return;
 
  const subscriptions = allProducts.filter(p =>
-  ["pass","psplus"].includes(getCategory(p))
+  ["pass","psplus","fortnite_crew"].includes(getCategory(p))
  ).slice(0,12);
 
  if(!subscriptions.length){
@@ -1821,7 +1848,7 @@ function renderMixedShowcase(){
  const track = document.getElementById("mixedProductTrack");
  if(!track) return;
 
- const categories = ["games","pass","cards","shared","psplus","entertainment"];
+ const categories = ["games","pass","cards","shared","psplus","entertainment","fortnite_skins","fortnite_crew"];
  const pools = categories.map(category =>
   allProducts.filter(p => getCategory(p) === category)
  );
@@ -1966,6 +1993,8 @@ const catalogNames = {
  cards:["البطاقات الرقمية","بطاقات الشحن والمنتجات الرقمية"],
  entertainment:["عالم الترفيه","Netflix وShahid وDisney+ والمزيد من الخدمات"],
  psplus:["اشتراكات PlayStation Plus","اختر Essential أو Extra أو Deluxe"],
+ fortnite_skins:["حزم وسكنات Fortnite","تصفح الحزم والسكنات والشخصيات المتوفرة"],
+ fortnite_crew:["Fortnite Crew","اشتراكات Fortnite Crew المتوفرة"],
  all:["كل منتجات LEVEL UP","تصفح جميع المنتجات المتوفرة"]
 };
 
@@ -2029,6 +2058,33 @@ document.addEventListener("visibilitychange",()=>{
  xboxTiers.querySelectorAll("[data-drawer-xbox-category]").forEach(button => {
   button.addEventListener("click", () => {
    const category = button.dataset.drawerXboxCategory;
+   selectedPSPlusTier = null;
+   document.getElementById("categoryFilter").value = category;
+   document.getElementById("search").value = "";
+   updateCatalogHeader(category);
+   close();
+   document.getElementById("products").style.display = "block";
+   renderProducts();
+   playLevelUpTransition();
+   document.getElementById("products").scrollIntoView({
+    behavior:"smooth", block:"start"
+   });
+  });
+ });
+
+ const fortniteToggle = document.getElementById("drawerFortniteToggle");
+ const fortniteTiers = document.getElementById("drawerFortniteTiers");
+
+ fortniteToggle.addEventListener("click", () => {
+  const expanded = fortniteToggle.getAttribute("aria-expanded") === "true";
+  fortniteToggle.setAttribute("aria-expanded", String(!expanded));
+  fortniteTiers.hidden = expanded;
+  fortniteToggle.classList.toggle("expanded", !expanded);
+ });
+
+ fortniteTiers.querySelectorAll("[data-drawer-fortnite-category]").forEach(button => {
+  button.addEventListener("click", () => {
+   const category = button.dataset.drawerFortniteCategory;
    selectedPSPlusTier = null;
    document.getElementById("categoryFilter").value = category;
    document.getElementById("search").value = "";
