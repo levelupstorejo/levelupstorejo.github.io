@@ -8,7 +8,7 @@
 <title>LEVEL UP Gaming Store</title>
 <meta name="description" content="LEVEL UP Gaming Store - ألعاب Xbox واشتراكات Game Pass وبطاقات رقمية في الأردن.">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="assets/level-up-logo-transparent.png">
+<link rel="icon" type="image/webp" href="assets/level-up-logo-transparent.webp">
 <link rel="apple-touch-icon" href="assets/level-up-logo-transparent.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LEVEL UP STORE">
@@ -374,7 +374,7 @@ footer{
 <header>
  <div class="wrap nav">
   <a class="brand platinum-brand" href="#home" aria-label="LEVEL UP STORE">
-  <img src="assets/level-up-logo-transparent.png" alt="LEVEL UP STORE" class="level-up-header-logo">
+  <img src="assets/level-up-logo-transparent.webp" alt="LEVEL UP STORE" class="level-up-header-logo">
 </a>
   <nav>
    <a href="#home">الرئيسية</a>
@@ -1202,7 +1202,7 @@ function renderLatestOffers(){
      ${p.game_logo_url
       ? `<div class="offer-game-title"><img src="${escapeHTML(p.game_logo_url)}" alt="${escapeHTML(p.name || "")}" loading="lazy" style="display:block!important;width:auto!important;height:auto!important;max-width:338px!important;max-height:85px!important;object-fit:contain!important;margin:0 auto!important;"></div>`
       : `<h3>${escapeHTML(p.name || "منتج LEVEL UP")}</h3>`}
-     ${discounted ? `<img src="assets/limited-offer.png" alt="عرض لفترة محدودة" style="display:block;width:110px;height:auto;max-height:36px;object-fit:contain;margin:8px 0 0 auto;">` : ""}
+     ${discounted ? `<img src="assets/limited-offer.webp" alt="عرض لفترة محدودة" style="display:block;width:110px;height:auto;max-height:36px;object-fit:contain;margin:8px 0 0 auto;">` : ""}
      ${discounted && p.discount_ends_at ? `<div class="lu-countdown" data-countdown="${new Date(p.discount_ends_at).getTime()}">
       <span class="lu-countdown-label">الوقت المتبقي لانتهاء العرض</span>
       <div class="lu-countdown-units" dir="ltr">
