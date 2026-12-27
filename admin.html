@@ -70,6 +70,24 @@ small{color:#bbb}
   font-size: 12px;
   line-height: 1.8;
 } 
+
+.category-picker{position:relative;margin:10px 0;overflow:visible}
+.category-picker input{width:100%;box-sizing:border-box}
+.category-suggestions{
+ position:absolute;top:calc(100% + 5px);right:0;left:0;
+ z-index:999999;max-height:300px;overflow-y:auto;
+ background:#202020;border:1px solid #777;border-radius:10px;
+ box-shadow:0 12px 30px #000b;padding:6px
+}
+.category-suggestions[hidden]{display:none!important}
+.category-suggestions button{
+ display:block;width:100%;text-align:right;background:#202020;
+ color:#fff;border:0;border-bottom:1px solid #383838;
+ border-radius:6px;padding:14px;margin:0;cursor:pointer
+}
+.category-suggestions button:active,
+.category-suggestions button:hover{background:#34304a}
+
 </style>
 </head>
 <body>
@@ -108,15 +126,11 @@ small{color:#bbb}
 <label>رابط فيديو YouTube — اختياري</label>
 <input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=XXXXXXXXXXX">
 <input id="price" type="number" step="0.01" placeholder="السعر بالدينار">
-<input id="category" list="categoryOptions" placeholder="اختر التصنيف أو اكتبه">
-<datalist id="categoryOptions">
-<option value="Xbox Games">
-<option value="Xbox Shared">
-<option value="Game Pass">
-<option value="PlayStation Plus">
-<option value="Entertainment - عالم الترفيه">
-<option value="Gift Cards">
-</datalist>
+<div class="category-picker">
+  <input id="category" type="text" autocomplete="off"
+         placeholder="اختر التصنيف أو اكتب تصنيفاً جديداً">
+  <div id="categorySuggestions" class="category-suggestions" hidden></div>
+</div>
 <select id="type">
 <option value="shared_account">حساب مشترك</option>
 <option value="personal_account">حساب شخصي</option>
@@ -1177,5 +1191,55 @@ db.auth.getSession().then(({data})=>{
  else message("سجّل الدخول للمتابعة");
 });
 </script>
+
+<script>
+(() => {
+ const input = document.getElementById("category");
+ const menu = document.getElementById("categorySuggestions");
+ if (!input || !menu) return;
+
+ const categories = [
+  "Xbox Games",
+  "Xbox Shared",
+  "Game Pass",
+  "PlayStation Plus",
+  "Entertainment - عالم الترفيه",
+  "Gift Cards"
+ ];
+
+ function render() {
+  const q = input.value.trim().toLowerCase();
+  const matches = categories.filter(c => c.toLowerCase().includes(q));
+  menu.replaceChildren();
+
+  matches.forEach(category => {
+   const button = document.createElement("button");
+   button.type = "button";
+   button.textContent = category;
+   button.addEventListener("pointerdown", e => e.preventDefault());
+   button.addEventListener("click", () => {
+    input.value = category;
+    menu.hidden = true;
+   });
+   menu.appendChild(button);
+  });
+
+  menu.hidden = matches.length === 0;
+ }
+
+ input.addEventListener("focus", render);
+ input.addEventListener("click", render);
+ input.addEventListener("input", render);
+
+ document.addEventListener("click", e => {
+  if (!e.target.closest(".category-picker")) menu.hidden = true;
+ });
+
+ input.addEventListener("keydown", e => {
+  if (e.key === "Escape") menu.hidden = true;
+ });
+})();
+</script>
+
 </body>
 </html>
