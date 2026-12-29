@@ -13433,3 +13433,246 @@ main {
   width: 100% !important;
   margin-top: 10px !important;
 }
+
+/* LEVEL UP — GALAXY LIVE SEARCH */
+body.galaxy-search-lock {
+ overflow: hidden !important;
+}
+
+.galaxy-search-overlay {
+ position: fixed;
+ inset: 0;
+ z-index: 999999;
+ display: flex;
+ align-items: flex-start;
+ justify-content: center;
+ padding: max(7vh, 25px) 14px 20px;
+ background: rgba(5,3,13,.82);
+ backdrop-filter: blur(13px);
+ -webkit-backdrop-filter: blur(13px);
+ opacity: 0;
+ visibility: hidden;
+ transition: opacity .22s ease, visibility .22s ease;
+}
+
+.galaxy-search-overlay.open {
+ opacity: 1;
+ visibility: visible;
+}
+
+.galaxy-search-panel {
+ width: min(100%, 590px);
+ max-height: 86vh;
+ display: flex;
+ flex-direction: column;
+ overflow: hidden;
+ border: 1px solid rgba(169,105,255,.48);
+ border-radius: 23px;
+ padding: 20px;
+ background:
+  radial-gradient(ellipse at 5% 0%,rgba(130,55,220,.2),transparent 48%),
+  radial-gradient(ellipse at 100% 100%,rgba(20,190,230,.1),transparent 45%),
+  #100d1b;
+ box-shadow: 0 0 35px rgba(145,65,255,.2), 0 20px 80px #000;
+ transform: translateY(15px) scale(.98);
+ transition: transform .22s ease;
+}
+
+.galaxy-search-overlay.open .galaxy-search-panel {
+ transform: translateY(0) scale(1);
+}
+
+.galaxy-search-heading {
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-start;
+ gap: 12px;
+ margin-bottom: 18px;
+}
+
+.galaxy-search-brand {
+ color: #b98aff;
+ font-size: 10px;
+ font-weight: 900;
+ letter-spacing: 3px;
+}
+
+.galaxy-search-heading h2 {
+ color: #fff;
+ font-size: 21px;
+ margin: 6px 0;
+}
+
+.galaxy-search-heading p {
+ color: #aaa2ba;
+ font-size: 12px;
+ margin: 0;
+}
+
+.galaxy-search-close {
+ width: 36px;
+ height: 36px;
+ flex: 0 0 36px;
+ border: 1px solid rgba(255,255,255,.15);
+ border-radius: 50%;
+ color: white;
+ background: rgba(255,255,255,.07);
+ font-size: 23px;
+ cursor: pointer;
+}
+
+.galaxy-search-input-wrap {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ padding: 0 14px;
+ min-height: 53px;
+ border: 1px solid rgba(32,231,255,.4);
+ border-radius: 14px;
+ background: rgba(4,7,17,.75);
+ box-shadow: 0 0 17px rgba(32,231,255,.08);
+}
+
+.galaxy-search-input-wrap > span {
+ color: #20e7ff;
+ font-size: 27px;
+}
+
+.galaxy-search-input-wrap input {
+ width: 100%;
+ min-width: 0;
+ border: 0;
+ outline: 0;
+ color: white;
+ background: transparent;
+ font: inherit;
+ font-size: 14px;
+}
+
+.galaxy-search-input-wrap input::placeholder {
+ color: #898397;
+}
+
+.galaxy-search-meta {
+ color: #aaa2ba;
+ font-size: 11px;
+ padding: 14px 3px 9px;
+}
+
+.galaxy-search-results {
+ overflow-y: auto;
+ overscroll-behavior: contain;
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ min-height: 100px;
+}
+
+.galaxy-search-result {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ width: 100%;
+ min-height: 76px;
+ padding: 9px;
+ text-align: right;
+ color: white;
+ border: 1px solid rgba(255,255,255,.07);
+ border-radius: 13px;
+ background: rgba(255,255,255,.045);
+ cursor: pointer;
+ transition: border-color .2s, background .2s;
+}
+
+.galaxy-search-result:active,
+.galaxy-search-result:hover {
+ border-color: rgba(32,231,255,.48);
+ background: rgba(120,75,190,.13);
+}
+
+.galaxy-search-thumb {
+ width: 58px;
+ height: 58px;
+ flex: 0 0 58px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ overflow: hidden;
+ border-radius: 9px;
+ background: #211832;
+}
+
+.galaxy-search-thumb img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+}
+
+.galaxy-search-fallback {
+ font-size: 25px;
+}
+
+.galaxy-search-info {
+ min-width: 0;
+ flex: 1;
+ display: flex;
+ flex-direction: column;
+ gap: 4px;
+}
+
+.galaxy-search-info strong {
+ font-size: 13px;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ white-space: nowrap;
+}
+
+.galaxy-search-info small {
+ color: #aaa2ba;
+ font-size: 10px;
+}
+
+.galaxy-search-price {
+ color: #20e7ff;
+ font-size: 12px;
+ font-weight: 800;
+}
+
+.galaxy-search-stock {
+ color: #83e6bd;
+ font-size: 10px;
+ margin-right: 6px;
+}
+
+.galaxy-search-stock.sold {
+ color: #ff8c9b;
+}
+
+.galaxy-search-arrow {
+ color: #b98aff;
+ font-size: 25px;
+}
+
+.galaxy-search-empty {
+ display: grid;
+ place-content: center;
+ min-height: 145px;
+ text-align: center;
+ color: #aaa2ba;
+ font-size: 13px;
+ line-height: 2;
+}
+
+@media(max-width:480px) {
+ .galaxy-search-overlay {
+  padding: 5vh 10px 12px;
+ }
+ .galaxy-search-panel {
+  max-height: 90vh;
+  padding: 16px;
+  border-radius: 19px;
+ }
+ .galaxy-search-heading h2 {
+  font-size: 18px;
+ }
+}

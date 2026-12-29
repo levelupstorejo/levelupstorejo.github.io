@@ -2053,11 +2053,120 @@ document.addEventListener("visibilitychange",()=>{
  document.getElementById("headerDrawerClose").addEventListener("click", close);
  backdrop.addEventListener("click", close);
 
- document.getElementById("headerSearchBtn").addEventListener("click", () => {
-  const products = document.getElementById("products");
-  products.style.display = "block";
-  products.scrollIntoView({behavior:"smooth", block:"start"});
-  setTimeout(() => document.getElementById("search").focus(), 350);
+ const searchButton = document.getElementById("headerSearchBtn");
+
+ const searchOverlay = document.createElement("div");
+ searchOverlay.id = "galaxySearchOverlay";
+ searchOverlay.className = "galaxy-search-overlay";
+ searchOverlay.innerHTML = `
+  <section class="galaxy-search-panel" role="dialog" aria-modal="true" aria-label="بحث في المتجر">
+   <div class="galaxy-search-heading">
+    <div>
+     <span class="galaxy-search-brand">LEVEL UP STORE</span>
+     <h2>ابحث عن اللي بدك إياه</h2>
+     <p>ألعاب، اشتراكات، بطاقات رقمية وأكثر</p>
+    </div>
+    <button type="button" class="galaxy-search-close" aria-label="إغلاق البحث">×</button>
+   </div>
+   <div class="galaxy-search-input-wrap">
+    <span aria-hidden="true">⌕</span>
+    <input id="galaxySearchInput" type="search" placeholder="اكتب اسم اللعبة أو الاشتراك..." autocomplete="off">
+   </div>
+   <div class="galaxy-search-meta" id="galaxySearchMeta">ابدأ بكتابة اسم المنتج للبحث</div>
+   <div class="galaxy-search-results" id="galaxySearchResults">
+    <div class="galaxy-search-empty">🎮<br>شو حاب تكتشف اليوم؟</div>
+   </div>
+  </section>
+ `;
+ document.body.appendChild(searchOverlay);
+
+ const searchInput = searchOverlay.querySelector("#galaxySearchInput");
+ const searchResults = searchOverlay.querySelector("#galaxySearchResults");
+ const searchMeta = searchOverlay.querySelector("#galaxySearchMeta");
+
+ function closeGalaxySearch(){
+  searchOverlay.classList.remove("open");
+  document.body.classList.remove("galaxy-search-lock");
+  searchInput.value = "";
+  searchResults.innerHTML = '<div class="galaxy-search-empty">🎮<br>شو حاب تكتشف اليوم؟</div>';
+  searchMeta.textContent = "ابدأ بكتابة اسم المنتج للبحث";
+  searchButton.focus();
+ }
+
+ function renderGalaxySearchResults(){
+  const query = searchInput.value.trim().toLowerCase();
+
+  if(!query){
+   searchMeta.textContent = "ابدأ بكتابة اسم المنتج للبحث";
+   searchResults.innerHTML = '<div class="galaxy-search-empty">🎮<br>اكتب اسم لعبة أو اشتراك أو منتج</div>';
+   return;
+  }
+
+  const matches = allProducts.filter(p => {
+   const searchable = [
+    p.name, p.description, p.category, categoryName(getCategory(p))
+   ].join(" ").toLowerCase();
+   return searchable.includes(query);
+  }).slice(0, 30);
+
+  searchMeta.textContent = matches.length
+   ? `وجدنا ${matches.length} نتيجة`
+   : "ما لقينا نتائج مطابقة";
+
+  if(!matches.length){
+   searchResults.innerHTML = '<div class="galaxy-search-empty">🔎<br>ما لقينا المنتج، جرّب كلمة ثانية</div>';
+   return;
+  }
+
+  searchResults.innerHTML = matches.map(p => {
+   const image = p.image_url
+    ? `<img src="${escapeHTML(p.image_url)}" alt="" loading="lazy" onerror="this.style.display='none'">`
+    : '<span class="galaxy-search-fallback">🎮</span>';
+
+   const price = currentPrice(p);
+   const stock = p.in_stock === false
+    ? '<span class="galaxy-search-stock sold">غير متوفر</span>'
+    : '<span class="galaxy-search-stock">متوفر</span>';
+
+   return `
+    <button type="button" class="galaxy-search-result" data-search-product="${escapeHTML(String(p.id))}">
+     <span class="galaxy-search-thumb">${image}</span>
+     <span class="galaxy-search-info">
+      <strong>${escapeHTML(p.name)}</strong>
+      <small>${escapeHTML(categoryName(getCategory(p)))}</small>
+      <span class="galaxy-search-price">${Number(price).toFixed(2)} د.أ ${stock}</span>
+     </span>
+     <span class="galaxy-search-arrow">‹</span>
+    </button>
+   `;
+  }).join("");
+ }
+
+ searchButton.addEventListener("click", () => {
+  searchOverlay.classList.add("open");
+  document.body.classList.add("galaxy-search-lock");
+  setTimeout(() => searchInput.focus(), 100);
+ });
+
+ searchInput.addEventListener("input", renderGalaxySearchResults);
+
+ searchOverlay.querySelector(".galaxy-search-close").addEventListener("click", closeGalaxySearch);
+
+ searchOverlay.addEventListener("click", event => {
+  if(event.target === searchOverlay) closeGalaxySearch();
+
+  const result = event.target.closest("[data-search-product]");
+  if(result){
+   const id = result.dataset.searchProduct;
+   closeGalaxySearch();
+   location.href = "product.html?id=" + encodeURIComponent(id);
+  }
+ });
+
+ document.addEventListener("keydown", event => {
+  if(event.key === "Escape" && searchOverlay.classList.contains("open")){
+   closeGalaxySearch();
+  }
  });
 
  const xboxToggle = document.getElementById("drawerXboxToggle");
