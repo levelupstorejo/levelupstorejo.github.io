@@ -676,11 +676,56 @@ function getYouTubeVideoId(value){
  }catch(e){return null}
 }
 
+
+function setSEOMeta(attribute,value,content){
+ let el=document.head.querySelector(`meta[${attribute}="${value}"]`);
+ if(!el){
+  el=document.createElement("meta");
+  el.setAttribute(attribute,value);
+  document.head.appendChild(el);
+ }
+ el.setAttribute("content",content);
+}
+
+function updateProductSEO(p){
+ const title=String(p.name||"منتج LEVEL UP STORE").trim()+" | LEVEL UP STORE";
+ const rawDescription=String(p.description||"تسوق الآن من LEVEL UP STORE في الأردن.")
+  .replace(/\s+/g," ").trim();
+ const description=rawDescription.length>155
+  ? rawDescription.slice(0,152).trim()+"..."
+  : rawDescription;
+ const canonical=location.origin+location.pathname+"?id="+encodeURIComponent(p.id);
+ const rawImage=String(p.image_url||"").trim();
+ const image=rawImage ? new URL(rawImage,location.href).href : canonical;
+
+ document.title=title;
+ setSEOMeta("name","description",description);
+ setSEOMeta("property","og:type","product");
+ setSEOMeta("property","og:locale","ar_JO");
+ setSEOMeta("property","og:site_name","LEVEL UP STORE");
+ setSEOMeta("property","og:title",title);
+ setSEOMeta("property","og:description",description);
+ setSEOMeta("property","og:url",canonical);
+ setSEOMeta("property","og:image",image);
+ setSEOMeta("name","twitter:card","summary_large_image");
+ setSEOMeta("name","twitter:title",title);
+ setSEOMeta("name","twitter:description",description);
+ setSEOMeta("name","twitter:image",image);
+
+ let link=document.head.querySelector('link[rel="canonical"]');
+ if(!link){
+  link=document.createElement("link");
+  link.rel="canonical";
+  document.head.appendChild(link);
+ }
+ link.href=canonical;
+}
+
 function renderProduct(p){
  const price=currentPrice(p),discount=price<Number(p.price);
  const image=p.image_url||"";
  const logo=p.game_logo_url||"";
- document.title=p.name+" | LEVEL UP STORE";
+ updateProductSEO(p);
  document.getElementById("status").hidden=true;
  document.getElementById("productArea").hidden=false;
  document.getElementById("productArea").innerHTML=`
