@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Changa:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
 
 /* LEVEL UP STORE — Premium Black & Gold */
 :root{
@@ -13675,4 +13675,116 @@ body.galaxy-search-lock {
  .galaxy-search-heading h2 {
   font-size: 18px;
  }
+}
+
+
+/* LEVEL UP — EMBLEM + ARABIC WORDMARK */
+header .lu-animated-brand {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:min(350px,calc(100vw - 135px)) !important;
+  height:72px !important;
+  padding:0 !important;
+  margin:0 auto !important;
+  overflow:visible !important;
+  background:transparent !important;
+  text-decoration:none !important;
+}
+header .lu-animated-brand::after { content:none !important; }
+
+header .lu-logo-lockup {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  direction:rtl;
+  white-space:nowrap;
+}
+
+header .lu-emblem {
+  display:block;
+  width:64px;
+  height:64px;
+  object-fit:contain;
+  opacity:0;
+  transform:scale(.55) rotate(-35deg);
+  filter:drop-shadow(0 0 7px rgba(151,80,255,.65));
+  animation:luEmblemEntry 10s cubic-bezier(.22,.7,.2,1) infinite;
+}
+
+header .lu-wordmark {
+  display:block;
+  white-space:nowrap;
+  direction:rtl;
+  font-family:'Changa','Alexandria',Tahoma,sans-serif !important;
+  font-size:clamp(19px,4.8vw,27px) !important;
+  font-weight:900 !important;
+  font-style:italic;
+  letter-spacing:-1px;
+  line-height:1.5;
+  color:#f5f0ff !important;
+  -webkit-text-fill-color:#f5f0ff !important;
+  text-shadow:0 0 6px rgba(190,150,255,.7),
+              0 0 15px rgba(112,65,255,.5);
+  opacity:0;
+  clip-path:inset(0 0 0 100%);
+  transform:translateX(16px);
+  animation:luWordEntry 10s cubic-bezier(.22,.7,.2,1) infinite;
+}
+
+@keyframes luEmblemEntry {
+  0% {opacity:0;transform:scale(.55) rotate(-35deg)}
+  16% {opacity:1;transform:scale(1.08) rotate(5deg)}
+  25%,82% {opacity:1;transform:scale(1) rotate(0)}
+  94%,100% {opacity:0;transform:scale(.92) rotate(12deg)}
+}
+
+@keyframes luWordEntry {
+  0%,20% {opacity:0;clip-path:inset(0 0 0 100%);transform:translateX(16px)}
+  38%,82% {opacity:1;clip-path:inset(0 0 0 0);transform:translateX(0)}
+  94%,100% {opacity:0;clip-path:inset(0 0 0 100%);transform:translateX(-10px)}
+}
+
+@media(max-width:700px) {
+  header .lu-animated-brand {width:calc(100vw - 125px)!important;height:62px!important}
+  header .lu-logo-lockup {gap:5px}
+  header .lu-emblem {width:49px;height:49px}
+  header .lu-wordmark {font-size:clamp(17px,4.7vw,23px)!important}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  header .lu-emblem,header .lu-wordmark {
+    animation:none!important;
+    opacity:1!important;
+    clip-path:none!important;
+    transform:none!important;
+  }
+}
+
+/* FINAL LEVEL UP STORE LOGO */
+header .lu-logo-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+header .lu-final-logo {
+  display: block;
+  width: min(300px, calc(100vw - 150px));
+  height: auto;
+  max-height: 48px;
+  object-fit: contain;
+  opacity: 1;
+  transform: none;
+  filter: none;
+  animation: none;
+}
+
+@media (max-width: 700px) {
+  header .lu-final-logo {
+    width: min(235px, calc(100vw - 150px));
+    max-height: 40px;
+  }
 }
